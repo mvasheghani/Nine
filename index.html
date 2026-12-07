@@ -62,6 +62,21 @@ footer{text-align:center;color:#94a3b8;font-size:11px;margin-top:16px}
 @media(prefers-reduced-motion:reduce){.chapter-animation *{animation:none!important;stroke-dashoffset:0!important;opacity:1!important}}
 </style>
 
+
+<style>
+.interactive-lab{margin:22px 0;padding:18px;border:2px solid #86efac;border-radius:18px;background:linear-gradient(145deg,#f0fdf4,#f8fafc)}
+.interactive-lab h3{margin:0 0 6px;color:#166534}.interactive-lab>p{font-size:14px;color:#334155}
+.lab-stage{background:#fff;border:1px solid #d1fae5;border-radius:14px;overflow:hidden}
+.lab-svg{display:block;width:100%;height:auto;min-height:180px}
+.lab-controls{display:flex;align-items:center;gap:10px;margin-top:12px}
+.lab-controls input{flex:1;min-width:80px;accent-color:#16a34a}
+.lab-controls button{white-space:nowrap;font-size:12px;padding:9px 12px}
+.lab-controls button:disabled{opacity:.4;cursor:not-allowed}
+.lab-step{padding:10px 12px;background:#fff;border-radius:10px;font-weight:bold;color:#166534}
+.lab-instruction{font-size:12px!important;color:#64748b!important}
+@media(max-width:440px){.lab-controls{flex-wrap:wrap}.lab-controls input{order:-1;flex-basis:100%}}
+</style>
+
 </head>
 <body>
 <div class="wrap">
@@ -214,12 +229,47 @@ footer{text-align:center;color:#94a3b8;font-size:11px;margin-top:16px}
   const item=lessons[ch];if(!item)return '';
   return '<section class="chapter-animation"><h3>🎞 '+item.title+'</h3><p>'+item.desc+'</p><svg viewBox="0 0 640 265" role="img" aria-label="'+item.title+'">'+item.svg+'</svg><div class="animation-steps">'+item.steps.map((s,i)=>'<p><b>گام '+(i+1)+' :</b> '+s+'</p>').join('')+'</div><p class="animation-note">برای یادگیری فعال: هنگام تکرار حرکت، هر گام را با صدای بلند توضیح بده و سپس شکل را در دفترت رسم کن.</p></section>';
  }
+
+ function chapterLab(ch,idx){
+  return '<section class="interactive-lab" data-lab="'+idx+'"><h3>🧩 آزمایشگاه تعاملی این فصل</h3><p>با جابه‌جایی نوار زیر، مرحله‌ها را خودت تغییر بده و نتیجه را در شکل ببین.</p><div class="lab-stage"><svg class="lab-svg" viewBox="0 0 520 230" role="img" aria-label="مدل تعاملی آموزشی"></svg></div><div class="lab-controls"><button type="button" class="secondary lab-prev" disabled>مرحله قبل</button><input class="lab-range" type="range" min="0" max="4" value="0" step="1" aria-label="انتخاب مرحله آزمایش"/><button type="button" class="secondary lab-next">مرحله بعد</button></div><p class="lab-step" aria-live="polite"></p><p class="lab-instruction">خودت مقدار را تغییر بده و قبل از رفتن به مرحله بعد، حدس بزن چه اتفاقی می‌افتد.</p></section>';
+ }
+ function labGraphic(idx,n){
+  const t=(x,y,v,size=18,color='#172554')=>'<text x="'+x+'" y="'+y+'" font-family="Tahoma" font-size="'+size+'" fill="'+color+'" text-anchor="middle">'+v+'</text>';
+  const line=(x1,y1,x2,y2,c='#334155',w=3)=>'<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round"/>';
+  if(idx===0){const overlap=n*12;return '<circle cx="205" cy="105" r="72" fill="#60a5fa" fill-opacity=".55" stroke="#2563eb" stroke-width="3"/><circle cx="'+(315-overlap)+'" cy="105" r="72" fill="#4ade80" fill-opacity=".55" stroke="#15803d" stroke-width="3"/>'+t(160,28,'A')+t(350-overlap,28,'B')+t(260-overlap/2,112,n===0?'بدون اشتراک':n===4?'اشتراک بیشتر':'A ∩ B',17,'#14532d')+t(260,210,'فاصله دو مجموعه را تغییر بده',15);}
+  if(idx===1){const x=75+n*90;return line(45,115,475,115)+[0,1,2,3,4].map(i=>line(75+i*90,105,75+i*90,125)).join('')+[0,1,2,3,4].map(i=>t(75+i*90,150,String(i-2),16)).join('')+'<circle cx="'+x+'" cy="115" r="13" fill="#dc2626" stroke="white" stroke-width="3"/>'+t(x,75,'نقطه متحرک',16,'#b91c1c')+t(260,205,'حرکت به راست: عدد بزرگ‌تر',15);}
+  if(idx===2){const a=80+n*14;return '<path d="M90 180L'+(90+a)+' 45L'+(220+a)+' 180Z" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="4"/><path d="M300 180L'+(300+a)+' 45L'+(430+a)+' 180Z" fill="#bbf7d0" stroke="#15803d" stroke-width="4"/>'+t(155+a/2,25,'مثلث اول')+t(365+a/2,25,'مثلث دوم')+t(260,215,n===4?'بررسی ضلع‌های متناظر':'شکل‌ها را مقایسه کن',16);}
+  if(idx===3){return [0,1,2].map(i=>'<rect x="'+(80+i*125)+'" y="65" width="82" height="70" rx="12" fill="'+(i<=n?'#bfdbfe':'#e2e8f0')+'" stroke="'+(i<=n?'#2563eb':'#94a3b8')+'" stroke-width="3"/>'+t(121+i*125,108,'۲',28,i<=n?'#1e3a8a':'#64748b')).join('')+t(260,190,'۲ × ۲ × ۲ = '+(n===0?'؟':n===1?'۲':n===2?'۴':'۸'),21,'#166534')+t(260,28,'با هر مرحله یک عامل اضافه می‌شود',15);}
+  if(idx===4){const w=60+n*35;return '<rect x="95" y="55" width="'+w+'" height="105" fill="#bfdbfe" stroke="#2563eb" stroke-width="3"/><rect x="'+(95+w)+'" y="55" width="75" height="105" fill="#bbf7d0" stroke="#15803d" stroke-width="3"/>'+t(95+w/2,112,'x²',22)+t(95+w+37,112,'۲x',18)+t(260,205,'x(x + 2) = x² + 2x',20,'#166534')+t(260,28,'تقسیم مساحت به دو قسمت',16);}
+  if(idx===5){const y=175-n*30;return line(65,185,470,185)+line(85,200,85,25)+line(85,185,420,y,'#2563eb',5)+[0,1,2,3,4].map(i=>'<circle cx="'+(85+i*83)+'" cy="'+(185-(185-y)*i/4)+'" r="7" fill="#16a34a"/>').join('')+t(260,25,'رسم تدریجی خط',18)+t(260,220,'نقطه‌ها روی یک خط راست قرار می‌گیرند',15);}
+  if(idx===6){return '<rect x="70" y="45" width="165" height="55" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>'+t(152,80,'x² − ۹',23)+line(245,72,290,72,'#16a34a',4)+t(320,80,n===0?'تجزیه؟':n<3?'(x−۳)(x+۳)':'عامل مشترک حذف شد',17,'#166534')+t(260,150,n<4?'ابتدا صورت را تجزیه کن':'شرط: x ≠ ۳',19)+t(260,205,'عامل‌ها را پیدا کن؛ جمله‌ها را بی‌دلیل حذف نکن',14);}
+  const h=35+n*25;return '<path d="M155 65L260 25L365 65L260 105Z" fill="#bfdbfe" stroke="#2563eb" stroke-width="3"/><path d="M155 65V'+(65+h)+'L260 '+(105+h)+'V105M365 65V'+(65+h)+'L260 '+(105+h)+'" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>'+line(260,25,260,105+h,'#16a34a',3)+t(285,125+h/2,'h',18,'#166534')+t(260,210,'ارتفاع را تغییر بده و اثر آن بر حجم را ببین',15);
+ }
+ const labSteps=[
+  ['دو دایره را جدا ببین.','با نزدیک شدن دایره‌ها، بخش مشترک پدیدار می‌شود.','ناحیه هم‌پوشان اشتراک است.','تمام دو ناحیه با هم اجتماع را می‌سازند.','اشتراک و اجتماع را از روی نمودار تشخیص بده.'],
+  ['نقطه روی عدد ۲− است.','نقطه به سمت راست حرکت می‌کند.','از صفر عبور می‌کند.','به عدد ۲ می‌رسد.','عدد سمت راست بزرگ‌تر است.'],
+  ['دو مثلث را جداگانه بررسی کن.','رأس‌های متناظر را مشخص کن.','ضلع‌های متناظر را مقایسه کن.','مثلث‌ها را روی هم منطبق کن.','انطباق کامل، هم‌نهشتی را نشان می‌دهد.'],
+  ['پایه عدد ۲ است.','یک عامل ۲ داریم.','دو عامل ۲ داریم.','سه عامل ۲ داریم.','حاصل ۲×۲×۲ برابر ۸ است.'],
+  ['یک مستطیل با ضلع‌های x و x+2 داریم.','ضلع دوم را به دو بخش تقسیم کن.','مساحت بخش اول x² است.','مساحت بخش دوم ۲x است.','جمع مساحت‌ها: x²+2x.'],
+  ['محورهای مختصات را مشخص کن.','نقطه اول را انتخاب کن.','نقطه دوم را اضافه کن.','خط از دو نقطه رسم می‌شود.','هر نقطه روی خط، معادله را برقرار می‌کند.'],
+  ['عبارت کسری را بررسی کن.','صورت را تجزیه کن.','عامل‌های صورت و مخرج را بنویس.','عامل مشترک را ساده کن.','محدودیت مخرج را فراموش نکن.'],
+  ['شکل سه‌بعدی را بشناس.','قاعده را مشخص کن.','شعاع قاعده را بررسی کن.','ارتفاع را تغییر بده.','تغییر ارتفاع، حجم را تغییر می‌دهد.']
+ ];
+ function setupLabs(){
+  document.querySelectorAll('.interactive-lab').forEach(lab=>{
+   if(lab.dataset.ready)return;lab.dataset.ready='1';
+   const idx=Number(lab.dataset.lab),range=lab.querySelector('.lab-range'),svg=lab.querySelector('.lab-svg'),caption=lab.querySelector('.lab-step'),prev=lab.querySelector('.lab-prev'),next=lab.querySelector('.lab-next');
+   const draw=()=>{const n=Number(range.value);svg.innerHTML=labGraphic(idx,n);caption.textContent='گام '+(n+1)+' از ۵: '+labSteps[idx][n];prev.disabled=n===0;next.disabled=n===4;};
+   range.addEventListener('input',draw);prev.addEventListener('click',()=>{range.value=Math.max(0,Number(range.value)-1);draw();});next.addEventListener('click',()=>{range.value=Math.min(4,Number(range.value)+1);draw();});draw();
+  });
+ }
  function showLesson(chapter){
   levelStep.classList.add('hidden');lessonStep.classList.remove('hidden');
   const selected=chapter==='همه فصل‌ها'?Object.entries(lessonData):[[chapter,lessonData[chapter]||[]]];
   lessonHeading.textContent=chapter==='همه فصل‌ها'?'مرور جامع هر ۸ فصل ریاضی نهم':chapter;
-  lessonContent.innerHTML=selected.map(([name,blocks])=>'<h2 style="margin-top:24px">'+name+'</h2>'+diagramFor(name)+chapterAnimation(name)+blocks.map(([title,body])=>'<article class="lesson-card"><h3>'+title+'</h3><p>'+body+'</p></article>').join('')).join('')+'<div class="lesson-end">پیشنهاد مطالعه: پس از هر بخش، شکل را در دفترت دوباره رسم کن، نکته‌های اصلی را با زبان خودت توضیح بده و یک مثال مشابه حل کن.</div>';
- }
+  lessonContent.innerHTML=selected.map(([name,blocks])=>'<h2 style="margin-top:24px">'+name+'</h2>'+diagramFor(name)+chapterAnimation(name)+chapterLab(name,Object.keys(lessonData).indexOf(name))+blocks.map(([title,body])=>'<article class="lesson-card"><h3>'+title+'</h3><p>'+body+'</p></article>').join('')).join('')+'<div class="lesson-end">پیشنهاد مطالعه: پس از هر بخش، شکل را در دفترت دوباره رسم کن، نکته‌های اصلی را با زبان خودت توضیح بده و یک مثال مشابه حل کن.</div>';
+
+  setupLabs(); }
  document.getElementById('lessonBack').addEventListener('click',()=>{lessonStep.classList.add('hidden');timeStep.classList.remove('hidden');profile.stage='start';localStorage.setItem(key,JSON.stringify(profile));});
  document.getElementById('lessonDone').addEventListener('click',()=>{profile.stage='lesson-complete';profile.reviewedAt=new Date().toISOString();localStorage.setItem(key,JSON.stringify(profile));lessonHeading.textContent='مرور این فصل به پایان رسید';lessonContent.innerHTML='<div class="lesson-end">آفرین! مرور را تمام کردی. حالا می‌توانی به صفحه آغاز برگردی و برای حل تمرین‌ها آماده شوی.</div>';document.getElementById('lessonDone').textContent='بازگشت به آغاز';document.getElementById('lessonDone').onclick=()=>{lessonStep.classList.add('hidden');timeStep.classList.remove('hidden');document.getElementById('lessonDone').textContent='پایان مرور درس';};});
  document.getElementById('backToTime').addEventListener('click',()=>{
