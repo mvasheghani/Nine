@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172554">
+  <title>شروع مسیر ریاضی نهم | Nine</title>
+  <style>
+    :root{--ink:#172554;--muted:#64748b;--line:#e2e8f0;--paper:#f8fafc;--accent:#2563eb;--accent2:#dbeafe;--good:#166534}
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(145deg,#eff6ff 0%,#f8fafc 48%,#eef2ff 100%);color:#0f172a;font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+    .wrap{width:min(920px,calc(100% - 28px));margin:36px auto 60px}
+    header{background:var(--ink);color:white;padding:28px;border-radius:22px 22px 0 0}
+    .eyebrow{font-size:12px;color:#bfdbfe;letter-spacing:.3px}
+    h1{font-size:clamp(23px,4vw,34px);margin:7px 0}
+    header p{margin:5px 0 0;color:#dbeafe}
+    main{background:white;border:1px solid var(--line);border-top:0;border-radius:0 0 22px 22px;padding:clamp(18px,4vw,34px);box-shadow:0 18px 50px #0f172a12}
+    .progress{height:7px;background:#e2e8f0;border-radius:20px;overflow:hidden;margin:0 0 24px}
+    .progress span{display:block;width:0;height:100%;background:var(--accent);transition:width .2s}
+    section{margin:26px 0}
+    h2{font-size:19px;color:var(--ink);margin:0 0 12px}
+    .hint{color:var(--muted);font-size:13px;margin-top:-5px}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+    label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+    input,select,textarea{width:100%;border:1px solid #cbd5e1;border-radius:11px;padding:12px 13px;font:inherit;font-size:14px;background:white;color:#0f172a;outline:none}
+    input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px #2563eb20}
+    textarea{min-height:88px;resize:vertical}
+    .field{min-width:0}
+    .question{padding:15px;border:1px solid var(--line);border-radius:14px;margin:12px 0;background:#fcfdff}
+    .question p{font-weight:600;margin:0 0 9px}
+    .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+    button{border:0;border-radius:12px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer}
+    .primary{background:var(--accent);color:white;flex:1}
+    .secondary{background:var(--accent2);color:#1e40af}
+    .ghost{background:#f1f5f9;color:#334155}
+    .notice{font-size:12px;color:var(--muted);margin-top:15px}
+    .status{display:none;margin-top:18px;padding:15px;border-radius:13px;background:#f0fdf4;color:var(--good);border:1px solid #bbf7d0}
+    .status.show{display:block}
+    .summary{display:none;margin-top:20px;border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--paper)}
+    .summary.show{display:block}
+    .summary h3{margin:0 0 8px;color:var(--ink)}
+    .summary pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.8 Tahoma,Arial,sans-serif;color:#334155}
+    footer{text-align:center;color:var(--muted);font-size:12px;margin-top:18px}
+    @media(max-width:640px){.grid{grid-template-columns:1fr}.wrap{margin-top:14px}header{padding:22px}main{padding:18px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="eyebrow">NINE · مسیر یادگیری ریاضی نهم</div>
+      <h1>برای شروع، کمی درباره برنامه‌ات بدانیم</h1>
+      <p>اطلاعات زیر کمک می‌کند برنامه مطالعه و تمرین‌ها متناسب با زمان و سطح فعلی‌ات تنظیم شود.</p>
+    </header>
+    <main>
+      <div class="progress" aria-label="پیشرفت تکمیل فرم"><span id="progressBar"></span></div>
+      <form id="setupForm">
+        <section>
+          <h2>۱. برنامه مطالعه</h2>
+          <p class="hint">زمانی را وارد کن که واقعاً می‌توانی به مطالعه اختصاص بدهی.</p>
+          <div class="grid">
+            <div class="field">
+              <label for="minutes">روزانه چند دقیقه فرصت مطالعه داری؟</label>
+              <input id="minutes" name="minutes" type="number" min="10" max="360" step="5" placeholder="مثلاً ۶۰" required>
+            </div>
+            <div class="field">
+              <label for="days">چند روز در هفته مطالعه می‌کنی؟</label>
+              <select id="days" name="days" required>
+                <option value="">انتخاب کن</option>
+                <option value="3">۳ روز</option><option value="4">۴ روز</option>
+                <option value="5">۵ روز</option><option value="6">۶ روز</option><option value="7">۷ روز</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="preferredTime">چه زمانی بهتر می‌توانی درس بخوانی؟</label>
+              <select id="preferredTime" name="preferredTime">
+                <option value="صبح">صبح</option><option value="بعدازظهر">بعدازظهر</option>
+                <option value="شب">شب</option><option value="متغیر">زمان ثابتی ندارم</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="goal">هدف اصلی تو چیست؟</label>
+              <select id="goal" name="goal">
+                <option value="یادگیری عمیق و مفهومی">یادگیری عمیق و مفهومی</option>
+                <option value="آمادگی برای امتحان مدرسه">آمادگی برای امتحان مدرسه</option>
+                <option value="آمادگی برای آزمون‌های پیشرفته">آمادگی برای آزمون‌های پیشرفته</option>
+                <option value="تقویت پایه ریاضی">تقویت پایه ریاضی</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2>۲. شناخت سطح فعلی</h2>
+          <p class="hint">پاسخ‌ها برای شناخت نقطه شروع هستند؛ نگران اشتباه‌بودن پاسخ‌ها نباش.</p>
+          <div class="grid">
+            <div class="field">
+              <label for="confidence">فکر می‌کنی در ریاضی چقدر قوی هستی؟</label>
+              <select id="confidence" name="confidence">
+                <option value="نیاز به تقویت زیاد دارم">نیاز به تقویت زیاد دارم</option>
+                <option value="متوسط هستم">متوسط هستم</option>
+                <option value="خوب هستم">خوب هستم</option>
+                <option value="قوی هستم و تمرین دشوار می‌خواهم">قوی هستم و تمرین دشوار می‌خواهم</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="hardTopics">کدام مبحث‌ها برایت دشوارترند؟</label>
+              <input id="hardTopics" name="hardTopics" placeholder="مثلاً کسرها، معادله، هندسه">
+            </div>
+          </div>
+          <div class="field" style="margin-top:14px">
+            <label for="easyTopics">در کدام مبحث‌ها احساس تسلط بیشتری داری؟</label>
+            <input id="easyTopics" name="easyTopics" placeholder="اگر مطمئن نیستی، خالی بگذار">
+          </div>
+        </section>
+
+        <section>
+          <h2>۳. چند سؤال کوتاه ریاضی</h2>
+          <p class="hint">جواب را بنویس. اگر نمی‌دانی، می‌توانی «نمی‌دانم» وارد کنی.</p>
+          <div class="question">
+            <p>سؤال ۱: حاصل ۵ + (−۸) چند می‌شود؟</p>
+            <input name="q1" aria-label="پاسخ سؤال یک" placeholder="پاسخ تو">
+          </div>
+          <div class="question">
+            <p>سؤال ۲: حاصل ۱/۲ + ۱/۳ چیست؟</p>
+            <input name="q2" aria-label="پاسخ سؤال دو" placeholder="پاسخ تو">
+          </div>
+          <div class="question">
+            <p>سؤال ۳: اگر ۲x + ۳ = ۱۱ باشد، مقدار x چند است؟</p>
+            <input name="q3" aria-label="پاسخ سؤال سه" placeholder="پاسخ تو">
+          </div>
+          <div class="question">
+            <p>سؤال ۴: جذر ۴۹ چند است؟</p>
+            <input name="q4" aria-label="پاسخ سؤال چهار" placeholder="پاسخ تو">
+          </div>
+          <div class="field">
+            <label for="notes">توضیح یا درخواست دیگری داری؟</label>
+            <textarea id="notes" name="notes" placeholder="مثلاً دوست دارم هر جلسه اول آموزش ببینم و بعد تمرین حل کنم..."></textarea>
+          </div>
+        </section>
+
+        <div class="actions">
+          <button class="primary" type="submit">ذخیره اطلاعات و ساخت برنامه اولیه</button>
+          <button class="secondary" type="button" id="exportBtn">دریافت اطلاعات به صورت JSON</button>
+          <button class="ghost" type="button" id="resetBtn">پاک‌کردن فرم</button>
+        </div>
+        <p class="notice">اطلاعات با دکمه ذخیره در همین مرورگر نگهداری می‌شود (Local Storage) و به‌صورت خودکار به سرور ارسال نمی‌شود. برای انتقال اطلاعات از دکمه دریافت JSON استفاده کن.</p>
+      </form>
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+      <div id="summary" class="summary" aria-live="polite">
+        <h3>خلاصه اطلاعات ثبت‌شده</h3>
+        <pre id="summaryText"></pre>
+      </div>
+    </main>
+    <footer>پروژه یادگیری ریاضی نهم · Nine</footer>
+  </div>
+<script>
+(() => {
+  const form = document.getElementById('setupForm');
+  const status = document.getElementById('status');
+  const summary = document.getElementById('summary');
+  const summaryText = document.getElementById('summaryText');
+  const progressBar = document.getElementById('progressBar');
+  const STORAGE_KEY = 'nine-math-setup-v1';
+  let savedData = null;
+
+  function collect() {
+    const data = Object.fromEntries(new FormData(form).entries());
+    data.savedAt = new Date().toISOString();
+    data.project = 'Nine - Grade 9 Math';
+    return data;
+  }
+
+  function show(data, message) {
+    savedData = data;
+    status.textContent = message;
+    status.classList.add('show');
+    summaryText.textContent =
+      'زمان مطالعه: ' + (data.minutes || '—') + ' دقیقه در روز\n' +
+      'روزهای مطالعه: ' + (data.days || '—') + ' روز در هفته\n' +
+      'زمان ترجیحی: ' + (data.preferredTime || '—') + '\n' +
+      'هدف: ' + (data.goal || '—') + '\n' +
+      'سطح خودارزیابی: ' + (data.confidence || '—') + '\n' +
+      'مبحث‌های دشوار: ' + (data.hardTopics || 'ثبت نشده') + '\n' +
+      'پاسخ‌های تشخیصی: ' + [data.q1,data.q2,data.q3,data.q4].map(v => v || 'بی‌پاسخ').join(' | ');
+    summary.classList.add('show');
+  }
+
+  form.addEventListener('input', () => {
+    const fields = [...form.querySelectorAll('input,select,textarea')];
+    const filled = fields.filter(el => el.value.trim() !== '').length;
+    progressBar.style.width = Math.round(filled / fields.length * 100) + '%';
+  });
+
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    const data = collect();
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      show(data, 'اطلاعات با موفقیت در این مرورگر ذخیره شد. حالا می‌توانیم بر اساس آن برنامه‌ریزی کنیم.');
+    } catch (error) {
+      show(data, 'فرم تکمیل شد، اما مرورگر اجازه ذخیره‌سازی نداد. از دکمه دریافت JSON استفاده کن.');
+    }
+  });
+
+  document.getElementById('exportBtn').addEventListener('click', () => {
+    const data = savedData || collect();
+    const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'nine-study-profile.json';
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  document.getElementById('resetBtn').addEventListener('click', () => {
+    form.reset();
+    localStorage.removeItem(STORAGE_KEY);
+    savedData = null;
+    status.classList.remove('show');
+    summary.classList.remove('show');
+    progressBar.style.width = '0%';
+  });
+
+  try {
+    const previous = localStorage.getItem(STORAGE_KEY);
+    if (previous) {
+      const data = JSON.parse(previous);
+      for (const [key,value] of Object.entries(data)) {
+        const field = form.elements.namedItem(key);
+        if (field && typeof value === 'string') field.value = value;
+      }
+      show(data, 'اطلاعات قبلی این مرورگر بازیابی شد. می‌توانی آن‌ها را تغییر بدهی یا دوباره ذخیره کنی.');
+      form.dispatchEvent(new Event('input'));
+    }
+  } catch (error) {
+    // فرم در صورت در دسترس نبودن حافظه مرورگر همچنان قابل استفاده است.
+  }
+})();
+</script>
+</body>
+</html>
