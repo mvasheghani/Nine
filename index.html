@@ -40,11 +40,11 @@ footer{text-align:center;color:#94a3b8;font-size:11px;margin-top:16px}
 <header>
 <div class="logo">NINE · ریاضی نهم</div>
 <h1>قدم‌به‌قدم شروع می‌کنیم</h1>
-<p>ابتدا زمان مطالعه، سپس سطح و در پایان فصل موردنظرت را مشخص می‌کنیم.</p>
+<p>در همان ابتدا زمان مطالعه و فصل موردنظرت را انتخاب کن؛ سپس سطح ریاضی‌ات را می‌سنجیم.</p>
 </header>
 <main>
 <section id="timeStep">
-<div class="step">مرحله ۱ از ۳</div>
+<div class="step">مرحله ۱ از ۲</div>
 <h2>روزانه چقدر زمان داری؟</h2>
 <p class="hint">فقط زمانی را وارد کن که واقعاً می‌توانی برای ریاضی نهم کنار بگذاری.</p>
 <form id="timeForm">
@@ -52,11 +52,25 @@ footer{text-align:center;color:#94a3b8;font-size:11px;margin-top:16px}
 <label for="minutes">زمان مطالعه روزانه (دقیقه)</label>
 <input id="minutes" name="minutes" type="number" min="5" max="360" step="5" placeholder="مثلاً ۴۵" required>
 </div>
-<button class="primary" type="submit">تأیید زمان و ادامه</button>
+<div class="field">
+<label for="chapter">کدام فصل را می‌خواهی کار کنی؟</label>
+<select id="chapter" required>
+<option value="">یک فصل انتخاب کن</option>
+<option value="فصل اول: مجموعه‌ها">فصل اول: مجموعه‌ها</option>
+<option value="فصل دوم: عددهای حقیقی">فصل دوم: عددهای حقیقی</option>
+<option value="فصل سوم: استدلال و اثبات در هندسه">فصل سوم: استدلال و اثبات در هندسه</option>
+<option value="فصل چهارم: توان و ریشه">فصل چهارم: توان و ریشه</option>
+<option value="فصل پنجم: عبارت‌های جبری">فصل پنجم: عبارت‌های جبری</option>
+<option value="فصل ششم: خط و معادله‌های خطی">فصل ششم: خط و معادله‌های خطی</option>
+<option value="فصل هفتم: عبارت‌های گویا">فصل هفتم: عبارت‌های گویا</option>
+<option value="فصل هشتم: حجم و مساحت">فصل هشتم: حجم و مساحت</option>
+</select>
+</div>
+<button class="primary" type="submit">تأیید زمان و فصل و ادامه</button>
 </form>
 </section>
 <section id="levelStep" class="hidden">
-<div class="step">مرحله ۲ از ۳</div>
+<div class="step">مرحله ۲ از ۲</div>
 <h2>حالا سطح ریاضی‌ات را بشناسیم</h2>
 <p class="hint">به چند سؤال کوتاه پاسخ بده. اگر جواب را نمی‌دانی، خالی بگذار.</p>
 <div class="field">
@@ -81,30 +95,7 @@ footer{text-align:center;color:#94a3b8;font-size:11px;margin-top:16px}
 <button class="primary" type="button" id="toChapter">ثبت پاسخ‌ها و ادامه</button>
 </div>
 </section>
-<section id="chapterStep" class="hidden">
-<div class="step">مرحله ۳ از ۳</div>
-<h2>کدام فصل را می‌خواهی کار کنی؟</h2>
-<p class="hint">فصلی را انتخاب کن تا مسیر یادگیری و تمرین‌ها را از همان‌جا شروع کنیم.</p>
-<div class="field">
-<label for="chapter">انتخاب فصل کتاب ریاضی نهم</label>
-<select id="chapter" required>
-<option value="">یک فصل انتخاب کن</option>
-<option value="فصل اول: مجموعه‌ها">فصل اول: مجموعه‌ها</option>
-<option value="فصل دوم: عددهای حقیقی">فصل دوم: عددهای حقیقی</option>
-<option value="فصل سوم: استدلال و اثبات در هندسه">فصل سوم: استدلال و اثبات در هندسه</option>
-<option value="فصل چهارم: توان و ریشه">فصل چهارم: توان و ریشه</option>
-<option value="فصل پنجم: عبارت‌های جبری">فصل پنجم: عبارت‌های جبری</option>
-<option value="فصل ششم: خط و معادله‌های خطی">فصل ششم: خط و معادله‌های خطی</option>
-<option value="فصل هفتم: عبارت‌های گویا">فصل هفتم: عبارت‌های گویا</option>
-<option value="فصل هشتم: حجم و مساحت">فصل هشتم: حجم و مساحت</option>
-</select>
-</div>
-<div class="actions">
-<button class="secondary" type="button" id="backToLevel">بازگشت</button>
-<button class="primary" type="button" id="finishBtn">ثبت فصل انتخابی</button>
-</div>
-<div id="result" class="success hidden" role="status"></div>
-</section>
+
 <p class="notice">اطلاعات فقط در همین مرورگر ذخیره می‌شود و خودکار به جایی ارسال نمی‌شود.</p>
 </main>
 <footer>پروژه یادگیری ریاضی نهم · Nine</footer>
@@ -114,7 +105,6 @@ footer{text-align:center;color:#94a3b8;font-size:11px;margin-top:16px}
  const key='nine-study-profile-v3';
  const timeStep=document.getElementById('timeStep');
  const levelStep=document.getElementById('levelStep');
- const chapterStep=document.getElementById('chapterStep');
  const timeForm=document.getElementById('timeForm');
  const minutes=document.getElementById('minutes');
  const result=document.getElementById('result');
@@ -122,37 +112,28 @@ footer{text-align:center;color:#94a3b8;font-size:11px;margin-top:16px}
  try{profile=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){profile={}}
  if(profile.minutes) minutes.value=profile.minutes;
  if(profile.stage==='level'){timeStep.classList.add('hidden');levelStep.classList.remove('hidden')}
- if(profile.stage==='chapter'){timeStep.classList.add('hidden');levelStep.classList.add('hidden');chapterStep.classList.remove('hidden')}
  if(profile.confidence) document.getElementById('confidence').value=profile.confidence;
  ['q1','q2','q3','q4','hardTopics'].forEach(id=>{if(profile[id])document.getElementById(id).value=profile[id]});
- if(profile.chapter) document.getElementById('chapter').value=profile.chapter;
  timeForm.addEventListener('submit',e=>{
   e.preventDefault();
   if(!timeForm.reportValidity())return;
-  profile.minutes=minutes.value;profile.stage='level';
+  const selectedChapter=document.getElementById('chapter').value;
+  if(!selectedChapter){document.getElementById('chapter').focus();return}
+  profile.minutes=minutes.value;profile.chapter=selectedChapter;profile.stage='level';
   localStorage.setItem(key,JSON.stringify(profile));
   timeStep.classList.add('hidden');levelStep.classList.remove('hidden');
  });
  document.getElementById('backToTime').addEventListener('click',()=>{
   levelStep.classList.add('hidden');timeStep.classList.remove('hidden');
  });
+ document.getElementById('toChapter').textContent='ثبت پاسخ‌ها و پایان';
  document.getElementById('toChapter').addEventListener('click',()=>{
   profile={...profile,minutes:minutes.value,confidence:document.getElementById('confidence').value,
    q1:document.getElementById('q1').value.trim(),q2:document.getElementById('q2').value.trim(),
    q3:document.getElementById('q3').value.trim(),q4:document.getElementById('q4').value.trim(),
-   hardTopics:document.getElementById('hardTopics').value.trim(),stage:'chapter'};
+   hardTopics:document.getElementById('hardTopics').value.trim(),stage:'complete',savedAt:new Date().toISOString()};
   localStorage.setItem(key,JSON.stringify(profile));
-  levelStep.classList.add('hidden');chapterStep.classList.remove('hidden');
- });
- document.getElementById('backToLevel').addEventListener('click',()=>{
-  chapterStep.classList.add('hidden');levelStep.classList.remove('hidden');result.classList.add('hidden');
- });
- document.getElementById('finishBtn').addEventListener('click',()=>{
-  const chapter=document.getElementById('chapter').value;
-  if(!chapter){document.getElementById('chapter').focus();return}
-  profile={...profile,chapter,stage:'complete',savedAt:new Date().toISOString()};
-  localStorage.setItem(key,JSON.stringify(profile));
-  result.textContent='عالی! فصل «'+chapter+'» ثبت شد. حالا می‌توانیم برنامه یادگیری همین فصل را تنظیم کنیم.';
+  result.textContent='اطلاعاتت ثبت شد. فصل انتخابی: «'+profile.chapter+'». حالا می‌توانیم برنامه یادگیری همین فصل را تنظیم کنیم.';
   result.classList.remove('hidden');
  });
 })();
