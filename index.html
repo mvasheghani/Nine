@@ -272,5 +272,66 @@ footer{text-align:center;color:#94a3b8;font-size:11px;margin-top:16px}
 })();
 </script>
 
+
+<style>
+/* Expanded visual teaching: worked visual steps and concept diagrams */
+.visual-workshop{margin:16px 0;padding:15px;border:1px solid #bfdbfe;border-radius:16px;background:#fff}
+.visual-workshop h4{margin:0 0 10px;color:#1e3a8a;font-size:14px}
+.visual-workshop svg{display:block;width:100%;height:auto;max-height:270px;background:#f8fbff;border-radius:12px}
+.visual-workshop .vw-caption{font-size:13px;color:#334155;line-height:2;margin:9px 2px 0}
+.visual-workshop .vw-key{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+.visual-workshop .vw-key span{font-size:11px;background:#eff6ff;border-radius:8px;padding:4px 8px;color:#1e40af}
+.visual-check{margin:12px 0;padding:12px;border-radius:12px;background:#fffbeb;border:1px solid #fde68a;font-size:13px;line-height:2}
+</style>
+<script>
+(function(){
+ const root=document.getElementById('lessonContent'); if(!root)return;
+ const NS='http://www.w3.org/2000/svg';
+ const text=(x,y,s,size=14,color='#172554',weight='normal')=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-family="Tahoma,Arial" font-size="'+size+'" font-weight="'+weight+'" fill="'+color+'">'+s+'</text>';
+ const line=(x1,y1,x2,y2,color='#3157c8',w=3,dash='')=>'<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" stroke="'+color+'" stroke-width="'+w+'" '+(dash?'stroke-dasharray="'+dash+'"':'')+' fill="none" stroke-linecap="round"/>';
+ const box=(x,y,w,h,fill='#dbeafe',stroke='#3157c8')=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="10" fill="'+fill+'" stroke="'+stroke+'" stroke-width="2"/>';
+ function graphic(ch,idx){
+  const n=idx%3;
+  if(ch.includes('مجموعه‌ها')) return n===0?
+   '<circle cx="150" cy="90" r="57" fill="#bfdbfe" fill-opacity=".85" stroke="#2563eb" stroke-width="3"/><circle cx="230" cy="90" r="57" fill="#bbf7d0" fill-opacity=".8" stroke="#16a34a" stroke-width="3"/>'+text(120,42,'A')+text(260,42,'B')+text(150,94,'۱،۲')+text(190,94,'۳')+text(240,94,'۴،۵')+text(190,175,'اشتراک = فقط بخش مشترک',13,'#166534','bold'):
+   n===1?box(55,40,310,110,'#eff6ff')+box(125,65,170,60,'#bbf7d0','#16a34a')+text(210,30,'B')+text(210,102,'A ⊆ B',17,'#166534','bold')+text(210,177,'هر عضو A داخل B است',13):
+   box(35,50,105,75)+box(158,50,105,75,'#dcfce7','#16a34a')+box(281,50,105,75,'#fef3c7','#b45309')+text(87,92,'A ∪ B',16,'#1d4ed8','bold')+text(210,92,'A ∩ B',16,'#166534','bold')+text(333,92,'A − B',16,'#92400e','bold')+text(210,170,'اجتماع / اشتراک / تفاضل',13);
+  if(ch.includes('عددهای حقیقی')) return n===0?line(35,95,385,95)+[55,125,195,265,335].map((x,i)=>line(x,84,x,106,'#3157c8',2)+text(x,130,['−۲','−۱','۰','۱','۲'][i])).join('')+text(210,35,'مقایسه روی محور اعداد',14,'#1e40af','bold'):
+   n===1?box(40,42,150,95,'#dbeafe')+box(230,42,150,95,'#dcfce7','#16a34a')+text(115,72,'گویا',17,'#1d4ed8','bold')+text(115,105,'۱/۲ ، ۰٫۷۵',14)+text(305,72,'گنگ',17,'#166534','bold')+text(305,105,'√۲ ، π',15)+text(210,175,'هر دو روی محور حقیقی‌اند',13):
+   line(55,105,365,105)+line(95,95,95,115,'#3157c8',2)+line(325,95,325,115,'#3157c8',2)+text(95,140,'۱',14)+text(325,140,'۲',14)+text(210,65,'√۲ ≈ ۱٫۴۱',17,'#166534','bold')+text(210,175,'بین ۱ و ۲ قرار می‌گیرد',13);
+  if(ch.includes('هندسه')) return n===0?'<path d="M210 25L75 155H345Z" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>'+text(210,18,'A')+text(60,175,'B')+text(360,175,'C')+text(210,95,'A+B+C=۱۸۰°',16,'#1e40af','bold'):
+   n===1?'<path d="M210 25L85 155H335Z" fill="#dcfce7" stroke="#16a34a" stroke-width="3"/>'+line(140,90,150,98,'#16a34a',3)+line(270,98,280,90,'#16a34a',3)+text(210,18,'A')+text(70,175,'B')+text(350,175,'C')+text(210,112,'AB = AC',15,'#166534','bold')+text(210,190,'پس ∠B = ∠C',13):
+   box(35,45,150,105)+box(235,45,150,105,'#dcfce7','#16a34a')+text(110,75,'مثلث ABC')+text(310,75,'مثلث DEF')+text(110,110,'AB = DE')+text(310,110,'AC = DF')+text(210,178,'زاویه بین دو ضلع هم برابر باشد: ض‌ز‌ض',13);
+  if(ch.includes('توان و ریشه')) return n===0?[0,1,2].map(i=>box(55+i*105,45,75,75,'#dbeafe')).join('')+[0,1,2].map(i=>text(92+i*105,90,'۲',20,'#1d4ed8','bold')).join('')+text(210,160,'۲ × ۲ × ۲ = ۲³ = ۸',17,'#166534','bold'):
+   n===1?box(100,30,220,120,'#dcfce7','#16a34a')+line(210,30,210,150,'#16a34a',2)+line(100,90,320,90,'#16a34a',2)+text(155,72,'۳')+text(265,72,'۳')+text(155,125,'۳')+text(265,125,'۳')+text(210,178,'مساحت مربع ۹ است؛ ضلع = √۹ = ۳',13):
+   text(210,50,'aᵐ × aⁿ',23,'#1d4ed8','bold')+line(210,65,210,100)+text(210,135,'aᵐ⁺ⁿ',24,'#166534','bold')+text(210,175,'پایه یکسان است؛ توان‌ها جمع می‌شوند',13);
+  if(ch.includes('عبارت‌های جبری')) return n===0?box(65,35,290,120)+line(210,35,210,155)+line(65,95,355,95)+text(135,75,'x²')+text(280,75,'۲x')+text(135,135,'۳x')+text(280,135,'۶')+text(210,180,'مدل مساحتی: (x+۲)(x+۳)',13):
+   n===1?[['۳x',55],['۲x',165],['۵x',275]].map(a=>box(a[1],55,90,65,a[0]==='۵x'?'#dcfce7':'#dbeafe',a[0]==='۵x'?'#16a34a':'#2563eb')+text(a[1]+45,95,a[0],18,'#1d4ed8','bold')).join('')+text(210,170,'۳x + ۲x = ۵x',16,'#166534','bold'):
+   box(60,45,300,95,'#fef3c7','#b45309')+text(210,82,'۶x + ۹',20,'#92400e','bold')+text(210,120,'= ۳(۲x + ۳)',19,'#166534','bold');
+  if(ch.includes('خط و معادله')) return n===0?line(45,150,380,150)+line(65,170,65,20)+line(80,135,340,40,'#16a34a',4)+text(330,25,'y = ۲x + ۱',15,'#166534','bold')+text(210,180,'هر نقطه روی خط، معادله را برقرار می‌کند',12):
+   n===1?line(50,150,380,150)+line(65,170,65,20)+line(100,130,300,60,'#2563eb',4)+ '<circle cx="100" cy="130" r="5" fill="#16a34a"/><circle cx="300" cy="60" r="5" fill="#16a34a"/>'+text(100,112,'(۱،۱)')+text(300,42,'(۳،۳)')+text(210,180,'شیب = تغییر عمودی ÷ تغییر افقی',12):
+   line(45,150,380,150)+line(65,170,65,20)+line(90,130,320,35,'#2563eb',3)+line(90,40,320,140,'#16a34a',3)+ '<circle cx="205" cy="82" r="7" fill="#b45309"/>'+text(210,22,'نقطه برخورد = جواب دستگاه',13,'#92400e','bold');
+  if(ch.includes('عبارت‌های گویا')) return n===0?text(210,50,'x² − ۹',22,'#1d4ed8','bold')+line(120,62,300,62)+text(210,100,'(x−۳)(x+۳)',18)+line(120,112,300,112)+text(210,155,'عامل مشترک حذف می‌شود؛ x ≠ ۳',13,'#166534','bold'):
+   n===1?box(45,40,145,95)+box(230,40,145,95,'#dcfce7','#16a34a')+text(117,78,'صورت × صورت')+text(302,78,'مخرج × مخرج')+text(210,175,'در ضرب کسرها',13):
+   text(210,50,'۱/۲ + ۱/۳',22,'#1d4ed8','bold')+line(110,65,310,65)+text(210,115,'۳/۶ + ۲/۶',20)+text(210,160,'= ۵/۶',21,'#166534','bold');
+  if(ch.includes('حجم و مساحت')) return n===0?'<ellipse cx="210" cy="50" rx="90" ry="25" fill="#bfdbfe" stroke="#2563eb" stroke-width="3"/><path d="M120 50V140M300 50V140M120 140Q210 190 300 140" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>'+line(210,50,210,140,'#16a34a',3,'5 4')+text(230,100,'h')+text(210,185,'استوانه: V = πr²h',14,'#166534','bold'):
+   n===1?'<path d="M210 25L75 150H345Z" fill="#dcfce7" stroke="#16a34a" stroke-width="3"/>'+line(210,25,210,150,'#2563eb',2,'5 4')+text(230,90,'ارتفاع')+text(210,180,'هرم: حجم = (مساحت قاعده × ارتفاع) ÷ ۳',12):
+   '<circle cx="210" cy="95" r="65" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>'+line(210,95,275,95,'#16a34a',3)+text(242,82,'r')+text(210,180,'کره: V = ۴/۳ πr³',15,'#166534','bold');
+  return text(210,95,'شکل را مرحله‌به‌مرحله تحلیل کن');
+ }
+ function enrich(){
+  root.querySelectorAll('.lesson-card:not([data-workshop])').forEach((card,i)=>{
+   let p=card.previousElementSibling,ch='';
+   while(p&&!ch){if(p.tagName==='H2')ch=p.textContent.trim();p=p.previousElementSibling}
+   const title=card.querySelector('h3')?.textContent||'';
+   const cap=ch.includes('هندسه')?'اجزای شکل را نام‌گذاری کن و رابطه‌ها را از روی فرض‌ها بخوان.':ch.includes('مجموعه‌ها')?'ناحیه رنگی را با عمل مجموعه‌ای خواسته‌شده تطبیق بده.':ch.includes('عددهای حقیقی')?'جایگاه عدد را روی محور مشخص کن و سپس آن را مقایسه کن.':ch.includes('توان و ریشه')?'به ارتباط بین ضرب تکراری، توان و ریشه توجه کن.':ch.includes('عبارت‌های جبری')?'هر قسمت شکل نماینده یک جمله از عبارت جبری است.':ch.includes('خط و معادله')?'نقطه‌ها و محل برخورد را روی محور مختصات بررسی کن.':ch.includes('عبارت‌های گویا')?'قبل از ساده‌سازی، عامل‌ها و محدودیت مخرج را مشخص کن.':'ابعاد شکل را پیدا کن و فرمول مناسب را انتخاب کن.';
+   const html='<section class="visual-workshop"><h4>نمای تصویری تکمیلی: '+title+'</h4><svg viewBox="0 0 420 205" role="img" aria-label="تصویر مرحله‌ای '+title.replace(/"/g,'')+'">'+graphic(ch,i)+'</svg><p class="vw-caption">'+cap+'</p><div class="vw-key"><span>۱. مشاهده شکل</span><span>۲. شناسایی داده‌ها</span><span>۳. ارتباط با مفهوم</span><span>۴. نتیجه‌گیری</span></div></section><div class="visual-check"><b>مکث و فکر کن:</b> بدون نگاه کردن به متن بالا، شکل را در دفترت رسم کن و با دو جمله توضیح بده هر بخش آن چه چیزی را نشان می‌دهد.</div>';
+   card.insertAdjacentHTML('beforeend',html);card.dataset.workshop='1';
+  });
+ }
+ new MutationObserver(enrich).observe(root,{childList:true,subtree:true});enrich();
+})();
+</script>
+
 </body>
 </html>
