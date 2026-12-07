@@ -194,5 +194,83 @@ footer{text-align:center;color:#94a3b8;font-size:11px;margin-top:16px}
  });
 })();
 </script>
+
+<style>
+/* Visual lesson layer: a clear diagram for every lesson subsection */
+.lesson-visual{margin:16px 0 4px;padding:14px;background:linear-gradient(145deg,#f8fbff,#eef5ff);border:1px solid #cfe0ff;border-radius:14px}
+.lesson-visual svg{display:block;width:100%;height:auto;max-height:230px}
+.lesson-visual figcaption{font-size:12px;color:#475569;text-align:center;margin-top:8px}
+.lesson-visual .vlabel{font:14px Tahoma,Arial,sans-serif;fill:#172554;text-anchor:middle}
+.lesson-visual .vsmall{font:12px Tahoma,Arial,sans-serif;fill:#334155;text-anchor:middle}
+.lesson-visual .vline{stroke:#3157c8;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.lesson-visual .vgreen{stroke:#15966a;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.lesson-card{overflow:hidden}
+</style>
+<script>
+(function(){
+ const root=document.getElementById('lessonContent');
+ if(!root)return;
+ const palettes={blue:'#dbeafe',green:'#dcfce7',yellow:'#fef3c7',pink:'#fce7f3'};
+ function svgFor(chapter,idx,title){
+  const n=idx%3, base=(body,cap)=>'<figure class="lesson-visual">'+body+'<figcaption>'+cap+'</figcaption></figure>';
+  const svg=(inner)=>'<svg viewBox="0 0 420 190" role="img" aria-label="شکل آموزشی '+title.replace(/"/g,'')+'">'+inner+'</svg>';
+  const t=(x,y,s,cls='vlabel')=>'<text x="'+x+'" y="'+y+'" class="'+cls+'">'+s+'</text>';
+  if(chapter.includes('مجموعه‌ها')){
+   if(n===0)return base(svg('<circle cx="165" cy="82" r="58" fill="'+palettes.blue+'" stroke="#3157c8" stroke-width="3"/><circle cx="245" cy="82" r="58" fill="'+palettes.green+'" fill-opacity=".85" stroke="#15966a" stroke-width="3"/>'+t(135,30,'A')+t(275,30,'B')+t(165,88,'۱، ۲')+t(210,88,'۳')+t(255,88,'۴، ۵')+t(210,170,'بخش مشترک = اشتراک','vsmall')),'نمودار ون: بخش هم‌پوشان، اعضای مشترک دو مجموعه را نشان می‌دهد.');
+   if(n===1)return base(svg('<rect x="45" y="35" width="330" height="115" rx="12" fill="#fff" stroke="#3157c8" stroke-width="3"/><rect x="110" y="60" width="200" height="65" rx="10" fill="'+palettes.green+'" stroke="#15966a" stroke-width="2"/>'+t(210,25,'مجموعه B')+t(210,100,'مجموعه A')+t(210,175,'A زیرمجموعه B است','vsmall')),'زیرمجموعه: همه اعضای A داخل B قرار گرفته‌اند.');
+   return base(svg('<rect x="35" y="55" width="105" height="75" rx="9" fill="'+palettes.blue+'" stroke="#3157c8" stroke-width="2"/><rect x="158" y="55" width="105" height="75" rx="9" fill="'+palettes.green+'" stroke="#15966a" stroke-width="2"/><rect x="281" y="55" width="105" height="75" rx="9" fill="'+palettes.yellow+'" stroke="#b7791f" stroke-width="2"/>'+t(87,85,'A ∪ B')+t(210,85,'A ∩ B')+t(333,85,'A − B')+t(210,165,'اجتماع · اشتراک · تفاضل','vsmall')),'سه عمل اصلی روی مجموعه‌ها را با هم مقایسه کن.');
+  }
+  if(chapter.includes('عددهای حقیقی')){
+   if(n===0)return base(svg('<path d="M35 90H390 M380 82l10 8-10 8" class="vline"/>'+[55,125,195,265,335].map((x,i)=>'<path d="M'+x+' 80v20" class="vline"/>'+t(x,125,['−۲','−۱','۰','۱','۲'][i])).join('')+t(230,35,'حرکت به راست: عدد بزرگ‌تر','vsmall')),'محور اعداد: جایگاه عددها و ترتیب آن‌ها.');
+   if(n===1)return base(svg('<rect x="55" y="35" width="135" height="105" rx="12" fill="'+palettes.blue+'" stroke="#3157c8" stroke-width="2"/><rect x="230" y="35" width="135" height="105" rx="12" fill="'+palettes.green+'" stroke="#15966a" stroke-width="2"/>'+t(122,70,'عددهای گویا')+t(122,100,'۳/۴ ، ۰٫۵')+t(297,70,'عددهای گنگ')+t(297,100,'√۲ ، π')+t(210,175,'هر دو گروه، عددهای حقیقی‌اند','vsmall')),'دسته‌بندی عددهای حقیقی به گویا و گنگ.');
+   return base(svg('<circle cx="210" cy="88" r="58" fill="'+palettes.yellow+'" stroke="#b7791f" stroke-width="3"/><path d="M210 88L265 88" class="vgreen"/>'+t(210,80,'۰')+t(280,82,'۵')+t(210,170,'|−۵| = ۵ واحد فاصله از صفر','vsmall')),'قدر مطلق، فاصله از صفر است و منفی نمی‌شود.');
+  }
+  if(chapter.includes('هندسه')){
+   if(n===0)return base(svg('<path d="M210 25L75 155H345Z" fill="'+palettes.blue+'" stroke="#3157c8" stroke-width="3"/>'+t(210,18,'A')+t(60,175,'B')+t(360,175,'C')+t(210,177,'A + B + C = ۱۸۰°','vsmall')),'در هر مثلث، مجموع زاویه‌های داخلی ۱۸۰ درجه است.');
+   if(n===1)return base(svg('<path d="M210 25L90 155H330Z" fill="'+palettes.green+'" stroke="#15966a" stroke-width="3"/><path d="M148 91l10 7m104-7l10 7" class="vline"/>'+t(210,18,'A')+t(75,175,'B')+t(345,175,'C')+t(210,115,'AB = AC','vsmall')),'مثلث متساوی‌الساقین: دو ساق برابر و دو زاویه قاعده برابرند.');
+   return base(svg('<path d="M45 145L145 35L235 145Z" fill="'+palettes.blue+'" stroke="#3157c8" stroke-width="3"/><path d="M255 145L325 35L395 145Z" fill="'+palettes.green+'" stroke="#15966a" stroke-width="3"/>'+t(140,175,'مثلث اول')+t(325,175,'مثلث دوم')+t(210,22,'ضلع‌ها و زاویه‌های متناظر','vsmall')),'برای اثبات هم‌نهشتی، اجزای متناظر دو مثلث را مقایسه کن.');
+  }
+  if(chapter.includes('توان و ریشه')){
+   if(n===0)return base(svg([0,1,2].map(i=>'<rect x="'+(55+i*105)+'" y="45" width="75" height="75" rx="10" fill="'+palettes.blue+'" stroke="#3157c8" stroke-width="2"/>'+t(92+i*105,90,'۲')).join('')+t(210,165,'۲³ = ۲ × ۲ × ۲ = ۸')),'توان، تعداد دفعات تکرار ضرب پایه در خودش را نشان می‌دهد.');
+   if(n===1)return base(svg('<rect x="100" y="35" width="220" height="110" fill="'+palettes.green+'" stroke="#15966a" stroke-width="3"/><path d="M210 35V145M100 90H320" class="vline"/>'+t(155,75,'مساحت ۹')+t(265,75,'۳')+t(155,125,'۳')+t(265,125,'۳')+t(210,175,'√۹ = ۳ چون ۳² = ۹','vsmall')),'ریشه دوم، طول ضلع مربعی با مساحت داده‌شده است.');
+   return base(svg('<path d="M55 140H365" class="vline"/><path d="M100 132V148M210 132V148M320 132V148" class="vline"/>'+t(100,115,'aᵐ')+t(210,115,'×')+t(320,115,'aⁿ')+t(210,55,'aᵐ × aⁿ = aᵐ⁺ⁿ')),'در ضرب توان‌های هم‌پایه، توان‌ها جمع می‌شوند.');
+  }
+  if(chapter.includes('عبارت‌های جبری')){
+   if(n===0)return base(svg('<rect x="70" y="35" width="280" height="115" fill="'+palettes.blue+'" stroke="#3157c8" stroke-width="3"/><path d="M210 35V150M70 92H350" class="vline"/>'+t(140,72,'x²')+t(280,72,'ax')+t(140,128,'bx')+t(280,128,'ab')+t(210,178,'مدل مساحتی (x+a)(x+b)','vsmall')),'مدل مساحتی برای درک ضرب دو عبارت جبری.');
+   if(n===1)return base(svg('<rect x="55" y="55" width="85" height="65" rx="8" fill="'+palettes.blue+'" stroke="#3157c8"/><rect x="165" y="55" width="85" height="65" rx="8" fill="'+palettes.green+'" stroke="#15966a"/><rect x="275" y="55" width="85" height="65" rx="8" fill="'+palettes.yellow+'" stroke="#b7791f"/>'+t(97,95,'۳x')+t(207,95,'۲x')+t(317,95,'۵x')+t(210,170,'۳x + ۲x = ۵x','vsmall')),'جمله‌های متشابه را می‌توان با جمع ضرایب ساده کرد.');
+   return base(svg('<path d="M60 100H360" class="vline"/><circle cx="125" cy="100" r="22" fill="'+palettes.green+'" stroke="#15966a" stroke-width="2"/><circle cx="295" cy="100" r="22" fill="'+palettes.blue+'" stroke="#3157c8" stroke-width="2"/>'+t(125,105,'x')+t(295,105,'−x')+t(210,45,'عامل مشترک را بیرون می‌کشیم')+t(210,165,'۶x + ۹ = ۳(۲x + ۳)','vsmall')),'تجزیه یعنی تبدیل جمع یا تفریق به ضرب عامل‌ها.');
+  }
+  if(chapter.includes('خط و معادله')){
+   if(n===0)return base(svg('<path d="M40 150H385M65 170V20" class="vline"/><path d="M65 135L340 35" stroke="#15966a" stroke-width="4" fill="none"/>'+t(335,24,'y = mx + b')+t(65,165,'۰','vsmall')+t(205,178,'محور x و y','vsmall')),'نمودار یک معادله خطی، خط راست است.');
+   if(n===1)return base(svg('<path d="M55 145H365M75 165V20" class="vline"/><path d="M95 125L315 55" stroke="#3157c8" stroke-width="3"/><circle cx="95" cy="125" r="5" fill="#15966a"/><circle cx="315" cy="55" r="5" fill="#15966a"/>'+t(95,108,'نقطه ۱')+t(315,38,'نقطه ۲')+t(210,180,'شیب = تغییر عمودی ÷ تغییر افقی','vsmall')),'شیب خط از تغییر y نسبت به تغییر x به دست می‌آید.');
+   return base(svg('<path d="M45 145H380M65 165V20" class="vline"/><path d="M80 130L320 35M80 45L320 145" stroke="#3157c8" stroke-width="3" fill="none"/><circle cx="200" cy="82" r="7" fill="#15966a"/>'+t(210,20,'نقطه برخورد دو خط')+t(210,180,'جواب دستگاه دو معادله','vsmall')),'جواب دستگاه، محل برخورد دو خط روی نمودار است.');
+  }
+  if(chapter.includes('عبارت‌های گویا')){
+   if(n===0)return base(svg('<text x="210" y="60" font-size="25" fill="#172554" text-anchor="middle">(x² − ۹) / (x − ۳)</text><path d="M70 82H350" class="vline"/>'+t(210,125,'= x + ۳  ،  x ≠ ۳')+t(210,165,'ابتدا تجزیه، سپس حذف عامل مشترک','vsmall')),'ساده‌سازی کسر جبری با حذف عامل مشترک انجام می‌شود.');
+   if(n===1)return base(svg('<rect x="65" y="40" width="125" height="100" rx="10" fill="'+palettes.blue+'" stroke="#3157c8" stroke-width="2"/><rect x="230" y="40" width="125" height="100" rx="10" fill="'+palettes.green+'" stroke="#15966a" stroke-width="2"/>'+t(127,80,'صورت‌ها')+t(127,110,'× هم')+t(292,80,'مخرج‌ها')+t(292,110,'× هم')+t(210,175,'ضرب کسرهای جبری','vsmall')),'در ضرب کسرها، صورت‌ها و مخرج‌ها جداگانه ضرب می‌شوند.');
+   return base(svg('<path d="M55 90H365" class="vline"/>'+t(210,55,'مخرج مشترک')+t(125,130,'a/b')+t(295,130,'c/d')+t(210,175,'برای جمع و تفریق، مخرج‌ها را یکسان کن','vsmall')),'برای جمع و تفریق عبارت‌های گویا، ابتدا مخرج مشترک می‌گیریم.');
+  }
+  if(chapter.includes('حجم و مساحت')){
+   if(n===0)return base(svg('<path d="M105 55Q210 5 315 55V125Q210 175 105 125Z" fill="'+palettes.blue+'" stroke="#3157c8" stroke-width="3"/><path d="M105 55Q210 105 315 55" class="vline"/>'+t(210,95,'r')+t(210,180,'کره: V = ۴/۳ πr³','vsmall')),'کره: شعاع از مرکز تا سطح و قطر دو برابر شعاع است.');
+   if(n===1)return base(svg('<path d="M210 25L85 145H335Z" fill="'+palettes.green+'" stroke="#15966a" stroke-width="3"/><path d="M210 25V145" stroke="#3157c8" stroke-width="2" stroke-dasharray="5 4"/>'+t(225,85,'h')+t(210,175,'حجم هرم = یک‌سوم مساحت قاعده × ارتفاع','vsmall')),'ارتفاع هرم، فاصله عمودی رأس تا صفحه قاعده است.');
+   return base(svg('<ellipse cx="210" cy="45" rx="75" ry="22" fill="'+palettes.blue+'" stroke="#3157c8" stroke-width="2"/><path d="M135 45V140M285 45V140M135 140A75 22 0 0 0 285 140" stroke="#3157c8" stroke-width="3" fill="none"/><path d="M210 45V140" class="vgreen"/>'+t(230,100,'h')+t(210,178,'استوانه: V = πr²h','vsmall')),'در حجم استوانه، مساحت دایره قاعده در ارتفاع ضرب می‌شود.');
+  }
+  return base(svg(t(210,95,'شکل را رسم و اجزای آن را نام‌گذاری کن')),'شکل کمکی برای این بخش.');
+ }
+ function decorate(){
+  const cards=root.querySelectorAll('.lesson-card:not([data-visual-done])');
+  cards.forEach((card,i)=>{
+   let prev=card.previousElementSibling,chapter='';
+   while(prev&&!chapter){if(prev.tagName==='H2')chapter=prev.textContent.trim();prev=prev.previousElementSibling}
+   const heading=card.querySelector('h3')?.textContent||'';
+   card.insertAdjacentHTML('beforeend',svgFor(chapter,i,heading));
+   card.dataset.visualDone='1';
+  });
+ }
+ new MutationObserver(decorate).observe(root,{childList:true,subtree:true});
+ decorate();
+})();
+</script>
+
 </body>
 </html>
