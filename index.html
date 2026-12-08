@@ -599,7 +599,7 @@ function deepDiveFor(name){
  const links=sources[name]||[];
  const resourceBox=links.length?'<section class="question-bank" style="margin-top:18px"><h4>منابع منتخب سؤال برای تمرین بیشتر</h4><p>برای هر فصل، منابع تستی و تشریحیِ در دسترس جدا شده‌اند. با انتخاب هر پیوند، مجموعه سؤال‌ها در صفحه منبع باز می‌شود.</p><ul>'+links.map(item=>'<li><a href="'+item[1]+'" target="_blank" rel="noopener noreferrer">'+item[0]+'</a> <small>('+item[2]+')</small></li>').join('')+'</ul><p class="note"><b>یادآوری:</b> تست‌های 1xAI طبق توضیح همان وب‌سایت با هوش مصنوعی تولید شده‌اند؛ برای آمادگی بهتر، آن‌ها را در کنار تمرین‌های تشریحی و سؤال‌های کتاب حل کن.</p></section>':'';
  const base=bank[name]?bank[name]():'';
- const cleaned=name==='فصل اول: مجموعه‌ها'?base:base.replace(/<section class="question-bank">[\s\S]*?<\/section>/g,'');
+ const cleaned=base.replace(/<section class="question-bank">[\s\S]*?<\/section>/g,'');
  return cleaned+chapterExamFor(name)+resourceBox;
 }
 
