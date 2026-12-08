@@ -180,8 +180,7 @@ footer{text-align:center;color:#94a3b8;font-size:11px;margin-top:16px}
  if(profile.minutes) minutes.value=profile.minutes;
  if(profile.studyMode) document.getElementById('studyMode').value=profile.studyMode;
  if(profile.chapter) document.getElementById('chapter').value=profile.chapter;
- if(profile.stage==='level'){timeStep.classList.add('hidden');levelStep.classList.remove('hidden')}
- if(profile.stage==='lesson'){timeStep.classList.add('hidden');showLesson(profile.chapter)}
+ // هر بار بارگذاری صفحه از صفحه آغازین شروع می‌شود؛ انتخاب‌های قبلی فقط در فرم باقی می‌مانند.
  if(profile.confidence) document.getElementById('confidence').value=profile.confidence;
  ['q1','q2','q3','q4','hardTopics'].forEach(id=>{if(profile[id])document.getElementById(id).value=profile[id]});
  timeForm.addEventListener('submit',e=>{
