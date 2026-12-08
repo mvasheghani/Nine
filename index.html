@@ -529,7 +529,41 @@ function deepDiveFor(name){
  'فصل هفتم: عبارت‌های گویا':chapterSevenDeepDive,
  'فصل هشتم: حجم و مساحت':chapterEightDeepDive
  };
- return bank[name]?bank[name]():'';
+ const sources={
+ 'فصل اول: مجموعه‌ها':[
+  ['1xAI ــ ۱۲ تست چهارگزینه‌ای با پاسخ تشریحی','https://1xai.ir/nemoone-soal/riazi-nohom/fasl-1','تستی'],
+  ['از درس ــ نمونه‌سؤال‌های تشریحی مجموعه‌ها','https://azdars.com/%D9%86%D9%85%D9%88%D9%86%D9%87-%D8%B3%D9%88%D8%A7%D9%84%D8%A7%D8%AA-%D8%AA%D8%B4%D8%B1%DB%8C%D8%AD%DB%8C-%D8%AF%D8%B1%D8%B3-%D9%85%D8%AC%D9%85%D9%88%D8%B9%D9%87%D9%87%D8%A7-%D8%B1%DB%8C/','تشریحی'],
+  ['ما معلمیم ــ فایل PDF نمونه‌سؤال فصل اول با پاسخ‌نامه','https://www.mamoallemim.com/wp-content/uploads/2024/10/%D9%86%D9%85%D9%88%D9%86%D9%87-%D8%B3%D9%88%D8%A7%D9%84-%D9%81%D8%B5%D9%84-%D8%A7%D9%88%D9%84-%D8%B1%DB%8C%D8%A7%D8%B6%DB%8C-%D9%86%D9%87%D9%85-%D8%A8%D8%A7-%D9%BE%D8%A7%D8%B3%D8%AE%D9%86%D8%A7%D9%85%D9%87.pdf','PDF']
+ ],
+ 'فصل دوم: عددهای حقیقی':[
+  ['1xAI ــ ۱۲ تست چهارگزینه‌ای با پاسخ تشریحی','https://1xai.ir/nemoone-soal/riazi-nohom/fasl-2','تستی'],
+  ['از درس ــ نمونه‌سؤال‌های تشریحی عددهای حقیقی','https://azdars.com/%D9%86%D9%85%D9%88%D9%86%D9%87-%D8%B3%D9%88%D8%A7%D9%84%D8%A7%D8%AA-%D8%AA%D8%B4%D8%B1%DB%8C%D8%AD%DB%8C-%D8%AF%D8%B1%D8%B3-%D8%B9%D8%AF%D8%AF%D9%87%D8%A7%DB%8C-%D8%AD%D9%82%DB%8C%D9%82%DB%8C-%D8%B1/','تشریحی'],
+  ['علی جبرا ــ ۱۵ نمونه سؤال ویدئویی فصل دوم','https://www.aligebra.com/school/9th/math9/sample-questions/ch2/','ویدئویی']
+ ],
+ 'فصل سوم: استدلال و اثبات در هندسه':[
+  ['1xAI ــ ۱۲ تست چهارگزینه‌ای با پاسخ تشریحی','https://1xai.ir/nemoone-soal/riazi-nohom/fasl-3','تستی'],
+  ['از درس ــ سؤال‌های تشریحی استدلال و اثبات','https://azdars.com/%D9%86%D9%85%D9%88%D9%86%D9%87-%D8%B3%D9%88%D8%A7%D9%84%D8%A7%D8%AA-%D8%AA%D8%B4%D8%B1%DB%8C%D8%AD%DB%8C-%D8%AF%D8%B1%D8%B3-%D8%A7%D8%B3%D8%AA%D8%AF%D9%84%D8%A7%D9%84-%D9%88-%D8%A7%D8%AB%D8%A8%D8%A7-3/','تشریحی ــ هم‌نهشتی'],
+  ['از درس ــ سؤال‌های تشریحی درس استدلال','https://azdars.com/%D9%86%D9%85%D9%88%D9%86%D9%87-%D8%B3%D9%88%D8%A7%D9%84%D8%A7%D8%AA-%D8%AA%D8%B4%D8%B1%DB%8C%D8%AD%DB%8C-%D8%AF%D8%B1%D8%B3-%D8%A7%D8%B3%D8%AA%D8%AF%D9%84%D8%A7%D9%84-%D9%88-%D8%A7%D8%AB%D8%A8%D8%A7-2/','تشریحی']
+ ],
+ 'فصل چهارم: توان و ریشه':[
+  ['1xAI ــ ۱۱ تست چهارگزینه‌ای با پاسخ تشریحی','https://1xai.ir/nemoone-soal/riazi-nohom/fasl-4','تستی']
+ ],
+ 'فصل پنجم: عبارت‌های جبری':[
+  ['1xAI ــ نمونه‌سؤال‌های چهارگزینه‌ای با پاسخ تشریحی','https://1xai.ir/nemoone-soal/riazi-nohom/fasl-5','تستی']
+ ],
+ 'فصل ششم: خط و معادله‌های خطی':[
+  ['1xAI ــ ۱۲ تست چهارگزینه‌ای با پاسخ تشریحی','https://1xai.ir/nemoone-soal/riazi-nohom/fasl-6','تستی']
+ ],
+ 'فصل هفتم: عبارت‌های گویا':[
+  ['1xAI ــ ۱۱ تست چهارگزینه‌ای با پاسخ تشریحی','https://1xai.ir/nemoone-soal/riazi-nohom/fasl-7','تستی']
+ ],
+ 'فصل هشتم: حجم و مساحت':[
+  ['1xAI ــ ۱۲ تست چهارگزینه‌ای با پاسخ تشریحی','https://1xai.ir/nemoone-soal/riazi-nohom/fasl-8','تستی']
+ ]
+ };
+ const links=sources[name]||[];
+ const resourceBox=links.length?'<section class="question-bank" style="margin-top:18px"><h4>منابع منتخب سؤال برای تمرین بیشتر</h4><p>برای هر فصل، منابع تستی و تشریحیِ در دسترس جدا شده‌اند. با انتخاب هر پیوند، مجموعه سؤال‌ها در صفحه منبع باز می‌شود.</p><ul>'+links.map(item=>'<li><a href="'+item[1]+'" target="_blank" rel="noopener noreferrer">'+item[0]+'</a> <small>('+item[2]+')</small></li>').join('')+'</ul><p class="note"><b>یادآوری:</b> تست‌های 1xAI طبق توضیح همان وب‌سایت با هوش مصنوعی تولید شده‌اند؛ برای آمادگی بهتر، آن‌ها را در کنار تمرین‌های تشریحی و سؤال‌های کتاب حل کن.</p></section>':'';
+ return (bank[name]?bank[name]():'')+resourceBox;
 }
 
 function showLesson(chapter){
