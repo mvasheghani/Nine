@@ -1,0 +1,879 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172554">
+<title>شروع یادگیری ریاضی نهم | Nine</title>
+<style>
+:root{--ink:#172554;--muted:#64748b;--line:#e2e8f0;--accent:#2563eb;--soft:#eff6ff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#f4f7fc;color:#0f172a;font-family:Tahoma,Arial,sans-serif;line-height:1.9;display:grid;place-items:center;padding:18px}
+.wrap{width:min(560px,100%)}
+header{text-align:center;margin-bottom:20px}
+.logo{color:#2563eb;font-size:12px;font-weight:bold;letter-spacing:1px}
+h1{font-size:clamp(23px,5vw,30px);color:var(--ink);margin:5px 0}
+header p{margin:0;color:var(--muted);font-size:14px}
+main{background:white;border:1px solid var(--line);border-radius:20px;padding:clamp(20px,5vw,32px);box-shadow:0 16px 45px #17255412}
+.step{font-size:12px;color:var(--muted);margin-bottom:10px}
+h2{font-size:20px;color:var(--ink);margin:0 0 7px}
+.hint{font-size:13px;color:var(--muted);margin:0 0 22px}
+label{display:block;font-weight:bold;font-size:14px;margin-bottom:8px}
+input,select{width:100%;border:1px solid #cbd5e1;border-radius:12px;padding:13px;font:inherit;background:white}
+input:focus,select:focus{outline:3px solid #2563eb20;border-color:var(--accent)}
+.field{margin:18px 0}
+button{border:0;border-radius:12px;padding:12px 18px;font:inherit;font-weight:bold;cursor:pointer}
+.primary{width:100%;background:var(--accent);color:white;margin-top:12px}
+.secondary{background:var(--soft);color:#1e40af}
+.actions{display:flex;gap:10px;margin-top:20px}
+.actions .primary{flex:1;margin:0}
+.question{padding:14px;border:1px solid var(--line);border-radius:13px;margin:12px 0}
+.question p{margin:0 0 8px;font-weight:bold;font-size:14px}
+.hidden{display:none!important}
+.notice{font-size:12px;color:var(--muted);margin-top:16px}
+.lesson-card{border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0;background:#fbfdff}.lesson-card h3{font-size:16px;color:var(--ink);margin:0 0 8px}.lesson-card p{font-size:14px;margin:0;line-height:2.1}.lesson-end{font-size:13px;color:var(--muted);padding:12px;background:var(--soft);border-radius:12px;margin-top:16px}.diagram{margin:16px 0;padding:12px;background:#f8fbff;border:1px solid #dbeafe;border-radius:14px}.diagram svg{display:block;width:100%;height:auto;max-height:250px}.diagram figcaption{font-size:12px;color:#475569;text-align:center;margin-top:8px}.lesson-card .formula{display:inline-block;background:#eff6ff;border-radius:7px;padding:1px 7px;color:#1d4ed8;font-weight:bold;direction:ltr}.lesson-card p{line-height:2.15}.lesson-card h3{display:flex;align-items:center;gap:8px}.lesson-card h3:before{content:'✦';color:#2563eb;font-size:12px}.success{padding:13px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;color:#166534;margin-top:15px;font-size:13px}
+footer{text-align:center;color:#94a3b8;font-size:11px;margin-top:16px}
+</style>
+
+<style>
+/* Animated, chapter-specific teaching panels */
+.chapter-animation{margin:22px 0;padding:18px;border:2px solid #93c5fd;border-radius:18px;background:linear-gradient(145deg,#f8fbff,#eff6ff);box-shadow:0 8px 24px #1e3a8a12}
+.chapter-animation h3{margin:0 0 8px;color:#1e3a8a;font-size:17px}
+.chapter-animation>p{font-size:14px;line-height:2;color:#334155}
+.chapter-animation svg{display:block;width:100%;height:auto;max-height:340px;margin:12px auto;background:#fff;border:1px solid #dbeafe;border-radius:14px}
+.animation-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:9px}
+.animation-steps p{margin:0;padding:10px;background:#fff;border:1px solid #dbeafe;border-radius:10px;font-size:13px;line-height:1.9}
+.animation-note{padding:10px 12px;background:#fffbeb;border-radius:10px;color:#854d0e!important}
+.anim-circle{animation:circleSlide 4s ease-in-out infinite alternate}
+.number-dot{animation:numberTravel 4s ease-in-out infinite alternate}
+.triangle-slide{animation:triangleMove 4s ease-in-out infinite alternate}
+.power-block{opacity:.25;animation:powerShow 3.6s ease-in-out infinite}
+.power-block.p1{animation-delay:.7s}.power-block.p2{animation-delay:1.4s}
+.line-draw{stroke-dasharray:500;stroke-dashoffset:500;animation:drawLine 3.5s ease-in-out infinite}
+.cancel-mark{stroke-dasharray:300;stroke-dashoffset:300;animation:cancelShow 3.5s ease-in-out infinite}
+.radius-pulse{animation:radiusPulse 1.8s ease-in-out infinite alternate;transform-origin:320px 165px}
+@keyframes circleSlide{from{transform:translateX(65px)}to{transform:translateX(-65px)}}
+@keyframes numberTravel{from{cx:115}to{cx:515}}
+@keyframes triangleMove{from{transform:translateX(0px)}to{transform:translateX(-255px)}}
+@keyframes powerShow{0%,15%{opacity:.2}45%,100%{opacity:1}}
+@keyframes drawLine{0%{stroke-dashoffset:500}65%,100%{stroke-dashoffset:0}}
+@keyframes cancelShow{0%{opacity:0;stroke-dashoffset:300}40%,100%{opacity:1;stroke-dashoffset:0}}
+@keyframes radiusPulse{from{opacity:.35}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.chapter-animation *{animation:none!important;stroke-dashoffset:0!important;opacity:1!important}}
+</style>
+
+
+<style>
+.interactive-lab{margin:22px 0;padding:18px;border:2px solid #86efac;border-radius:18px;background:linear-gradient(145deg,#f0fdf4,#f8fafc)}
+.interactive-lab h3{margin:0 0 6px;color:#166534}.interactive-lab>p{font-size:14px;color:#334155}
+.lab-stage{background:#fff;border:1px solid #d1fae5;border-radius:14px;overflow:hidden}
+.lab-svg{display:block;width:100%;height:auto;min-height:180px}
+.lab-controls{display:flex;align-items:center;gap:10px;margin-top:12px}
+.lab-controls input{flex:1;min-width:80px;accent-color:#16a34a}
+.lab-controls button{white-space:nowrap;font-size:12px;padding:9px 12px}
+.lab-controls button:disabled{opacity:.4;cursor:not-allowed}
+.lab-step{padding:10px 12px;background:#fff;border-radius:10px;font-weight:bold;color:#166534}
+.lab-instruction{font-size:12px!important;color:#64748b!important}
+@media(max-width:440px){.lab-controls{flex-wrap:wrap}.lab-controls input{order:-1;flex-basis:100%}}
+
+.chapter-exam{margin:24px 0;padding:18px;border:2px solid #64748b;border-radius:18px;background:#fff}
+.chapter-exam>h3{font-size:19px;color:#172554;margin:0 0 8px}
+.exam-intro,.exam-part>p{font-size:13px;color:#475569}
+.exam-part{padding:15px;border-radius:14px;margin:14px 0}
+.test-part{background:#eff6ff;border:1px solid #bfdbfe}
+.written-part{background:#f0fdf4;border:1px solid #bbf7d0}
+.exam-question{padding:12px 14px;margin:10px 0;background:#fff;border:1px solid #dbe4f0;border-radius:11px}
+.exam-question p{margin:0 0 8px}
+.exam-options{margin:0;padding-right:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:4px 18px}
+.answer-space{min-height:44px;border-bottom:1px dashed #94a3b8;color:#94a3b8;font-size:12px;padding:8px 0}
+.exam-keys{padding:14px;border:1px solid #cbd5e1;border-radius:12px;background:#f8fafc}
+.exam-keys details{background:#fff;border:1px solid #dbe4f0;border-radius:10px;padding:10px 12px;margin:9px 0}
+.exam-keys summary{cursor:pointer;font-weight:bold;color:#1e40af}
+.exam-keys li{margin:8px 0;line-height:2}
+@media print{.chapter-exam{break-inside:avoid}.exam-keys details{display:block}}
+
+</style>
+
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="logo">NINE · ریاضی نهم</div>
+<h1>قدم‌به‌قدم شروع می‌کنیم</h1>
+<p>در همان ابتدا زمان مطالعه و فصل موردنظرت را انتخاب کن؛ سپس سطح ریاضی‌ات را می‌سنجیم.</p>
+</header>
+<main>
+<section id="timeStep">
+<div class="step">مرحله ۱ از ۲</div>
+<h2>روزانه چقدر زمان داری؟</h2>
+<p class="hint">فقط زمانی را وارد کن که واقعاً می‌توانی برای ریاضی نهم کنار بگذاری.</p>
+<form id="timeForm">
+<div class="field">
+<label for="minutes">زمان مطالعه روزانه (دقیقه)</label>
+<input id="minutes" name="minutes" type="number" min="5" max="360" step="5" placeholder="مثلاً ۴۵" required>
+</div>
+<div class="field">
+<label for="studyMode">برای این جلسه چه کاری می‌خواهی انجام بدهی؟</label>
+<select id="studyMode" name="studyMode" required>
+<option value="">یک گزینه انتخاب کن</option>
+<option value="مرور درس">مرور درس</option>
+<option value="پاسخ‌دهی به سؤال‌ها و تمرین‌ها">پاسخ‌دهی به سؤال‌ها و تمرین‌ها</option>
+</select>
+</div>
+<div class="field">
+<label for="chapter">کدام فصل را می‌خواهی کار کنی؟</label>
+<select id="chapter" required>
+<option value="">یک فصل انتخاب کن</option>
+<option value="همه فصل‌ها">همه فصل‌ها</option>
+<option value="فصل اول: مجموعه‌ها">فصل اول: مجموعه‌ها</option>
+<option value="فصل دوم: عددهای حقیقی">فصل دوم: عددهای حقیقی</option>
+<option value="فصل سوم: استدلال و اثبات در هندسه">فصل سوم: استدلال و اثبات در هندسه</option>
+<option value="فصل چهارم: توان و ریشه">فصل چهارم: توان و ریشه</option>
+<option value="فصل پنجم: عبارت‌های جبری">فصل پنجم: عبارت‌های جبری</option>
+<option value="فصل ششم: خط و معادله‌های خطی">فصل ششم: خط و معادله‌های خطی</option>
+<option value="فصل هفتم: عبارت‌های گویا">فصل هفتم: عبارت‌های گویا</option>
+<option value="فصل هشتم: حجم و مساحت">فصل هشتم: حجم و مساحت</option>
+</select>
+</div>
+<button class="primary" type="submit">تأیید زمان و فصل و ادامه</button>
+</form>
+</section>
+<section id="levelStep" class="hidden">
+<div class="step">مرحله ۲ از ۲</div>
+<h2>حالا سطح ریاضی‌ات را بشناسیم</h2>
+<p class="hint">به چند سؤال کوتاه پاسخ بده. اگر جواب را نمی‌دانی، خالی بگذار.</p>
+<div class="field">
+<label for="confidence">خودت سطح ریاضی‌ات را چطور ارزیابی می‌کنی؟</label>
+<select id="confidence">
+<option value="نیاز به تقویت دارم">نیاز به تقویت دارم</option>
+<option value="متوسط">متوسط</option>
+<option value="خوب">خوب</option>
+<option value="قوی؛ تمرین چالشی می‌خواهم">قوی؛ تمرین چالشی می‌خواهم</option>
+</select>
+</div>
+<div class="question"><p>۱) حاصل ۵ + (−۸) چیست؟</p><input id="q1" placeholder="پاسخ"></div>
+<div class="question"><p>۲) حاصل ۱/۲ + ۱/۳ چیست؟</p><input id="q2" placeholder="پاسخ"></div>
+<div class="question"><p>۳) اگر ۲x + ۳ = ۱۱ باشد، x چند است؟</p><input id="q3" placeholder="پاسخ"></div>
+<div class="question"><p>۴) جذر ۴۹ چند است؟</p><input id="q4" placeholder="پاسخ"></div>
+<div class="field">
+<label for="hardTopics">کدام مبحث‌ها برایت سخت‌ترند؟ (اختیاری)</label>
+<input id="hardTopics" placeholder="مثلاً کسرها یا هندسه">
+</div>
+<div class="actions">
+<button class="secondary" type="button" id="backToTime">بازگشت</button>
+<button class="primary" type="button" id="toChapter">ثبت پاسخ‌ها و پایان</button>
+</div>
+<div id="result" class="success hidden" role="status"></div>
+</section>
+
+<section id="lessonStep" class="hidden"><div class="step">مرور درس · محتوای فصل انتخابی</div><h2 id="lessonHeading"></h2><p class="hint">درس را با دقت بخوان. فرمول‌ها، نکته‌ها و مثال‌ها را در دفترت یادداشت کن.</p><div id="lessonContent"></div><div class="actions"><button class="secondary" type="button" id="lessonBack">بازگشت</button><button class="primary" type="button" id="lessonDone">پایان مرور درس</button></div></section>
+<p class="notice">اطلاعات فقط در همین مرورگر ذخیره می‌شود و خودکار به جایی ارسال نمی‌شود.</p>
+</main>
+<footer>پروژه یادگیری ریاضی نهم · Nine</footer>
+</div>
+<script>
+(() => {
+ const key='nine-study-profile-v3';
+ const lessonData={"فصل اول: مجموعه‌ها":[["۱. مفهوم مجموعه و نمایش آن","مجموعه، دسته‌ای از اشیای مشخص و متمایز است؛ یعنی بتوانیم با قطعیت بگوییم یک شیء عضو آن هست یا نه. مجموعه‌ها را معمولاً با حروف بزرگ مانند A و B نام‌گذاری می‌کنیم و اعضا را داخل آکولاد می‌نویسیم: A={۱،۲،۳}. اگر ۲ عضو A باشد می‌نویسیم ۲∈A و اگر ۵ عضو آن نباشد می‌نویسیم ۵∉A. ترتیب اعضا مهم نیست و تکرار عضو، مجموعه را تغییر نمی‌دهد؛ پس {۱،۲،۲} همان {۱،۲} است. مجموعه تهی هیچ عضوی ندارد و با ∅ نشان داده می‌شود."],["۲. مجموعه‌های برابر و زیرمجموعه","دو مجموعه وقتی برابرند که دقیقاً اعضای یکسانی داشته باشند؛ ترتیب نوشتن مهم نیست. اگر هر عضو A در B نیز باشد، A زیرمجموعه B است و می‌نویسیم A⊆B. هر مجموعه زیرمجموعه خودش است و مجموعه تهی زیرمجموعه هر مجموعه‌ای است. برای نشان دادن نابرابری دو مجموعه کافی است عضوی پیدا کنیم که فقط در یکی از آن‌ها باشد. مجموعه‌ها را می‌توان با نوشتن اعضا، بیان ویژگی اعضا یا نمودار ون نمایش داد."],["۳. اجتماع، اشتراک و تفاضل","اجتماع A و B شامل همه اعضایی است که دست‌کم در یکی از دو مجموعه باشند: A∪B. اشتراک شامل اعضای مشترک است: A∩B. تفاضل A−B شامل اعضایی از A است که در B نیستند. مثال: اگر A={۱،۲،۳} و B={۳،۴} باشد، اجتماع {۱،۲،۳،۴}، اشتراک {۳}، A−B={۱،۲} و B−A={۴} است. در نمودار ون، اجتماع هر دو ناحیه، اشتراک بخش هم‌پوشان و تفاضل بخش مخصوص مجموعه اول است. ترتیب تفاضل مهم است اما اجتماع و اشتراک جابه‌جایی‌پذیرند."],["۴. مجموعه‌ها و احتمال","اگر همه حالت‌های ممکن یک آزمایش را در مجموعه‌ای به نام فضای نمونه S بنویسیم، هر پیشامد زیرمجموعه‌ای از S است. احتمال پیشامد A در حالت‌های هم‌شانس برابر است با تعداد حالت‌های مطلوب تقسیم بر تعداد کل حالت‌ها: P(A)=n(A)/n(S). احتمال عددی بین صفر و یک است؛ پیشامد غیرممکن احتمال صفر و پیشامد حتمی احتمال یک دارد. مثال: در پرتاب یک تاس، فضای نمونه {۱،۲،۳،۴،۵،۶} است. احتمال آمدن عدد زوج ۳/۶=۱/۲ است. برای حل، ابتدا فضای نمونه را درست بنویس، سپس حالت‌های مطلوب را بشمار."]],"فصل دوم: عددهای حقیقی":[["۱. عددهای گویا","عدد گویا عددی است که بتوان آن را به صورت a/b نوشت؛ a و b عدد صحیح‌اند و b≠۰. کسرها، عددهای صحیح و اعشارهای مختوم یا متناوب گویا هستند. برای مقایسه کسرها می‌توان مخرج مشترک گرفت یا آن‌ها را به اعشار تبدیل کرد. در جمع و تفریق کسرها ابتدا مخرج مشترک می‌گیریم؛ در ضرب صورت‌ها و مخرج‌ها را در هم ضرب می‌کنیم؛ در تقسیم، کسر دوم را معکوس و سپس ضرب می‌کنیم. تقسیم بر صفر تعریف نشده است."],["۲. عددهای حقیقی و محور","عددهای حقیقی از دو گروه اصلی تشکیل می‌شوند: گویا و گنگ. عدد گنگ را نمی‌توان به صورت کسر دو عدد صحیح نوشت و نمایش اعشاری آن نامتناهی و غیرمتناوب است؛ مانند √۲ و π. همه عددهای حقیقی را می‌توان روی محور نمایش داد. هرچه عدد روی محور به سمت راست‌تر باشد بزرگ‌تر است. بین هر دو عدد حقیقی، بی‌نهایت عدد حقیقی وجود دارد. ریشه دوم عدد مثبت، عددی مثبت است که مربع آن برابر عدد داده‌شده باشد."],["۳. قدر مطلق","قدر مطلق یک عدد فاصله آن از صفر روی محور است؛ بنابراین هرگز منفی نیست. اگر a مثبت یا صفر باشد |a|=a و اگر a منفی باشد |a|=−a. برای نمونه |−۷|=۷ و |۴|=۴. فاصله دو عدد a و b برابر |a−b| است. معادله |x|=۵ دو جواب x=۵ و x=−۵ دارد، چون هر دو عدد پنج واحد از صفر فاصله دارند."],["۴. محاسبه تقریبی و ریشه‌ها","برای تقریب یک عدد گنگ، مقدار آن را بین دو عدد معلوم قرار می‌دهیم. مثلاً چون ۴<۵<۹، پس ۲<√۵<۳. برای تقریب دقیق‌تر از مربع عددهای اعشاری نزدیک استفاده می‌کنیم یا از ماشین‌حساب کمک می‌گیریم. در گرد کردن، رقم بعد از مرتبه موردنظر را بررسی می‌کنیم: اگر ۵ یا بیشتر باشد یک واحد به رقم آخر اضافه می‌کنیم و اگر کمتر از ۵ باشد آن را تغییر نمی‌دهیم. در پاسخ تقریبی، علامت ≈ به کار می‌رود."]],"فصل سوم: استدلال و اثبات در هندسه":[
+["۱. استدلال؛ از دانسته‌ها به نتیجه","استدلال یعنی با تکیه بر اطلاعات درست، به نتیجه‌ای منطقی برسیم. در استدلال قیاسی از یک قانون کلی استفاده می‌کنیم تا درباره یک حالت خاص نتیجه بگیریم. مثال: همه زاویه‌های قائمه ۹۰ درجه‌اند؛ زاویه A قائمه است؛ پس اندازه زاویه A برابر ۹۰ درجه است. در استدلال استقرایی چند نمونه را بررسی می‌کنیم و از آن‌ها یک حدس می‌سازیم؛ اما مشاهده چند نمونه به‌تنهایی اثبات قطعی یک حکم همگانی نیست. برای رد یک حکم کلی، یک مثال نقض کافی است. در هندسه، ظاهر شکل یا اندازه‌گیری با خط‌کش و نقاله به‌تنهایی دلیل اثبات نیست."],
+["۲. فرض، حکم و روش نوشتن اثبات","فرض، اطلاعاتی است که مسئله در اختیار ما می‌گذارد؛ حکم، چیزی است که باید درستی آن را نشان دهیم. برای نوشتن اثبات، ابتدا فرض‌ها را مرتب می‌کنیم، سپس حکم را می‌نویسیم و بعد مرحله‌به‌مرحله از تعریف‌ها، ویژگی‌ها و قضیه‌های شناخته‌شده کمک می‌گیریم. هر مرحله باید دلیل داشته باشد. مثال: اگر گفته شود AB=AC، این برابری فرض مسئله است. اگر بخواهیم ثابت کنیم زاویه B با زاویه C برابر است، این عبارت حکم ماست. شکل را رسم و نقاط و ضلع‌ها را نام‌گذاری می‌کنیم، اما توجه داریم که شکل فقط راهنمای فکر کردن است و جای دلیل منطقی را نمی‌گیرد."],
+["۳. مثلث متساوی‌الساقین و زاویه‌های قاعده","مثلثی که دو ضلع آن برابر باشند، متساوی‌الساقین نام دارد. اگر در مثلث ABC داشته باشیم AB=AC، ضلع‌های AB و AC ساق‌ها و ضلع BC قاعده است. زاویه‌های مقابل ساق‌های برابر، یعنی زاویه B و زاویه C، با هم برابرند. عکس این ویژگی نیز درست است: اگر دو زاویه یک مثلث برابر باشند، ضلع‌های روبه‌روی آن‌ها برابرند. مثال حل‌شده: اگر زاویه رأس A برابر ۴۰ درجه باشد، چون دو زاویه قاعده برابرند و مجموع زاویه‌های مثلث ۱۸۰ درجه است، هر کدام برابر (۱۸۰−۴۰)÷۲=۷۰ درجه می‌شود."],
+["۴. مجموع زاویه‌های داخلی مثلث","مجموع سه زاویه داخلی هر مثلث ۱۸۰ درجه است. اگر زاویه‌های مثلث را A، B و C بنامیم، داریم A+B+C=۱۸۰°. مثال: در مثلثی دو زاویه ۵۰ و ۶۰ درجه‌اند؛ زاویه سوم برابر ۱۸۰−۵۰−۶۰=۷۰ درجه است. در مثلث قائم‌الزاویه یکی از زاویه‌ها ۹۰ درجه است، پس دو زاویه دیگر مجموعاً ۹۰ درجه می‌شوند. در مثلث متساوی‌الاضلاع هر سه زاویه برابرند؛ بنابراین هر زاویه ۶۰ درجه است."],
+["۵. هم‌نهشتی مثلث‌ها؛ مفهوم و کاربرد","دو مثلث هم‌نهشت‌اند اگر بتوان آن‌ها را با جابه‌جایی، چرخاندن یا برگرداندن دقیقاً بر هم منطبق کرد. در این صورت ضلع‌ها و زاویه‌های متناظر برابرند. برای تشخیص هم‌نهشتی باید یکی از حالت‌های معتبر را بررسی کنیم: ضلع-ضلع-ضلع (سه ضلع متناظر برابر)، ضلع-زاویه-ضلع (دو ضلع و زاویه بین آن‌ها برابر)، زاویه-ضلع-زاویه (دو زاویه و ضلع بین آن‌ها برابر). در مثلث قائم‌الزاویه، برابری وتر و یک ضلع متناظر نیز برای هم‌نهشتی کافی است. صرف برابر بودن سه زاویه، هم‌نهشتی را ثابت نمی‌کند؛ ممکن است فقط تشابه داشته باشیم."],
+["۶. مثال حل‌شده هم‌نهشتی","فرض کنید در دو مثلث ABC و DEF داشته باشیم AB=DE، AC=DF و زاویه A=زاویه D. زاویه A بین دو ضلع AB و AC قرار دارد و زاویه D نیز بین DE و DF است؛ پس دو ضلع و زاویه بین آن‌ها برابرند. بنابراین دو مثلث به حالت ضلع-زاویه-ضلع هم‌نهشت‌اند. بعد از این نتیجه می‌توانیم بگوییم BC=EF و زاویه B=زاویه E و زاویه C=زاویه F؛ زیرا اجزای متناظر مثلث‌های هم‌نهشت برابرند. در نوشتن نام مثلث‌ها، ترتیب رأس‌ها باید متناظر باشد: ABC↔DEF."],
+["۷. راهبرد حل مسئله‌های هندسی","۱) شکل را دقیق رسم کن. ۲) داده‌ها را روی شکل علامت بزن؛ مثلاً ضلع‌های برابر را با خط‌های کوچک و زاویه‌های برابر را با کمان نشان بده. ۳) خواسته مسئله را مشخص کن. ۴) ببین آیا می‌توانی دو مثلث هم‌نهشت پیدا کنی یا از مجموع زاویه‌های مثلث و ویژگی‌های مثلث متساوی‌الساقین استفاده کنی. ۵) هر نتیجه را همراه دلیل بنویس. ۶) در پایان بررسی کن آیا دقیقاً همان چیزی را ثابت کرده‌ای که مسئله خواسته است. از حدس زدن بر اساس ظاهر شکل خودداری کن."],
+["۸. تشابه و تفاوت آن با هم‌نهشتی","دو شکل متشابه، زاویه‌های متناظر برابر و ضلع‌های متناظر متناسب دارند. در دو مثلث متشابه، شکل یکسان است اما اندازه‌ها ممکن است متفاوت باشد. نسبت ضلع‌های متناظر را ضریب تشابه می‌نامیم. اگر ضریب تشابه k باشد، نسبت محیط‌ها k و نسبت مساحت‌ها k² است. در هم‌نهشتی، اندازه و شکل هر دو یکسان‌اند و ضریب تشابه برابر ۱ است. پس هر دو مثلث هم‌نهشت، متشابه نیز هستند؛ اما دو مثلث متشابه لزوماً هم‌نهشت نیستند."]
+],"فصل چهارم: توان و ریشه":[["۱. توان صحیح","در aⁿ، عدد a پایه و n توان است. توان طبیعی یعنی تعداد دفعاتی که پایه در خودش ضرب می‌شود. برای پایه ناصفر، a⁰=۱ و a⁻ⁿ=۱/aⁿ. در ضرب توان‌های هم‌پایه توان‌ها جمع می‌شوند: aᵐ×aⁿ=aᵐ⁺ⁿ. در تقسیم توان‌های هم‌پایه توان‌ها کم می‌شوند: aᵐ/aⁿ=aᵐ⁻ⁿ، به شرط ناصفر بودن پایه و مخرج. توانِ توان در هم ضرب می‌شود: (aᵐ)ⁿ=aᵐⁿ. توانِ حاصل‌ضرب روی هر عامل پخش می‌شود: (ab)ⁿ=aⁿbⁿ."],["۲. نماد علمی","برای نوشتن عددهای بسیار بزرگ یا بسیار کوچک از نماد علمی استفاده می‌کنیم: a×۱۰ⁿ که در آن ۱≤|a|<۱۰ و n عدد صحیح است. برای عدد بزرگ، ممیز را به چپ می‌بریم و توان مثبت می‌شود؛ برای عدد کوچک، ممیز را به راست می‌بریم و توان منفی می‌شود. مثال: ۴۵۰۰۰۰۰=۴٫۵×۱۰⁶ و ۰٫۰۰۰۳۲=۳٫۲×۱۰⁻⁴. در ضرب نمادهای علمی، ضریب‌ها را ضرب و توان‌های ۱۰ را جمع می‌کنیم."],["۳. ریشه‌گیری","ریشه دوم عدد نامنفی a عددی نامنفی است که مربعش a شود و با √a نشان داده می‌شود. برای نمونه √۶۴=۸. ریشه دوم عدد منفی در مجموعه اعداد حقیقی تعریف نمی‌شود. اگر a≥۰ باشد، (√a)²=a. اما √(a²)=|a|، نه همیشه a؛ زیرا قدر مطلق باید نامنفی باشد. برای ساده کردن رادیکال، عامل‌های مربع کامل را جدا می‌کنیم: √۱۲=√(۴×۳)=۲√۳."],["۴. جمع و تفریق رادیکال‌ها","تنها رادیکال‌هایی را می‌توان مستقیم جمع یا تفریق کرد که پس از ساده‌سازی قسمت رادیکالی یکسان داشته باشند. مانند ۳√۲+۵√۲=۸√۲. اما √۲+√۳ را نمی‌توان به یک رادیکال ساده تبدیل کرد. ابتدا هر رادیکال را ساده کن، سپس ضریب‌های رادیکال‌های هم‌نوع را جمع یا کم کن. در ضرب رادیکال‌های نامنفی، √a×√b=√(ab)."]],"فصل پنجم: عبارت‌های جبری":[["۱. عبارت جبری و جمله‌های متشابه","عبارت جبری از عددها، متغیرها و عمل‌ها ساخته می‌شود. در ۳x+۵، x متغیر و ۳ ضریب آن است. جمله‌های متشابه بخش حرفی و توان‌های یکسان دارند؛ مثلاً ۲x و ۷x متشابه‌اند اما x و x² متشابه نیستند. فقط جمله‌های متشابه را می‌توان با هم جمع یا تفریق کرد: ۲x+۷x=۹x. خاصیت توزیع‌پذیری می‌گوید a(b+c)=ab+ac."],["۲. اتحادها","اتحاد تساوی‌ای است که برای همه مقدارهای مجاز متغیرها درست باشد. اتحاد مربع مجموع: (a+b)²=a²+۲ab+b². اتحاد مربع تفاضل: (a−b)²=a²−۲ab+b². اتحاد مزدوج: (a+b)(a−b)=a²−b². اتحاد جمله مشترک: (x+a)(x+b)=x²+(a+b)x+ab. در به‌کارگیری اتحادها، علامت‌ها را با دقت بنویس؛ به‌ویژه جمله میانی مربع تفاضل منفی است."],["۳. تجزیه عبارت‌های جبری","تجزیه یعنی نوشتن یک عبارت به صورت ضرب عامل‌ها؛ برعکسِ بسط دادن است. ابتدا عامل مشترک همه جمله‌ها را پیدا کن: ۶x+۹=۳(۲x+۳). همچنین می‌توان از اتحادها برای تجزیه استفاده کرد: a²−b²=(a−b)(a+b) و a²+۲ab+b²=(a+b)². پس از تجزیه، با بسط دادن حاصل را بررسی کن تا مطمئن شوی عبارت اولیه به دست می‌آید."],["۴. نابرابری و نامعادله","برای مقایسه عددها از < و > استفاده می‌کنیم. اگر به دو طرف نابرابری یک عدد یکسان اضافه یا کم کنیم، جهت علامت عوض نمی‌شود. ضرب یا تقسیم دو طرف در عدد مثبت نیز جهت را حفظ می‌کند؛ اما ضرب یا تقسیم در عدد منفی جهت نابرابری را برعکس می‌کند. نامعادله مانند معادله است، با این تفاوت که جواب آن معمولاً مجموعه‌ای از عددهاست. برای نمونه x+۳>۷ یعنی x>۴. جواب را می‌توان روی محور با دایره باز یا بسته نمایش داد."]],"فصل ششم: خط و معادله‌های خطی":[["۱. معادله خط","معادله خط رابطه‌ای میان x و y است که نمودارش یک خط راست می‌شود. شکل رایج آن y=mx+b است؛ m شیب خط و b عرض از مبدأ است. برای رسم خط، دو مقدار برای x انتخاب می‌کنیم، y متناظر را حساب می‌کنیم و دو نقطه را به هم وصل می‌کنیم. اگر معادله به شکل ax+by=c باشد، می‌توان با جای‌گذاری مقدارهای مناسب دو نقطه پیدا کرد."],["۲. شیب خط و عرض از مبدأ","شیب نشان می‌دهد با یک واحد حرکت افقی، y چه مقدار تغییر می‌کند. برای دو نقطه (x₁,y₁) و (x₂,y₂)، شیب m=(y₂−y₁)/(x₂−x₁) است، به شرط x₂≠x₁. شیب مثبت یعنی خط از چپ به راست بالا می‌رود؛ شیب منفی یعنی پایین می‌آید؛ خط افقی شیب صفر دارد. عرض از مبدأ محل برخورد خط با محور y است و در y=mx+b برابر b است."],["۳. معادله‌های خطی و دستگاه","دستگاه دو معادله خطی دو مجهولی را باید هم‌زمان برقرار کنیم. جواب دستگاه، زوج مرتب (x,y)ای است که هر دو معادله را درست کند. در روش جای‌گذاری، یکی از مجهول‌ها را از یک معادله به دست می‌آوریم و در معادله دیگر قرار می‌دهیم. در روش حذف، معادله‌ها را طوری جمع یا تفریق می‌کنیم که یکی از مجهول‌ها حذف شود. از نظر نموداری، جواب دستگاه محل برخورد دو خط است: دو خط متقاطع یک جواب، دو خط موازیِ متمایز بدون جواب و دو خط منطبق بی‌نهایت جواب دارند."],["۴. بررسی جواب","پس از حل دستگاه، مقدارهای به‌دست‌آمده را در هر دو معادله اصلی جای‌گذاری کن. اگر هر دو تساوی درست شدند، جواب صحیح است. هنگام حل مراقب علامت منفی و پرانتزها باش. اگر ضرایب را برای حذف مجهول در عددی ضرب می‌کنی، باید تمام جمله‌های همان معادله را در آن عدد ضرب کنی."]],"فصل هفتم: عبارت‌های گویا":[["۱. مفهوم عبارت گویا","عبارت گویا کسری است که صورت و مخرج آن چندجمله‌ای باشند و مخرج صفر نباشد. پیش از هر ساده‌سازی، مقدارهایی را که مخرج را صفر می‌کنند مشخص کن؛ این مقدارها از دامنه عبارت حذف می‌شوند. برای مثال در (x+۲)/(x−۳)، شرط x≠۳ است. ساده‌کردن کسر جبری مانند کسر عددی با تجزیه صورت و مخرج و حذف عامل‌های مشترک انجام می‌شود، نه حذف جمله‌های جداگانه."],["۲. ساده کردن و ضرب","برای ساده‌کردن، صورت و مخرج را تا حد امکان تجزیه کن و عامل مشترک را حذف کن. مثال: (x²−۹)/(x−۳) را با تجزیه صورت به (x−۳)(x+۳)/(x−۳) تبدیل می‌کنیم؛ پس برای x≠۳ برابر x+۳ است. در ضرب عبارت‌های گویا، صورت‌ها را در هم و مخرج‌ها را در هم ضرب می‌کنیم؛ بهتر است پیش از ضرب، عامل‌های مشترک را ساده کنیم."],["۳. جمع و تفریق عبارت‌های گویا","برای جمع یا تفریق، ابتدا مخرج مشترک پیدا می‌کنیم. اگر مخرج‌ها برابر باشند، صورت‌ها را جمع یا تفریق می‌کنیم. اگر متفاوت باشند، مخرج مشترک می‌سازیم و هر صورت را به عامل لازم ضرب می‌کنیم. پرانتزها را در تفریق با دقت باز کن. در پایان صورت را ساده و در صورت امکان تجزیه کن؛ شرط‌های اولیه مخرج‌ها همچنان برقرارند."],["۴. تقسیم و تقسیم چندجمله‌ای‌ها","برای تقسیم دو عبارت گویا، کسر دوم را معکوس کرده و ضرب می‌کنیم؛ هیچ‌یک از مخرج‌ها و همچنین صورت کسر دوم نباید صفر شوند. در تقسیم چندجمله‌ای‌ها، جمله‌ها را بر اساس توان مرتب می‌کنیم، جمله اول مقسوم را بر جمله اول مقسوم‌علیه تقسیم می‌کنیم و حاصل را در مقسوم‌علیه ضرب و از مقسوم کم می‌کنیم؛ این روند تا وقتی ادامه می‌یابد که درجه باقی‌مانده از درجه مقسوم‌علیه کمتر شود. رابطه بررسی: مقسوم = مقسوم‌علیه × خارج‌قسمت + باقی‌مانده."]],"فصل هشتم: حجم و مساحت":[["۱. کره","کره مجموعه نقاطی در فضاست که فاصله‌شان از نقطه‌ای ثابت به نام مرکز برابر شعاع r است. قطر کره دو برابر شعاع است: d=۲r. مساحت سطح کره برابر ۴πr² و حجم آن برابر (۴/۳)πr³ است. اگر شعاع دو برابر شود، مساحت سطح چهار برابر و حجم هشت برابر می‌شود. در محاسبه، واحد طول، واحد مربع برای مساحت و واحد مکعب برای حجم را فراموش نکن."],["۲. هرم","هرم جسمی است که یک قاعده چندضلعی و وجه‌های جانبی مثلثی دارد که در رأس مشترک‌اند. حجم هرم برابر یک‌سوم مساحت قاعده ضرب‌در ارتفاع عمودی است: V=(۱/۳)Bh؛ B مساحت قاعده و h فاصله عمودی رأس تا صفحه قاعده است. ارتفاع مایل وجه مثلثی با ارتفاع عمودی هرم یکی نیست. برای سطح کل، مساحت قاعده و مساحت همه وجه‌های جانبی را جمع می‌کنیم."],["۳. مخروط","مخروط دایره‌ای قائم یک قاعده دایره‌ای و یک رأس دارد. حجم آن مانند هرم یک‌سوم مساحت قاعده در ارتفاع است: V=(۱/۳)πr²h. مساحت جانبی مخروط πrℓ است که ℓ ارتفاع مایل یا سازنده مخروط است؛ مساحت کل برابر πrℓ+πr² است. در محاسبه حجم از ارتفاع عمودی h استفاده می‌شود، نه ارتفاع مایل ℓ."],["۴. انتخاب فرمول و حل مسئله","پیش از جای‌گذاری عددها مشخص کن مسئله درباره مساحت سطح است یا حجم. شعاع را از قطر با تقسیم بر دو به دست آور. همه اندازه‌ها باید واحد یکسان داشته باشند. اگر ارتفاع مایل مخروط لازم است و شعاع و ارتفاع عمودی داده شده‌اند، از قضیه فیثاغورس استفاده می‌کنیم: ℓ²=r²+h². پاسخ نهایی را با واحد درست بنویس و اگر π مقدار تقریبی خواسته شده، از ۳٫۱۴ استفاده کن."]]};
+ const lessonStep=document.getElementById('lessonStep');
+ const lessonHeading=document.getElementById('lessonHeading');
+ const lessonContent=document.getElementById('lessonContent');
+ const timeStep=document.getElementById('timeStep');
+ const levelStep=document.getElementById('levelStep');
+ const timeForm=document.getElementById('timeForm');
+ const minutes=document.getElementById('minutes');
+ const result=document.getElementById('result');
+ let profile={};
+ try{profile=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){profile={}}
+ if(profile.minutes) minutes.value=profile.minutes;
+ if(profile.studyMode) document.getElementById('studyMode').value=profile.studyMode;
+ if(profile.chapter) document.getElementById('chapter').value=profile.chapter;
+ // هر بار بارگذاری صفحه از صفحه آغازین شروع می‌شود؛ انتخاب‌های قبلی فقط در فرم باقی می‌مانند.
+ if(profile.confidence) document.getElementById('confidence').value=profile.confidence;
+ ['q1','q2','q3','q4','hardTopics'].forEach(id=>{if(profile[id])document.getElementById(id).value=profile[id]});
+ timeForm.addEventListener('submit',e=>{
+  e.preventDefault();
+  if(!timeForm.reportValidity())return;
+  const selectedChapter=document.getElementById('chapter').value;
+  const selectedMode=document.getElementById('studyMode').value;
+  if(!selectedMode){document.getElementById('studyMode').focus();return}
+  if(!selectedChapter){document.getElementById('chapter').focus();return}
+  profile.minutes=minutes.value;profile.chapter=selectedChapter;profile.studyMode=selectedMode;
+  if(selectedMode==='مرور درس'){
+   profile.stage='lesson';localStorage.setItem(key,JSON.stringify(profile));timeStep.classList.add('hidden');showLesson(selectedChapter);
+  }else{
+   profile.stage='level';localStorage.setItem(key,JSON.stringify(profile));timeStep.classList.add('hidden');levelStep.classList.remove('hidden');
+  }
+ });
+
+ function diagramFor(chapter){
+  const common='fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"';
+  const label='font-family="Tahoma,Arial,sans-serif" font-size="14" fill="#172554" text-anchor="middle"';
+  const diagrams={
+   "فصل اول: مجموعه‌ها":'<svg viewBox="0 0 360 190" role="img" aria-label="نمودار ون اجتماع و اشتراک دو مجموعه"><circle cx="145" cy="86" r="58" fill="#bfdbfe" fill-opacity=".65" stroke="#2563eb" stroke-width="3"/><circle cx="215" cy="86" r="58" fill="#bbf7d0" fill-opacity=".65" stroke="#16a34a" stroke-width="3"/><text x="115" y="35" '+label+'>A</text><text x="245" y="35" '+label+'>B</text><text x="180" y="91" '+label+'>A ∩ B</text><text x="180" y="170" '+label+'>A ∪ B یعنی هر دو ناحیه</text></svg>',
+   "فصل دوم: عددهای حقیقی":'<svg viewBox="0 0 360 160" role="img" aria-label="محور اعداد حقیقی"><path d="M25 80 H335 M325 72 L335 80 L325 88" '+common+'/><path d="M90 72 V88 M160 72 V88 M230 72 V88 M300 72 V88" '+common+'/><circle cx="90" cy="80" r="5" fill="#2563eb"/><circle cx="160" cy="80" r="5" fill="#2563eb"/><circle cx="230" cy="80" r="5" fill="#2563eb"/><circle cx="300" cy="80" r="5" fill="#2563eb"/><text x="90" y="112" '+label+'>−۲</text><text x="160" y="112" '+label+'>−۱</text><text x="230" y="112" '+label+'>۰</text><text x="300" y="112" '+label+'>۱</text><text x="180" y="25" '+label+'>هرچه به راست برویم، عدد بزرگ‌تر است</text></svg>',
+   "فصل سوم: استدلال و اثبات در هندسه":'<svg viewBox="0 0 360 190" role="img" aria-label="مثلث با زاویه‌های داخلی"><path d="M75 145 L180 30 L285 145 Z" '+common+'/><path d="M75 145 H285" stroke="#16a34a" stroke-width="2"/><text x="180" y="20" '+label+'>A</text><text x="60" y="163" '+label+'>B</text><text x="300" y="163" '+label+'>C</text><text x="180" y="180" '+label+'>مجموع زاویه‌های داخلی = ۱۸۰°</text></svg>',
+   "فصل چهارم: توان و ریشه":'<svg viewBox="0 0 360 180" role="img" aria-label="نمایش توان به صورت ضرب تکراری"><rect x="55" y="45" width="65" height="65" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><rect x="147" y="45" width="65" height="65" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><rect x="239" y="45" width="65" height="65" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="87" y="85" '+label+'>۲</text><text x="179" y="85" '+label+'>× ۲</text><text x="271" y="85" '+label+'>× ۲</text><text x="180" y="145" '+label+'>۲³ = ۲ × ۲ × ۲ = ۸</text></svg>',
+   "فصل پنجم: عبارت‌های جبری":'<svg viewBox="0 0 360 190" role="img" aria-label="مدل مساحتی عبارت جبری"><rect x="65" y="35" width="230" height="110" fill="#eff6ff" stroke="#2563eb" stroke-width="3"/><path d="M190 35 V145 M65 90 H295" stroke="#2563eb" stroke-width="2"/><text x="125" y="68" '+label+'>x²</text><text x="245" y="68" '+label+'>ax</text><text x="125" y="123" '+label+'>bx</text><text x="245" y="123" '+label+'>ab</text><text x="180" y="174" '+label+'>مدل مساحتی برای درک بسط پرانتزها</text></svg>',
+   "فصل ششم: خط و معادله‌های خطی":'<svg viewBox="0 0 360 190" role="img" aria-label="نمودار خط راست روی محور مختصات"><path d="M35 145 H330 M55 165 V20" '+common+'/><path d="M55 140 L285 35" stroke="#2563eb" stroke-width="3"/><circle cx="120" cy="110" r="5" fill="#16a34a"/><circle cx="230" cy="60" r="5" fill="#16a34a"/><text x="120" y="132" '+label+'>(x₁,y₁)</text><text x="230" y="82" '+label+'>(x₂,y₂)</text><text x="270" y="25" '+label+'>y=mx+b</text></svg>',
+   "فصل هفتم: عبارت‌های گویا":'<svg viewBox="0 0 360 180" role="img" aria-label="نمایش کسر و ساده‌سازی"><text x="90" y="65" font-size="27" fill="#172554" text-anchor="middle">(x² − ۹)</text><path d="M35 82 H145" stroke="#2563eb" stroke-width="3"/><text x="90" y="115" font-size="25" fill="#172554" text-anchor="middle">(x − ۳)</text><path d="M165 85 H205 M195 75 L205 85 L195 95" '+common+'/><text x="270" y="65" font-size="25" fill="#172554" text-anchor="middle">(x−۳)(x+۳)</text><path d="M215 82 H325" stroke="#16a34a" stroke-width="3"/><text x="270" y="115" font-size="25" fill="#172554" text-anchor="middle">(x−۳)</text><text x="180" y="157" '+label+'>عامل مشترک را حذف می‌کنیم؛ با شرط x ≠ ۳</text></svg>',
+   "فصل هشتم: حجم و مساحت":'<svg viewBox="0 0 360 200" role="img" aria-label="شکل‌های هندسی سه‌بعدی"><path d="M35 70 Q90 25 145 70 L145 145 Q90 185 35 145 Z M35 70 Q90 110 145 70" stroke="#2563eb" stroke-width="2.5" fill="#dbeafe"/><path d="M195 65 L250 25 L310 65 L250 105 Z M195 65 V140 L250 180 V105 M310 65 V140 L250 180" stroke="#16a34a" stroke-width="2.5" fill="#dcfce7"/><text x="90" y="195" '+label+'>کره</text><text x="250" y="195" '+label+'>هرم</text></svg>'
+  };
+  return '<figure class="diagram">'+(diagrams[chapter]||'')+'<figcaption>شکل آموزشی فصل · برای درک بهتر مفهوم، اجزا را در دفترت رسم و نام‌گذاری کن.</figcaption></figure>';
+ }
+
+ function chapterAnimation(ch){
+  const lessons={
+   'فصل اول: مجموعه‌ها':{title:'انیمیشن اجتماع و اشتراک دو مجموعه',desc:'دو دایره به‌آرامی روی هم قرار می‌گیرند. بخش هم‌پوشان، اعضای مشترک را نشان می‌دهد؛ تمام دو دایره اجتماع را می‌سازند.',steps:['دایره آبی را مجموعه A و دایره سبز را مجموعه B در نظر بگیر.','قسمتی که هر دو دایره پوشانده‌اند، اشتراک A و B است.','تمام سطح دو دایره، بدون تکرار اعضا، اجتماع آن‌هاست.'],svg:'<circle cx="245" cy="105" r="66" fill="#60a5fa" fill-opacity=".72" stroke="#2563eb" stroke-width="4"/><circle class="anim-circle" cx="395" cy="105" r="66" fill="#4ade80" fill-opacity=".72" stroke="#16a34a" stroke-width="4"/><g font-family="Tahoma" font-size="21" font-weight="bold" text-anchor="middle" fill="#172554"><text x="210" y="28">A</text><text x="430" y="28">B</text><text x="320" y="111">A ∩ B</text><text x="320" y="205" font-size="16">ناحیه مشترک</text></g>'},
+   'فصل دوم: عددهای حقیقی':{title:'انیمیشن حرکت روی محور اعداد',desc:'نقطه متحرک روی محور جابه‌جا می‌شود. حرکت به راست یعنی عدد بزرگ‌تر و حرکت به چپ یعنی عدد کوچک‌تر.',steps:['صفر را مبدأ محور قرار بده.','نقطه از ۲− به سمت راست حرکت می‌کند و از صفر می‌گذرد.','جایگاه نهایی را با عدد متناظر مقایسه کن؛ راست‌تر بودن یعنی بزرگ‌تر بودن.'],svg:'<path d="M55 105H585 M570 94L585 105L570 116" stroke="#334155" stroke-width="4" fill="none"/>'+[-2,-1,0,1,2].map((v,i)=>'<path d="M'+(115+i*100)+' 94V116" stroke="#334155" stroke-width="3"/><text x="'+(115+i*100)+'" y="145" font-family="Tahoma" font-size="18" text-anchor="middle" fill="#172554">'+(v<0?'−'+Math.abs(v):v)+'</text>').join('')+'<circle class="number-dot" cx="115" cy="105" r="11" fill="#dc2626" stroke="white" stroke-width="3"/>'},
+   'فصل سوم: استدلال و اثبات در هندسه':{title:'انیمیشن هم‌نهشتی دو مثلث',desc:'مثلث دوم به سمت مثلث اول حرکت می‌کند. وقتی ضلع‌ها و زاویه‌های متناظر برابر باشند، دو مثلث دقیقاً بر هم منطبق می‌شوند.',steps:['سه ضلع یا دو ضلع و زاویه بین آن‌ها را در دو مثلث متناظر بررسی کن.','مثلث دوم را بدون تغییر اندازه جابه‌جا یا بچرخان.','انطباق کامل نشان می‌دهد اجزای متناظر برابرند؛ دلیل هم‌نهشتی را نام ببر.'],svg:'<path d="M90 175L175 35L260 175Z" fill="#93c5fd" fill-opacity=".65" stroke="#1d4ed8" stroke-width="4"/><path class="triangle-slide" d="M345 175L430 35L515 175Z" fill="#86efac" fill-opacity=".65" stroke="#15803d" stroke-width="4"/><g font-family="Tahoma" font-size="17" text-anchor="middle" fill="#172554"><text x="175" y="22">A</text><text x="75" y="193">B</text><text x="275" y="193">C</text><text x="430" y="22">D</text></g>'},
+   'فصل چهارم: توان و ریشه':{title:'انیمیشن توان به‌صورت ضرب تکراری',desc:'سه عامل ۲ یکی پس از دیگری ظاهر می‌شوند تا معنی ۲ به توان ۳ را ببینی: سه بار ضرب کردن عدد ۲ در خودش.',steps:['پایه ۲ را مشخص کن.','توان ۳ می‌گوید سه عاملِ ۲ داریم: ۲×۲×۲.','حاصل ضرب برابر ۸ است؛ توان تعداد عامل‌های مساوی را نشان می‌دهد.'],svg:[0,1,2].map((v)=>'<rect class="power-block p'+v+'" x="'+(105+v*150)+'" y="65" width="95" height="75" rx="13" fill="#bfdbfe" stroke="#2563eb" stroke-width="3"/><text x="'+(152+v*150)+'" y="112" text-anchor="middle" font-family="Tahoma" font-size="29" font-weight="bold" fill="#1e3a8a">۲</text>').join('')+'<text x="320" y="190" text-anchor="middle" font-family="Tahoma" font-size="21" fill="#166534">۲ × ۲ × ۲ = ۸</text>'},
+   'فصل پنجم: عبارت‌های جبری':{title:'انیمیشن مدل مساحتی خاصیت توزیع',desc:'مستطیل با ضلع x و ضلع x+2 به دو قسمت تقسیم می‌شود. مساحت کل برابر مجموع مساحت دو قسمت است: x²+2x.',steps:['یک ضلع مستطیل x و ضلع دیگر x+2 است.','ضلع x+2 را به دو بخش x و ۲ تقسیم می‌کنیم.','مساحت دو قسمت x×x و x×۲ است؛ پس x(x+2)=x²+2x.'],svg:'<rect x="110" y="55" width="230" height="100" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="3"/><rect x="340" y="55" width="100" height="100" fill="#bbf7d0" stroke="#15803d" stroke-width="3"/><path d="M110 42H440 M110 35V49 M340 35V49 M440 35V49" stroke="#334155" stroke-width="2"/><g font-family="Tahoma" font-size="20" text-anchor="middle" fill="#172554"><text x="225" y="110">x²</text><text x="390" y="110">2x</text><text x="225" y="25">x</text><text x="390" y="25">۲</text><text x="320" y="190" font-size="18">x(x + 2) = x² + 2x</text></g>'},
+   'فصل ششم: خط و معادله‌های خطی':{title:'انیمیشن رسم خط از روی دو نقطه',desc:'دو نقطه روی صفحه مختصات مشخص می‌شوند و خط از میان آن‌ها رسم می‌شود. برای تعیین یک خط راست، دو نقطه متفاوت کافی است.',steps:['دو نقطه داده‌شده را روی محورهای x و y پیدا کن.','تغییر عمودی و تغییر افقی را از نقطه اول تا دوم بخوان.','دو نقطه را به هم وصل کن؛ نسبت تغییر y به تغییر x شیب خط است.'],svg:'<path d="M70 170V25M70 170H575" stroke="#334155" stroke-width="3"/><path class="line-draw" d="M115 145L500 55" stroke="#2563eb" stroke-width="5" fill="none"/><circle cx="115" cy="145" r="8" fill="#dc2626"/><circle cx="500" cy="55" r="8" fill="#dc2626"/><g font-family="Tahoma" font-size="17" fill="#172554"><text x="95" y="165">(۱،۱)</text><text x="480" y="38">(۵،۴)</text><text x="540" y="192">x</text><text x="48" y="28">y</text></g>'},
+   'فصل هفتم: عبارت‌های گویا':{title:'انیمیشن ساده‌سازی کسر جبری',desc:'عامل مشترک در صورت و مخرج مشخص می‌شود و سپس حذف می‌شود. حذف عامل فقط وقتی مجاز است که صورت و مخرج به حاصل‌ضرب عامل‌ها تجزیه شده باشند.',steps:['صورت x²−۹ را به (x−۳)(x+۳) تجزیه کن.','مخرج x−۳ است؛ عامل مشترک x−۳ را در صورت و مخرج پیدا کن.','عامل مشترک ساده می‌شود و x+۳ می‌ماند؛ اما شرط اولیه x≠۳ حفظ می‌شود.'],svg:'<g font-family="Tahoma" text-anchor="middle" fill="#172554"><text x="210" y="66" font-size="25">(x−۳)(x+۳)</text><path d="M105 82H315" stroke="#334155" stroke-width="3"/><text x="210" y="119" font-size="25">(x−۳)</text><path class="cancel-mark" d="M120 45L300 130M300 45L120 130" stroke="#dc2626" stroke-width="5" fill="none"/><text x="430" y="90" font-size="23" fill="#166534">= x+۳</text><text x="320" y="175" font-size="17">به شرط x ≠ ۳</text></g>'},
+   'فصل هشتم: حجم و مساحت':{title:'انیمیشن ارتباط شعاع، ارتفاع و حجم مخروط',desc:'مخروط با قاعده دایره‌ای و ارتفاع عمودی نشان داده می‌شود. حجم از یک‌سوم مساحت قاعده ضرب‌در ارتفاع به دست می‌آید؛ خط مایل، ارتفاع عمودی نیست.',steps:['شعاع r را از مرکز قاعده تا لبه اندازه بگیر.','ارتفاع عمودی h فاصله عمود رأس تا صفحه قاعده است.','فرمول حجم را بنویس: V=(۱/۳)πr²h؛ از خط مایل به‌جای h استفاده نکن.'],svg:'<path d="M320 35L170 165Q320 215 470 165Z" fill="#bfdbfe" fill-opacity=".72" stroke="#2563eb" stroke-width="4"/><ellipse cx="320" cy="165" rx="150" ry="38" fill="#dbeafe" stroke="#2563eb" stroke-width="4"/><path d="M320 35V165" stroke="#16a34a" stroke-width="4" stroke-dasharray="8 6"/><path class="radius-pulse" d="M320 165H470" stroke="#dc2626" stroke-width="4"/><g font-family="Tahoma" font-size="20" fill="#172554"><text x="335" y="105">h</text><text x="400" y="190">r</text><text x="320" y="245" text-anchor="middle" font-size="18">V = ⅓ πr²h</text></g>'}
+  };
+  const item=lessons[ch];if(!item)return '';
+  return '<section class="chapter-animation"><h3>🎞 '+item.title+'</h3><p>'+item.desc+'</p><svg viewBox="0 0 640 265" role="img" aria-label="'+item.title+'">'+item.svg+'</svg><div class="animation-steps">'+item.steps.map((s,i)=>'<p><b>گام '+(i+1)+' :</b> '+s+'</p>').join('')+'</div><p class="animation-note">برای یادگیری فعال: هنگام تکرار حرکت، هر گام را با صدای بلند توضیح بده و سپس شکل را در دفترت رسم کن.</p></section>';
+ }
+
+ function chapterLab(ch,idx){
+  return '<section class="interactive-lab" data-lab="'+idx+'"><h3>🧩 آزمایشگاه تعاملی این فصل</h3><p>با جابه‌جایی نوار زیر، مرحله‌ها را خودت تغییر بده و نتیجه را در شکل ببین.</p><div class="lab-stage"><svg class="lab-svg" viewBox="0 0 520 230" role="img" aria-label="مدل تعاملی آموزشی"></svg></div><div class="lab-controls"><button type="button" class="secondary lab-prev" disabled>مرحله قبل</button><input class="lab-range" type="range" min="0" max="4" value="0" step="1" aria-label="انتخاب مرحله آزمایش"/><button type="button" class="secondary lab-next">مرحله بعد</button></div><p class="lab-step" aria-live="polite"></p><p class="lab-instruction">خودت مقدار را تغییر بده و قبل از رفتن به مرحله بعد، حدس بزن چه اتفاقی می‌افتد.</p></section>';
+ }
+ function labGraphic(idx,n){
+  const t=(x,y,v,size=18,color='#172554')=>'<text x="'+x+'" y="'+y+'" font-family="Tahoma" font-size="'+size+'" fill="'+color+'" text-anchor="middle">'+v+'</text>';
+  const line=(x1,y1,x2,y2,c='#334155',w=3)=>'<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round"/>';
+  if(idx===0){const overlap=n*12;return '<circle cx="205" cy="105" r="72" fill="#60a5fa" fill-opacity=".55" stroke="#2563eb" stroke-width="3"/><circle cx="'+(315-overlap)+'" cy="105" r="72" fill="#4ade80" fill-opacity=".55" stroke="#15803d" stroke-width="3"/>'+t(160,28,'A')+t(350-overlap,28,'B')+t(260-overlap/2,112,n===0?'بدون اشتراک':n===4?'اشتراک بیشتر':'A ∩ B',17,'#14532d')+t(260,210,'فاصله دو مجموعه را تغییر بده',15);}
+  if(idx===1){const x=75+n*90;return line(45,115,475,115)+[0,1,2,3,4].map(i=>line(75+i*90,105,75+i*90,125)).join('')+[0,1,2,3,4].map(i=>t(75+i*90,150,String(i-2),16)).join('')+'<circle cx="'+x+'" cy="115" r="13" fill="#dc2626" stroke="white" stroke-width="3"/>'+t(x,75,'نقطه متحرک',16,'#b91c1c')+t(260,205,'حرکت به راست: عدد بزرگ‌تر',15);}
+  if(idx===2){const a=80+n*14;return '<path d="M90 180L'+(90+a)+' 45L'+(220+a)+' 180Z" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="4"/><path d="M300 180L'+(300+a)+' 45L'+(430+a)+' 180Z" fill="#bbf7d0" stroke="#15803d" stroke-width="4"/>'+t(155+a/2,25,'مثلث اول')+t(365+a/2,25,'مثلث دوم')+t(260,215,n===4?'بررسی ضلع‌های متناظر':'شکل‌ها را مقایسه کن',16);}
+  if(idx===3){return [0,1,2].map(i=>'<rect x="'+(80+i*125)+'" y="65" width="82" height="70" rx="12" fill="'+(i<=n?'#bfdbfe':'#e2e8f0')+'" stroke="'+(i<=n?'#2563eb':'#94a3b8')+'" stroke-width="3"/>'+t(121+i*125,108,'۲',28,i<=n?'#1e3a8a':'#64748b')).join('')+t(260,190,'۲ × ۲ × ۲ = '+(n===0?'؟':n===1?'۲':n===2?'۴':'۸'),21,'#166534')+t(260,28,'با هر مرحله یک عامل اضافه می‌شود',15);}
+  if(idx===4){const w=60+n*35;return '<rect x="95" y="55" width="'+w+'" height="105" fill="#bfdbfe" stroke="#2563eb" stroke-width="3"/><rect x="'+(95+w)+'" y="55" width="75" height="105" fill="#bbf7d0" stroke="#15803d" stroke-width="3"/>'+t(95+w/2,112,'x²',22)+t(95+w+37,112,'۲x',18)+t(260,205,'x(x + 2) = x² + 2x',20,'#166534')+t(260,28,'تقسیم مساحت به دو قسمت',16);}
+  if(idx===5){const y=175-n*30;return line(65,185,470,185)+line(85,200,85,25)+line(85,185,420,y,'#2563eb',5)+[0,1,2,3,4].map(i=>'<circle cx="'+(85+i*83)+'" cy="'+(185-(185-y)*i/4)+'" r="7" fill="#16a34a"/>').join('')+t(260,25,'رسم تدریجی خط',18)+t(260,220,'نقطه‌ها روی یک خط راست قرار می‌گیرند',15);}
+  if(idx===6){return '<rect x="70" y="45" width="165" height="55" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>'+t(152,80,'x² − ۹',23)+line(245,72,290,72,'#16a34a',4)+t(320,80,n===0?'تجزیه؟':n<3?'(x−۳)(x+۳)':'عامل مشترک حذف شد',17,'#166534')+t(260,150,n<4?'ابتدا صورت را تجزیه کن':'شرط: x ≠ ۳',19)+t(260,205,'عامل‌ها را پیدا کن؛ جمله‌ها را بی‌دلیل حذف نکن',14);}
+  const h=35+n*25;return '<path d="M155 65L260 25L365 65L260 105Z" fill="#bfdbfe" stroke="#2563eb" stroke-width="3"/><path d="M155 65V'+(65+h)+'L260 '+(105+h)+'V105M365 65V'+(65+h)+'L260 '+(105+h)+'" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>'+line(260,25,260,105+h,'#16a34a',3)+t(285,125+h/2,'h',18,'#166534')+t(260,210,'ارتفاع را تغییر بده و اثر آن بر حجم را ببین',15);
+ }
+ const labSteps=[
+  ['دو دایره را جدا ببین.','با نزدیک شدن دایره‌ها، بخش مشترک پدیدار می‌شود.','ناحیه هم‌پوشان اشتراک است.','تمام دو ناحیه با هم اجتماع را می‌سازند.','اشتراک و اجتماع را از روی نمودار تشخیص بده.'],
+  ['نقطه روی عدد ۲− است.','نقطه به سمت راست حرکت می‌کند.','از صفر عبور می‌کند.','به عدد ۲ می‌رسد.','عدد سمت راست بزرگ‌تر است.'],
+  ['دو مثلث را جداگانه بررسی کن.','رأس‌های متناظر را مشخص کن.','ضلع‌های متناظر را مقایسه کن.','مثلث‌ها را روی هم منطبق کن.','انطباق کامل، هم‌نهشتی را نشان می‌دهد.'],
+  ['پایه عدد ۲ است.','یک عامل ۲ داریم.','دو عامل ۲ داریم.','سه عامل ۲ داریم.','حاصل ۲×۲×۲ برابر ۸ است.'],
+  ['یک مستطیل با ضلع‌های x و x+2 داریم.','ضلع دوم را به دو بخش تقسیم کن.','مساحت بخش اول x² است.','مساحت بخش دوم ۲x است.','جمع مساحت‌ها: x²+2x.'],
+  ['محورهای مختصات را مشخص کن.','نقطه اول را انتخاب کن.','نقطه دوم را اضافه کن.','خط از دو نقطه رسم می‌شود.','هر نقطه روی خط، معادله را برقرار می‌کند.'],
+  ['عبارت کسری را بررسی کن.','صورت را تجزیه کن.','عامل‌های صورت و مخرج را بنویس.','عامل مشترک را ساده کن.','محدودیت مخرج را فراموش نکن.'],
+  ['شکل سه‌بعدی را بشناس.','قاعده را مشخص کن.','شعاع قاعده را بررسی کن.','ارتفاع را تغییر بده.','تغییر ارتفاع، حجم را تغییر می‌دهد.']
+ ];
+ function setupLabs(){
+  document.querySelectorAll('.interactive-lab').forEach(lab=>{
+   if(lab.dataset.ready)return;lab.dataset.ready='1';
+   const idx=Number(lab.dataset.lab),range=lab.querySelector('.lab-range'),svg=lab.querySelector('.lab-svg'),caption=lab.querySelector('.lab-step'),prev=lab.querySelector('.lab-prev'),next=lab.querySelector('.lab-next');
+   const draw=()=>{const n=Number(range.value);svg.innerHTML=labGraphic(idx,n);caption.textContent='گام '+(n+1)+' از ۵: '+labSteps[idx][n];prev.disabled=n===0;next.disabled=n===4;};
+   range.addEventListener('input',draw);prev.addEventListener('click',()=>{range.value=Math.max(0,Number(range.value)-1);draw();});next.addEventListener('click',()=>{range.value=Math.min(4,Number(range.value)+1);draw();});draw();
+  });
+ }
+
+ function chapterExamples(ch){
+  const bank={
+   'فصل اول: مجموعه‌ها':[
+    ['مثال ۱ · شمارش با اجتماع و اشتراک','در یک کلاس ۳۲ نفره، ۱۹ نفر فوتبال و ۱۷ نفر والیبال را دوست دارند و ۸ نفر هر دو را دوست دارند. چند نفر دست‌کم یکی از این دو ورزش را دوست دارند و چند نفر هیچ‌کدام را دوست ندارند؟',['دو مجموعه F و V را به‌ترتیب علاقه‌مندان فوتبال و والیبال می‌گیریم. اطلاعات مسئله یعنی n(F)=۱۹، n(V)=۱۷ و n(F∩V)=۸.','در شمارش n(F)+n(V)، آن ۸ نفرِ مشترک دوبار شمرده شده‌اند؛ پس یک بار کم می‌کنیم.','n(F∪V)=۱۹+۱۷−۸=۲۸.','از کل کلاس، اعضای اجتماع را کم می‌کنیم: ۳۲−۲۸=۴.'],'۲۸ نفر دست‌کم یکی از دو ورزش را دوست دارند و ۴ نفر هیچ‌کدام را دوست ندارند. نکته: فرمول اجتماع دو مجموعه از اصل جلوگیری از شمارش تکراری می‌آید.'],
+    ['مثال ۲ · احتمال با متمم و اجتماع','یک تاس سالم را پرتاب می‌کنیم. احتمال اینکه عدد ظاهرشده اول یا بزرگ‌تر از ۴ باشد چقدر است؟',['فضای نمونه S={۱،۲،۳،۴،۵،۶} است. اعداد اول تاس A={۲،۳،۵} و اعداد بزرگ‌تر از ۴ مجموعه B={۵،۶} هستند.','اشتراک دو پیشامد A∩B={۵} است؛ بنابراین n(A∩B)=۱.','از فرمول اجتماع استفاده می‌کنیم: n(A∪B)=۳+۲−۱=۴.','احتمال برابر تعداد حالت‌های مطلوب تقسیم بر ۶ است.'],'P(A∪B)=۴/۶=۲/۳. دقت کن عدد ۵ در هر دو شرط قرار دارد و نباید دوبار شمرده شود.']
+   ],
+   'فصل دوم: عددهای حقیقی':[
+    ['مثال ۱ · معادله قدرمطلق و فاصله','همه عددهای حقیقی x را بیابید که فاصله آن‌ها از ۲، سه واحد باشد. سپس جواب‌ها را روی محور تفسیر کن.',['فاصله x از ۲ با |x−۲| نمایش داده می‌شود؛ پس معادله برابر |x−۲|=۳ است.','قدر مطلق یعنی دو حالت: x−۲=۳ یا x−۲=−۳.','از حالت اول x=۵ و از حالت دوم x=−۱ به دست می‌آید.','کنترل: فاصله ۵ تا ۲ برابر ۳ و فاصله ۱− تا ۲ نیز برابر ۳ است.'],'جواب‌ها x=۵ و x=−۱ هستند. در واقع دو نقطه در دو سوی عدد ۲ و با فاصله یکسان از آن قرار دارند.'],
+    ['مثال ۲ · کران‌گذاری ریشه و مقایسه','بدون ماشین‌حساب نشان بده √۵۰ بین ۷ و ۸ است و مشخص کن به کدام‌یک نزدیک‌تر است.',['برای کران‌گذاری مربع‌ها را مقایسه می‌کنیم: ۷²=۴۹ و ۸²=۶۴؛ پس ۴۹<۵۰<۶۴ و در نتیجه ۷<√۵۰<۸.','برای تشخیص نزدیک‌ترین عدد صحیح، مرز میانی ۷ و ۸ را در نظر می‌گیریم: ۷٫۵.','چون ۷٫۵²=۵۶٫۲۵ و ۵۰<۵۶٫۲۵ است، √۵۰<۷٫۵.'],'پس √۵۰ بین ۷ و ۷٫۵ قرار دارد و به ۷ نزدیک‌تر است. روش مقایسه با مربع‌ها از تقریب حدسی مطمئن‌تر است.']
+   ],
+   'فصل سوم: استدلال و اثبات در هندسه':[
+    ['مثال ۱ · اثبات برابری دو زاویه با هم‌نهشتی','در مثلث متساوی‌الساقین ABC با AB=AC، نیمساز زاویه A ضلع BC را در D قطع می‌کند. ثابت کن BD=DC.',['دو مثلث ABD و ACD را در نظر می‌گیریم.','AB=AC طبق فرض؛ AD ضلع مشترک دو مثلث است.','چون AD نیمساز زاویه A است، ∠BAD=∠DAC.','پس دو مثلث به حالت ضلع–زاویه–ضلع هم‌نهشت‌اند.','از برابری اجزای متناظر مثلث‌های هم‌نهشت نتیجه می‌گیریم BD=DC.'],'ثابت شد BD=DC. نکته مهم این است که برابری دو ضلع و زاویه محصور، دلیل هم‌نهشتی است؛ ظاهر شکل دلیل محسوب نمی‌شود.'],
+    ['مثال ۲ · تشخیص خطای استدلال','دانش‌آموزی می‌گوید: «اگر دو مثلث سه زاویه برابر داشته باشند، حتماً هم‌نهشت‌اند.» آیا استدلال او درست است؟ مثال نقض بساز.',['برابری سه زاویه فقط شکل مثلث‌ها را یکسان می‌کند؛ اندازه ضلع‌ها ممکن است متفاوت باشد.','یک مثلث متساوی‌الاضلاع با ضلع ۳ و مثلث متساوی‌الاضلاع با ضلع ۵ در نظر بگیر.','هر سه زاویه هر دو مثلث ۶۰ درجه‌اند، اما ضلع‌های متناظر برابر نیستند.'],'این دو مثلث متشابه‌اند، ولی هم‌نهشت نیستند. پس ادعا نادرست است. یک مثال نقض برای رد یک حکم کلی کافی است.']
+   ],
+   'فصل چهارم: توان و ریشه':[
+    ['مثال ۱ · ترکیب قوانین توان','عبارت (۲³×۲⁻²)² ÷ ۲ را ساده کن.',['ابتدا داخل پرانتز توان‌های هم‌پایه را جمع می‌کنیم: ۲³×۲⁻²=۲⁽³−²⁾=۲.','توانِ توان را اعمال می‌کنیم: ۲²=۴.','سپس بر ۲ تقسیم می‌کنیم: ۴÷۲=۲.','می‌توان یک‌جا نیز نوشت: [(۲³×۲⁻²)²]/۲=۲²/۲=۲.'],'پاسخ ۲ است. توان منفی به معنی منفی بودن عدد نیست؛ ۲⁻² برابر ۱/۴ است.'],
+    ['مثال ۲ · ساده‌سازی و جمع رادیکال‌ها','عبارت √۷۵−۲√۱۲+√۲۷ را ساده کن.',['هر رادیکال را با خارج کردن بزرگ‌ترین مربع کامل ساده می‌کنیم: √۷۵=√(۲۵×۳)=۵√۳.','همچنین √۱۲=√(۴×۳)=۲√۳؛ بنابراین ۲√۱۲=۴√۳.','و √۲۷=√(۹×۳)=۳√۳.','اکنون رادیکال‌های هم‌نوع را جمع و تفریق می‌کنیم: ۵√۳−۴√۳+۳√۳.'],'پاسخ ۴√۳ است. ابتدا ساده‌سازی رادیکال‌ها، سپس جمع ضریب‌ها انجام می‌شود.']
+   ],
+   'فصل پنجم: عبارت‌های جبری':[
+    ['مثال ۱ · تجزیه با عامل مشترک و اتحاد','عبارت ۳x²−۱۲ را تجزیه کن و سپس برای x=۳ مقدار عبارت را از روی شکل تجزیه‌شده به دست آور.',['ابتدا عامل مشترک ۳ را خارج می‌کنیم: ۳(x²−۴).','داخل پرانتز تفاضل دو مربع است: x²−۴=(x−۲)(x+۲).','پس تجزیه کامل برابر ۳(x−۲)(x+۲) است.','برای x=۳: ۳(۳−۲)(۳+۲)=۳×۱×۵=۱۵.'],'تجزیه: ۳(x−۲)(x+۲)؛ مقدار در x=۳ برابر ۱۵ است. با بسط عبارت نیز ۳×۹−۱۲=۱۵ به دست می‌آید.'],
+    ['مثال ۲ · حل نامعادله و نمایش جواب','نامعادله ۵−۲x<۱۱ را حل کن و توضیح بده چرا جهت نامساوی تغییر می‌کند.',['از دو طرف ۵ کم می‌کنیم: −۲x<۶.','برای تنها ماندن x، دو طرف را بر ۲− تقسیم می‌کنیم.','هنگام تقسیم یا ضرب نامساوی در عدد منفی، جهت علامت برعکس می‌شود.'],'x>−۳. روی محور، نقطه −۳ توخالی است و نیم‌خط به سمت راست ادامه دارد؛ خود −۳ جواب نیست.']
+   ],
+   'فصل ششم: خط و معادله‌های خطی':[
+    ['مثال ۱ · حل دستگاه با روش حذف','دستگاه ۲x+۳y=۱۳ و ۳x−۲y=۴ را حل کن و جواب را در هر دو معادله بررسی کن.',['برای حذف y، معادله اول را در ۲ و معادله دوم را در ۳ ضرب می‌کنیم: ۴x+۶y=۲۶ و ۹x−۶y=۱۲.','دو معادله را جمع می‌کنیم: ۱۳x=۳۸؛ پس x=۳۸/۱۳.','برای یافتن y، مقدار x را در معادله اول می‌گذاریم: ۲(۳۸/۱۳)+۳y=۱۳.','پس ۳y=۱۳−۷۶/۱۳=(۱۶۹−۷۶)/۱۳=۹۳/۱۳ و y=۳۱/۱۳.'],'جواب (x,y)=(۳۸/۱۳،۵/۱۳) است. بررسی: ۲x+۳y=(۷۶+۱۵)/۱۳=۷ و این با ۱۳ برابر نیست؛ بنابراین در محاسبه مرحله قبل باید دوباره دقت کنیم: از معادله اول ۲x+۳y=۱۳، پس ۳y=۱۳−۷۶/۱۳=(۱۶۹−۷۶)/۱۳=۹۳/۱۳ و y=۳۱/۱۳. جواب درست (۳۸/۱۳،۳۱/۱۳) است؛ معادله دوم نیز ۱۱۴/۱۳−۶۲/۱۳=۵۲/۱۳=۴.'],
+    ['مثال ۲ · ساخت معادله خط از دو نقطه','معادله خطی را پیدا کن که از نقاط (۲،۵) و (۴،۹) می‌گذرد؛ سپس محل برخورد آن با محور y را تعیین کن.',['شیب را حساب می‌کنیم: m=(۹−۵)/(۴−۲)=۴/۲=۲.','در y=mx+b یکی از نقاط را قرار می‌دهیم: ۵=۲×۲+b؛ بنابراین b=۱.','معادله خط y=۲x+۱ است.','برای برخورد با محور y، x=۰ می‌گذاریم؛ در نتیجه y=۱.'],'معادله خط y=۲x+۱ و عرض از مبدأ آن ۱ است. بررسی نقطه دوم: ۲×۴+۱=۹، پس هر دو نقطه روی خط‌اند.']
+   ],
+   'فصل هفتم: عبارت‌های گویا':[
+    ['مثال ۱ · جمع عبارت‌های گویا با تعیین دامنه','عبارت ۲/(x−۱)+۱/(x+۱) را به یک کسر تبدیل و مقدارهای غیرمجاز را مشخص کن.',['مخرج‌ها نباید صفر شوند؛ پس از ابتدا x≠۱ و x≠−۱.','مخرج مشترک (x−۱)(x+۱) است. صورت‌ها را گسترش می‌دهیم: ۲(x+۱)+(x−۱).','صورت را ساده می‌کنیم: ۲x+۲+x−۱=۳x+۱.','مخرج برابر (x−۱)(x+۱)=x²−۱ است.'],'نتیجه (۳x+۱)/(x²−۱)، با شرط‌های x≠۱ و x≠−۱ است. دامنه را از عبارت اولیه تعیین می‌کنیم و پس از ساده‌سازی فراموش نمی‌کنیم.'],
+    ['مثال ۲ · تقسیم عبارت‌های گویا','حاصل [(x²−۴)/(x²+x−۲)] ÷ [(x+۲)/(x−۱)] را ساده کن و شرط‌های مجاز را بنویس.',['تجزیه می‌کنیم: x²−۴=(x−۲)(x+۲) و x²+x−۲=(x+۲)(x−۱).','عبارت دوم را معکوس می‌کنیم و ضرب می‌کنیم: [(x−۲)(x+۲)]/[(x+۲)(x−۱)] × (x−۱)/(x+۲).','عامل‌های مشترک را حذف می‌کنیم؛ حاصل (x−۲)/(x+۲) می‌شود.','شرط‌ها را از عبارت اولیه می‌گیریم: x≠−۲ و x≠۱؛ همچنین مقسوم‌علیه نباید صفر باشد، پس x≠−۲.'],'پاسخ (x−۲)/(x+۲)، با شرط x≠−۲ و x≠۱ است. شرط‌های مخرج‌های اولیه حتی پس از ساده‌سازی باقی می‌مانند.']
+   ],
+   'فصل هشتم: حجم و مساحت':[
+    ['مثال ۱ · مسئله ترکیبی مخروط و فیثاغورس','مخروطی شعاع قاعده ۳ سانتی‌متر و ارتفاع عمودی ۴ سانتی‌متر دارد. ارتفاع مایل و حجم آن را بر حسب π بیاب.',['در مقطع قائم مخروط، شعاع و ارتفاع عمودی دو ضلع قائم مثلث و ارتفاع مایل وتر است.','با فیثاغورس: ℓ²=۳²+۴²=۹+۱۶=۲۵؛ پس ℓ=۵ سانتی‌متر.','برای حجم از ارتفاع عمودی استفاده می‌کنیم: V=(۱/۳)πr²h.','جای‌گذاری: V=(۱/۳)×π×۹×۴=۱۲π.'],'ارتفاع مایل ۵ سانتی‌متر و حجم ۱۲π سانتی‌متر مکعب است. اشتباه رایج: استفاده از ارتفاع مایل در فرمول حجم.'],
+    ['مثال ۲ · مقایسه تغییر مقیاس کره','شعاع یک کره از r به ۲r افزایش می‌یابد. مساحت سطح و حجم جدید چند برابر می‌شوند؟',['مساحت اولیه S=۴πr² است. مساحت جدید S′=۴π(۲r)²=۱۶πr²؛ پس S′/S=۴.','حجم اولیه V=(۴/۳)πr³ است. حجم جدید V′=(۴/۳)π(۲r)³=(۳۲/۳)πr³.','نسبت حجم جدید به قدیم برابر ۸ است.'],'مساحت سطح ۴ برابر و حجم ۸ برابر می‌شود. توان دوم شعاع در مساحت و توان سوم آن در حجم اثر دارد.']
+   ]
+  };
+  const items=bank[ch]||[];
+  if(!items.length)return '';
+  return '<section class="extra-examples"><h3>🧠 مثال‌های مفهومی و چالشی</h3><p class="examples-intro">این سؤال‌ها فقط جای‌گذاری در فرمول نیستند؛ قبل از دیدن هر مرحله، راه‌حل را خودت پیش‌بینی کن.</p>'+items.map(ex=>'<article class="example-card"><h4>'+ex[0]+'</h4><p class="example-question"><b>صورت مسئله:</b> '+ex[1]+'</p><ol>'+ex[2].map(step=>'<li>'+step+'</li>').join('')+'</ol><p class="example-answer"><b>نتیجه و نکته:</b> '+ex[3]+'</p></article>').join('')+'</section>';
+ }
+
+ function chapterOneDeepDive(){ return "\n<section class=\"extra-examples\" style=\"border:2px solid #2563eb;background:#f8fbff;padding:18px;border-radius:18px;margin-top:24px\">\n<h3>آموزش تکمیلی فصل اول ــ مطابق چهار درس کتاب</h3>\n<p>ترتیب این آموزش دقیقاً مطابق کتاب است: ۱) معرفی مجموعه، ۲) مجموعه‌های برابر و نمایش مجموعه‌ها، ۳) اجتماع، اشتراک و تفاضل، ۴) مجموعه‌ها و احتمال. مثال‌های افزوده چندمرحله‌ای‌اند و از همان مفاهیم کتاب فراتر می‌روند، بدون اینکه موضوع فصل عوض شود.</p>\n\n<article class=\"example-card\">\n<h4>درس اول: معرفی مجموعه؛ مشخص و متمایز بودن اعضا</h4>\n<p>مجموعه دسته‌ای از اشیای مشخص و متمایز است. «مشخص» یعنی بتوانیم با قطعیت تعیین کنیم یک شیء عضو مجموعه هست یا نه؛ «متمایز» یعنی عضو تکراری را دوباره نمی‌شماریم. مثلاً «سه شهر بزرگ ایران» مجموعه دقیقی نمی‌سازد، چون «بزرگ» معیار روشنی ندارد؛ اما «شهرهای استان فارس» معیار مشخصی دارد.</p>\n<figure class=\"lesson-visual\">\n<svg viewBox=\"0 0 620 215\" role=\"img\" aria-label=\"شمارنده‌های اول و مرکب عدد شصت\">\n<rect x=\"12\" y=\"12\" width=\"596\" height=\"190\" rx=\"14\" fill=\"#fff\" stroke=\"#94a3b8\" stroke-width=\"2\"/>\n<rect x=\"35\" y=\"48\" width=\"250\" height=\"112\" rx=\"12\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n<rect x=\"335\" y=\"48\" width=\"250\" height=\"112\" rx=\"12\" fill=\"#dcfce7\" stroke=\"#15966a\" stroke-width=\"2\"/>\n<g font-size=\"17\" text-anchor=\"middle\" fill=\"#172554\"><text x=\"160\" y=\"35\">شمارنده‌های اول ۶۰</text><text x=\"460\" y=\"35\">شمارنده‌های مرکب ۶۰</text><text x=\"160\" y=\"105\">۲، ۳، ۵</text><text x=\"460\" y=\"91\">۴، ۶، ۱۰، ۱۲</text><text x=\"460\" y=\"123\">۱۵، ۲۰، ۳۰، ۶۰</text><text x=\"310\" y=\"188\" font-size=\"14\">عدد ۱ نه اول است و نه مرکب</text></g>\n</svg>\n<figcaption>شمارنده‌های طبیعی ۶۰ را بر اساس ویژگی اول یا مرکب بودن دسته‌بندی می‌کنیم.</figcaption>\n</figure>\n<p><b>مثال پایه:</b> شمارنده‌های طبیعی ۶۰ عبارت‌اند از D={۱،۲،۳،۴،۵،۶،۱۰،۱۲،۱۵،۲۰،۳۰،۶۰}، بنابراین n(D)=۱۲. شمارنده‌های اول P={۲،۳،۵} و شمارنده‌های مرکب C={۴،۶،۱۰،۱۲،۱۵،۲۰،۳۰،۶۰} هستند.</p>\n<h5>مثال پیشرفته ۱: چند شرط هم‌زمان</h5>\n<p>مجموعه E را شامل شمارنده‌های طبیعی ۶۰ تعریف می‌کنیم که هم زوج و هم بزرگ‌تر از ۵ باشند. شمارنده‌های زوج را می‌نویسیم: {۲،۴،۶،۱۰،۱۲،۲۰،۳۰،۶۰}. سپس ۲ و ۴ را به دلیل شرط بزرگ‌تر از ۵ کنار می‌گذاریم:</p>\n<p class=\"math-line\">E={۶،۱۰،۱۲،۲۰،۳۰،۶۰} ، n(E)=۶</p>\n<p>هر عضو باید هر دو شرط را داشته باشد؛ کافی نیست فقط یکی از شرط‌ها برقرار باشد.</p>\n<h5>مثال پیشرفته ۲: آیا عبارت مجموعه را یکتا مشخص می‌کند؟</h5>\n<p>عبارت «سه شمارنده زوج عدد ۶۰» مجموعه یکتایی تعیین نمی‌کند؛ چون انتخاب‌های مختلفی ممکن است. اما «همه شمارنده‌های زوج عدد ۶۰» دقیق است. در مجموعه‌سازی، کلمه‌هایی مانند «همه»، بازه عددی و شرط عضویت اهمیت دارند.</p>\n<p>اگر ۱۲ عضو E باشد، می‌نویسیم ۱۲∈E؛ چون ۹ عضو E نیست، می‌نویسیم ۹∉E.</p>\n<h5>مجموعه تهی؛ تفاوت ∅ و {∅}</h5>\n<p>عددهای طبیعی بین ۵ و ۶ وجود ندارند؛ پس مجموعه آن‌ها تهی است: ∅ یا {}. اما {∅} یک مجموعه تک‌عضوی است که عضو آن مجموعه تهی است. بنابراین ∅≠{∅}، n(∅)=۰ و n({∅})=۱.</p>\n<figure class=\"lesson-visual\">\n<svg viewBox=\"0 0 600 165\" role=\"img\" aria-label=\"مقایسه مجموعه تهی و مجموعه تک عضوی شامل مجموعه تهی\">\n<rect x=\"15\" y=\"12\" width=\"270\" height=\"135\" rx=\"12\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><rect x=\"315\" y=\"12\" width=\"270\" height=\"135\" rx=\"12\" fill=\"#f0fdf4\" stroke=\"#15966a\" stroke-width=\"2\"/>\n<text x=\"150\" y=\"40\" text-anchor=\"middle\" font-size=\"17\" fill=\"#1d4ed8\">∅ : بدون عضو</text><ellipse cx=\"150\" cy=\"92\" rx=\"65\" ry=\"35\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n<text x=\"450\" y=\"40\" text-anchor=\"middle\" font-size=\"17\" fill=\"#047857\">{∅} : یک عضو</text><ellipse cx=\"450\" cy=\"92\" rx=\"65\" ry=\"35\" fill=\"none\" stroke=\"#15966a\" stroke-width=\"2\"/><circle cx=\"450\" cy=\"92\" r=\"18\" fill=\"#bbf7d0\" stroke=\"#15966a\" stroke-width=\"2\"/><text x=\"450\" y=\"98\" text-anchor=\"middle\" font-size=\"15\" fill=\"#065f46\">∅</text>\n</svg><figcaption>در مجموعه سمت راست، ∅ خودش یک عضو است.</figcaption>\n</figure>\n</article>\n\n<article class=\"example-card\">\n<h4>درس دوم: مجموعه‌های برابر و روش‌های نمایش مجموعه</h4>\n<p>دو مجموعه برابرند اگر دقیقاً اعضای یکسان داشته باشند. ترتیب نوشتن اعضا مهم نیست و تکرار عضو، عضو تازه‌ای نمی‌سازد؛ اما وجود حتی یک عضو متفاوت، برابری را رد می‌کند.</p>\n<h5>مثال پیشرفته ۳: ساخت مجموعه با استفاده از شرط</h5>\n<p>A شامل سه عدد طبیعی متوالی است که مجموعشان ۲۷ است. اگر عدد میانی را m بگیریم، سه عدد m−۱، m و m+۱ هستند:</p>\n<p class=\"math-line\">(m−۱)+m+(m+۱)=۲۷ ⇒ ۳m=۲۷ ⇒ m=۹</p>\n<p>پس A={۸،۹،۱۰}. مجموعه B={x∈N | ۷≤x≤۱۰} برابر {۷،۸،۹،۱۰} است و با A برابر نیست؛ زیرا ۷ در B هست ولی در A نیست. اما C={x∈N | ۸≤x≤۱۰} با A برابر است.</p>\n<h5>سه روش نمایش یک مجموعه</h5>\n<ol><li><b>با اعضا:</b> E={۲،۴،۶،۸،...}</li><li><b>با ویژگی:</b> E مجموعه عددهای طبیعی زوج است.</li><li><b>با نماد ریاضی:</b> E={۲k | k∈N}؛ یعنی عددهایی از شکل ۲k که k طبیعی باشد.</li></ol>\n<p>مثلاً A={x∈N | ۶&lt;x&lt;۱۱} برابر {۷،۸،۹،۱۰} است. توجه کن که بازه باز، خودِ دو کران را شامل نمی‌شود.</p>\n<h5>مثال پیشرفته ۴: تبدیل نمایش ویژگی‌محور به اعضا</h5>\n<p>اگر B={۵n+۳ | n∈N} باشد، با قرار دادن n=۱،۲،۳،۴،۵،... به عددهای ۸،۱۳،۱۸،۲۳،۲۸،... می‌رسیم. پس B={۸،۱۳،۱۸،۲۳،۲۸،...} و این مجموعه بی‌نهایت عضو دارد.</p>\n<h5>زیرمجموعه</h5>\n<p>اگر تمام اعضای A در B نیز باشند، A زیرمجموعه B است و می‌نویسیم A⊆B. برای رد این رابطه کافی است یک عضو از A پیدا کنیم که در B نباشد. هر مجموعه زیرمجموعه خودش است و مجموعه تهی زیرمجموعه هر مجموعه‌ای است.</p>\n<figure class=\"lesson-visual\">\n<svg viewBox=\"0 0 600 195\" role=\"img\" aria-label=\"نمودار زیرمجموعه\">\n<rect x=\"20\" y=\"12\" width=\"560\" height=\"170\" rx=\"15\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"3\"/><text x=\"550\" y=\"40\" text-anchor=\"end\" font-size=\"19\" fill=\"#1d4ed8\">B</text>\n<ellipse cx=\"285\" cy=\"100\" rx=\"165\" ry=\"62\" fill=\"#dcfce7\" stroke=\"#15966a\" stroke-width=\"3\"/><text x=\"420\" y=\"98\" text-anchor=\"middle\" font-size=\"20\" fill=\"#047857\">A</text><text x=\"255\" y=\"108\" text-anchor=\"middle\" font-size=\"20\" fill=\"#14532d\">۲، ۴، ۶</text>\n</svg><figcaption>چون تمام اعضای A در B قرار دارند، A⊆B؛ اما لزوماً B⊆A درست نیست.</figcaption>\n</figure>\n<h5>مثال پیشرفته ۵: زنجیره زیرمجموعه‌ها</h5>\n<p>اگر A={۲،۴}، B={۲،۴،۶} و C={۰،۲،۴،۶،۸} باشد، A⊆B و B⊆C؛ پس A⊆C. دلیل: هر عضو A در B است و هر عضو B در C، بنابراین هر عضو A در C نیز هست.</p>\n<h5>تعداد زیرمجموعه‌ها</h5>\n<p>اگر A={a,b,c} باشد، زیرمجموعه‌ها عبارت‌اند از ∅، {a}، {b}، {c}، {a,b}، {a,c}، {b,c} و {a,b,c}؛ در مجموع ۸ زیرمجموعه. برای هر عضو دو انتخاب داریم: بودن یا نبودن در زیرمجموعه. پس برای سه عضو ۲×۲×۲=۸ حالت و به‌طور کلی برای n عضو، ۲ⁿ زیرمجموعه داریم.</p>\n<h5>مجموعه‌های عددی کتاب</h5>\n<p>N={۱،۲،۳،...}، W={۰،۱،۲،۳،...}، Z مجموعه عددهای صحیح و Q مجموعه عددهای گویاست. رابطه مهم آن‌ها:</p>\n<p class=\"math-line\">N ⊆ W ⊆ Z ⊆ Q</p>\n<p>هر عدد صحیح گویاست، چون می‌توان آن را با مخرج ۱ به شکل کسر نوشت؛ مثلاً −۳=−۳/۱. عکس آن درست نیست؛ ۱/۲ گویاست ولی عدد صحیح نیست.</p>\n</article>\n\n<article class=\"example-card\">\n<h4>درس سوم: اجتماع، اشتراک و تفاضل مجموعه‌ها</h4>\n<p>اجتماع با «حداقل یکی»، اشتراک با «هر دو» و تفاضل با «عضو مجموعه اول، اما نه مجموعه دوم» معنا می‌شود.</p>\n<figure class=\"lesson-visual\">\n<svg viewBox=\"0 0 600 220\" role=\"img\" aria-label=\"نمودار ون اجتماع اشتراک و تفاضل\">\n<rect x=\"10\" y=\"10\" width=\"580\" height=\"195\" rx=\"14\" fill=\"#fff\" stroke=\"#94a3b8\" stroke-width=\"2\"/>\n<circle cx=\"250\" cy=\"110\" r=\"78\" fill=\"#93c5fd\" fill-opacity=\".72\" stroke=\"#2563eb\" stroke-width=\"3\"/><circle cx=\"355\" cy=\"110\" r=\"78\" fill=\"#86efac\" fill-opacity=\".72\" stroke=\"#15966a\" stroke-width=\"3\"/>\n<text x=\"205\" y=\"52\" font-size=\"19\" fill=\"#1d4ed8\">A</text><text x=\"400\" y=\"52\" font-size=\"19\" fill=\"#047857\">B</text>\n<text x=\"205\" y=\"115\" text-anchor=\"middle\" font-size=\"15\" fill=\"#172554\">فقط A</text><text x=\"302\" y=\"115\" text-anchor=\"middle\" font-size=\"15\" fill=\"#172554\">A∩B</text><text x=\"400\" y=\"115\" text-anchor=\"middle\" font-size=\"15\" fill=\"#172554\">فقط B</text><text x=\"510\" y=\"185\" text-anchor=\"middle\" font-size=\"13\" fill=\"#475569\">خارج اجتماع</text>\n</svg><figcaption>اجتماع هر دو دایره، اشتراک بخش هم‌پوشان و A−B بخش مخصوص A است.</figcaption>\n</figure>\n<h5>مثال پیشرفته ۶: محاسبه چند عمل با هم</h5>\n<p>A={۱،۲،۳،۴،۶،۸} و B={۳،۴،۵،۶،۷}. پس:</p>\n<ul><li>A∩B={۳،۴،۶}؛ اعضای مشترک.</li><li>A∪B={۱،۲،۳،۴،۵،۶،۷،۸}؛ عضو مشترک فقط یک بار نوشته می‌شود.</li><li>A−B={۱،۲،۸} و B−A={۵،۷}.</li></ul>\n<p>بنابراین تفاضل جابه‌جایی‌پذیر نیست؛ معمولاً A−B با B−A برابر نیست. اما A∪B=B∪A و A∩B=B∩A.</p>\n<h5>مثال پیشرفته ۷: پیدا کردن اشتراک از اطلاعات ناقص</h5>\n<p>در گروهی ۳۶ نفره، ۲۱ نفر عضو A و ۱۹ نفر عضو B هستند و ۵ نفر عضو هیچ‌کدام نیستند. تعداد افراد عضو هر دو مجموعه را بیاب.</p>\n<ol><li>n(A∪B)=۳۶−۵=۳۱.</li><li>از رابطه n(A∪B)=n(A)+n(B)−n(A∩B) استفاده می‌کنیم.</li><li>۳۱=۲۱+۱۹−x، پس x=۹.</li></ol>\n<p><b>کنترل:</b> فقط A برابر ۱۲، فقط B برابر ۱۰، هر دو ۹ و هیچ‌کدام ۵ نفر است؛ ۱۲+۹+۱۰+۵=۳۶.</p>\n<p><b>قانون‌های کنترل:</b> A∩A=A، A∪A=A، A∩∅=∅، A∪∅=A، A−∅=A و A−A=∅.</p>\n</article>\n\n<article class=\"example-card\">\n<h4>درس چهارم: مجموعه‌ها و احتمال</h4>\n<p>مجموعه همه حالت‌های ممکن یک آزمایش را فضای نمونه S می‌نامیم. هر پیشامد A زیرمجموعه‌ای از S است. اگر همه حالت‌ها هم‌شانس باشند:</p>\n<p class=\"math-line\">P(A)=n(A)/n(S)</p>\n<p>احتمال بین صفر و یک است؛ پیشامد غیرممکن ∅ احتمال صفر و پیشامد حتمی S احتمال یک دارد.</p>\n<h5>مثال پیشرفته ۸: پرتاب دو تاس و زوج مرتب</h5>\n<p>نتیجه را به شکل (تاس اول، تاس دوم) می‌نویسیم. چون هر تاس ۶ حالت دارد، فضای نمونه ۶×۶=۳۶ عضو دارد. (۲،۵) و (۵،۲) دو حالت متفاوت‌اند. برای پیشامد «مجموع دو عدد ۷ شود» حالت‌های مطلوب عبارت‌اند از (۱،۶)، (۲،۵)، (۳،۴)، (۴،۳)، (۵،۲)، (۶،۱). پس احتمال ۶/۳۶=۱/۶ است.</p>\n<figure class=\"lesson-visual\">\n<svg viewBox=\"0 0 600 245\" role=\"img\" aria-label=\"جدول جمع دو تاس\">\n<text x=\"300\" y=\"20\" text-anchor=\"middle\" font-size=\"16\" fill=\"#172554\">مجموع دو تاس؛ سطر و ستون، عدد هر تاس است</text>\n<g fill=\"#dbeafe\" stroke=\"#93c5fd\"><rect x=\"78\" y=\"35\" width=\"510\" height=\"198\" rx=\"8\"/></g>\n<g font-size=\"14\" text-anchor=\"middle\" fill=\"#1e3a8a\">\n<text x=\"128\" y=\"57\">۱</text><text x=\"205\" y=\"57\">۲</text><text x=\"282\" y=\"57\">۳</text><text x=\"359\" y=\"57\">۴</text><text x=\"436\" y=\"57\">۵</text><text x=\"513\" y=\"57\">۶</text>\n<text x=\"53\" y=\"83\">۱</text><text x=\"53\" y=\"113\">۲</text><text x=\"53\" y=\"143\">۳</text><text x=\"53\" y=\"173\">۴</text><text x=\"53\" y=\"203\">۵</text><text x=\"53\" y=\"230\">۶</text>\n<text x=\"128\" y=\"83\">۲</text><text x=\"205\" y=\"83\">۳</text><text x=\"282\" y=\"83\">۴</text><text x=\"359\" y=\"83\">۵</text><text x=\"436\" y=\"83\">۶</text><text x=\"513\" y=\"83\">۷</text>\n<text x=\"128\" y=\"113\">۳</text><text x=\"205\" y=\"113\">۴</text><text x=\"282\" y=\"113\">۵</text><text x=\"359\" y=\"113\">۶</text><text x=\"436\" y=\"113\">۷</text><text x=\"513\" y=\"113\">۸</text>\n<text x=\"128\" y=\"143\">۴</text><text x=\"205\" y=\"143\">۵</text><text x=\"282\" y=\"143\">۶</text><text x=\"359\" y=\"143\">۷</text><text x=\"436\" y=\"143\">۸</text><text x=\"513\" y=\"143\">۹</text>\n<text x=\"128\" y=\"173\">۵</text><text x=\"205\" y=\"173\">۶</text><text x=\"282\" y=\"173\">۷</text><text x=\"359\" y=\"173\">۸</text><text x=\"436\" y=\"173\">۹</text><text x=\"513\" y=\"173\">۱۰</text>\n<text x=\"128\" y=\"203\">۶</text><text x=\"205\" y=\"203\">۷</text><text x=\"282\" y=\"203\">۸</text><text x=\"359\" y=\"203\">۹</text><text x=\"436\" y=\"203\">۱۰</text><text x=\"513\" y=\"203\">۱۱</text>\n<text x=\"128\" y=\"230\">۷</text><text x=\"205\" y=\"230\">۸</text><text x=\"282\" y=\"230\">۹</text><text x=\"359\" y=\"230\">۱۰</text><text x=\"436\" y=\"230\">۱۱</text><text x=\"513\" y=\"230\">۱۲</text>\n</g>\n</svg><figcaption>خانه‌های دارای عدد ۷، شش حالت مطلوب را نشان می‌دهند.</figcaption>\n</figure>\n<h5>مثال پیشرفته ۹: سه فرزند و اهمیت ترتیب</h5>\n<p>اگر دختر و پسر را با د و پ نشان دهیم و ترتیب تولد را نگه داریم، فضای نمونه ۸ حالت دارد: (د،د،د)، (د،د،پ)، (د،پ،د)، (پ،د،د)، (د،پ،پ)، (پ،د،پ)، (پ،پ،د)، (پ،پ،پ). دقیقاً دو دختر در چهار حالت رخ می‌دهد؛ پس احتمال ۴/۸=۱/۲ است.</p>\n<h5>مثال پیشرفته ۱۰: اجتماع پیشامدها و جلوگیری از دوباره‌شماری</h5>\n<p>از کارت‌های ۱ تا ۱۰ یک کارت برمی‌داریم. A پیشامد «عدد اول» و B پیشامد «عدد زوج» باشد. A={۲،۳،۵،۷} و B={۲،۴،۶،۸،۱۰}. عضو ۲ در هر دو است؛ بنابراین A∪B={۲،۳،۴،۵،۶،۷،۸،۱۰} و ۸ عضو دارد. احتمال «عدد اول یا زوج» برابر ۸/۱۰=۴/۵ است. عدد ۲ را نباید دوبار بشماریم.</p>\n</article>\n\n\n<article class=\"example-card\" style=\"border-top:4px solid #2563eb\">\n<h4>بخش اول: سؤالات تستی فصل اول</h4>\n<p class=\"examples-intro\">ابتدا گزینه درست هر سؤال را انتخاب کن. پاسخ‌ها در این بخش نمایش داده نمی‌شوند؛ کلید و توضیح پاسخ‌ها در قسمت جداگانه انتهای بانک سؤال قرار دارد.</p>\n<details style=\"padding:10px;border:1px solid #cbd5e1;border-radius:10px;margin:10px 0\"><summary style=\"cursor:pointer;font-weight:bold\">۵) چهارگزینه‌ای؛ فقط یک گزینه درست است.</summary>\n<p><b>الف)</b> کدام دسته یک مجموعه دقیق تشکیل می‌دهد؟ ۱) کتاب‌های خوب ۲) سیاره‌های منظومه شمسی ۳) خوراکی‌های خوشمزه ۴) دانش‌آموزان باهوش.</p>\n<p><b>ب)</b> اگر A={x∈N | x&lt;۸} باشد، کدام نمایش درست است؟ ۱) {۱،۲،۳،۴،۵} ۲) {۱،۲،۳،۴،۵،۶،۷} ۳) {۰،۱،۲،۳،۴،۵،۶،۷} ۴) {۲،۳،۴،۵،۶،۷،۸}.</p>\n<p><b>پ)</b> اگر A={۲،۴،۶} و B={۴،۶،۸} باشد، A∩B کدام است؟ ۱) {۲،۴،۶} ۲) {۴،۶} ۳) {۶،۸} ۴) {۲،۸}.</p>\n<p><b>ت)</b> از ۱ تا ۱۲ یک عدد تصادفی انتخاب می‌کنیم. احتمال زوج بودن آن چقدر است؟ ۱) ۱/۲ ۲) ۱/۱۲ ۳) ۵/۱۲ ۴) ۶/۱۱.</p>\n</details>\n</article>\n<article class=\"example-card\" style=\"border-top:4px solid #15966a\">\n<h4>بخش دوم: سؤالات تشریحی فصل اول</h4>\n<p class=\"examples-intro\">راه‌حل را مرحله‌به‌مرحله در دفتر بنویس. برای دیدن پاسخ‌ها به بخش «پاسخ‌نامه جداگانه» در انتهای صفحه مراجعه کن.</p>\n<details style=\"padding:10px;border:1px solid #cbd5e1;border-radius:10px;margin:10px 0\"><summary style=\"cursor:pointer;font-weight:bold\">۱) درست یا نادرست؟ برای هر مورد دلیل بیاور.</summary>\n<p>الف) مجموعه تهی همان مجموعه‌ای است که با { } نشان می‌دهیم. ب) اگر A⊆B و B⊆C باشد، آنگاه A⊆C است. پ) اگر A∩B=∅ باشد، حتماً A⊆B است. ت) اگر A∪B=A باشد، آنگاه B⊆A است.</p>\n</details>\n<details style=\"padding:10px;border:1px solid #cbd5e1;border-radius:10px;margin:10px 0\"><summary style=\"cursor:pointer;font-weight:bold\">۲) جاهای خالی را کامل کن.</summary>\n<p>الف) اگر A={۱،۳،۵،۷،۹} باشد، n(A)=؟ ب) کوچک‌ترین عضو B={x∈Z | −۱۰&lt;x&lt;۱۰} چیست؟ پ) بزرگ‌ترین عضو C={x∈N | x≤۲۰} چیست؟ ت) اگر مجموعه‌ای ۵ عضو داشته باشد، چند زیرمجموعه دارد؟</p>\n</details>\n<details style=\"padding:10px;border:1px solid #cbd5e1;border-radius:10px;margin:10px 0\"><summary style=\"cursor:pointer;font-weight:bold\">۳) اجتماع، اشتراک و تفاضل دو مجموعه را به دست آور.</summary>\n<p>A={x∈N | x&lt;۶} و B={x∈Z | −۳≤x&lt;۳}. مجموعه‌های A∩B، A∪B، A−B و B−A را بنویس.</p>\n</details>\n<details style=\"padding:10px;border:1px solid #cbd5e1;border-radius:10px;margin:10px 0\"><summary style=\"cursor:pointer;font-weight:bold\">۴) مجموعه‌سازی و شمارش اعضا</summary>\n<p>الف) اعضای F={x∈N | ۱&lt;x&lt;۹} را بنویس. ب) اگر A={x∈Z | x²&lt;۴۹} باشد، n(A) چند است؟</p>\n</details>\n<details style=\"padding:10px;border:1px solid #cbd5e1;border-radius:10px;margin:10px 0\"><summary style=\"cursor:pointer;font-weight:bold\">۶) عضویت و زیرمجموعه؛ درستی عبارت‌ها را بررسی کن.</summary>\n<p>A={−۷،−۵،−۳،−۱،۱}، B={۰،۲،۴،۶} و C={−۱،۰،۲،۴}. عبارت‌ها: الف) C⊆A؛ ب) B⊄A؛ پ) ∅⊆B؛ ت) ۲∉A؛ ث) ۰∈B؛ ج) {−۱}⊆B.</p>\n</details>\n<details style=\"padding:10px;border:1px solid #cbd5e1;border-radius:10px;margin:10px 0\"><summary style=\"cursor:pointer;font-weight:bold\">۷) مقدار مجهول‌ها را برای برابر بودن دو مجموعه پیدا کن.</summary>\n<p>{√۴، ۲/۵، (۳/۴)²، a، ۱} = {۲، ۰٫۴، ۹/۱۶، ۵، b}. مقدار a و b را تعیین کن.</p>\n</details>\n<details style=\"padding:10px;border:1px solid #cbd5e1;border-radius:10px;margin:10px 0\"><summary style=\"cursor:pointer;font-weight:bold\">۸) احتمال در خانواده سه‌فرزندی</summary>\n<p>با فرض هم‌شانس بودن دختر یا پسر در هر تولد و مستقل بودن تولدها، احتمال این رویدادها را حساب کن: الف) دست‌کم یک پسر؛ ب) دقیقاً دو دختر و یک پسر؛ پ) تعداد دخترها و پسرها برابر باشد.</p>\n</details>\n<details style=\"padding:10px;border:1px solid #cbd5e1;border-radius:10px;margin:10px 0\"><summary style=\"cursor:pointer;font-weight:bold\">۹) احتمال با پرتاب دو تاس</summary>\n<p>دو تاس سالم را هم‌زمان می‌اندازیم. احتمال این رویدادها را بیاب: الف) مجموع دو عدد ۸ شود؛ ب) هر دو عدد زوج باشند؛ پ) مجموع دو عدد مضرب ۳ باشد.</p>\n</details>\n<details style=\"padding:10px;border:1px solid #cbd5e1;border-radius:10px;margin:10px 0\"><summary style=\"cursor:pointer;font-weight:bold\">۱۰) انتخاب توپ شماره‌دار از کیسه</summary>\n<p>در کیسه‌ای ۲۰ توپ با شماره‌های ۱ تا ۲۰ داریم و یک توپ تصادفی بیرون می‌آوریم. الف) یک پیشامد با احتمال ۸/۲۰ معرفی کن. ب) احتمال بیرون آمدن عدد زوج چقدر است؟ پ) پیشامد بیرون آمدن مضرب ۴ را به‌صورت مجموعه بنویس و احتمال آن را حساب کن.</p>\n</details>\n</article>\n<article class=\"example-card\" style=\"border-top:4px solid #b7791f\">\n<h4>پاسخ‌نامه جداگانه؛ پس از حل سؤال‌ها باز کن</h4>\n<details style=\"padding:10px;border:1px solid #cbd5e1;border-radius:10px;margin:10px 0\">\n<summary style=\"cursor:pointer;font-weight:bold\">نمایش پاسخ‌های تستی و تشریحی</summary>\n<h5>کلید تستی</h5>\n<p>سؤال ۵: الف) گزینه ۲؛ ب) گزینه ۲؛ پ) گزینه ۲؛ ت) گزینه ۱.</p>\n<h5>پاسخ‌های تشریحی</h5>\n<ol><li style=\"margin:10px 0\"><b>۱) درست یا نادرست؟ برای هر مورد دلیل بیاور.</b><b>پاسخ تشریحی:</b> الف) درست؛ ∅ و { } هر دو نماد مجموعه بدون عضو هستند؛ اما {∅} مجموعه‌ای یک‌عضوی است. ب) درست؛ هر عضو A در B و در نتیجه در C قرار می‌گیرد. پ) نادرست؛ مثلاً A={۱} و B={۲} اشتراک تهی دارند، ولی A زیرمجموعه B نیست. ت) درست؛ اگر اجتماع تغییری نکند، هیچ عضو B بیرون A نیست.</p></li>\n<li style=\"margin:10px 0\"><b>۲) جاهای خالی را کامل کن.</b><b>پاسخ تشریحی:</b> الف) n(A)=۵. ب) اعضای صحیح از −۹ تا ۹ هستند؛ کوچک‌ترین −۹ است. پ) بزرگ‌ترین عضو ۲۰ است. ت) تعداد زیرمجموعه‌ها ۲⁵=۳۲ است.</p></li>\n<li style=\"margin:10px 0\"><b>۳) اجتماع، اشتراک و تفاضل دو مجموعه را به دست آور.</b><b>پاسخ تشریحی:</b> با فرض N={۱،۲،۳،…}، داریم A={۱،۲،۳،۴،۵} و B={−۳،−۲،−۱،۰،۱،۲}. پس A∩B={۱،۲}، A∪B={−۳،−۲،−۱،۰،۱،۲،۳،۴،۵}، A−B={۳،۴،۵} و B−A={−۳،−۲،−۱،۰}.</p></li>\n<li style=\"margin:10px 0\"><b>۴) مجموعه‌سازی و شمارش اعضا</b><b>پاسخ تشریحی:</b> الف) F={۲،۳،۴،۵،۶،۷،۸}. ب) شرط x²&lt;۴۹ یعنی −۷&lt;x&lt;۷؛ پس اعضای صحیح از −۶ تا ۶ هستند و n(A)=۱۳.</p></li>\n<li style=\"margin:10px 0\"><b>۶) عضویت و زیرمجموعه؛ درستی عبارت‌ها را بررسی کن.</b><b>پاسخ تشریحی:</b> الف) نادرست؛ ۰ در C هست ولی در A نیست. ب) درست؛ ۰ در B هست ولی در A نیست. پ) درست؛ تهی زیرمجموعه هر مجموعه است. ت) درست؛ ۲ عضو A نیست. ث) درست؛ ۰ عضو B است. ج) نادرست؛ −۱ عضو B نیست.</p></li>\n<li style=\"margin:10px 0\"><b>۷) مقدار مجهول‌ها را برای برابر بودن دو مجموعه پیدا کن.</b><b>پاسخ تشریحی:</b> √۴=۲، ۲/۵=۰٫۴ و (۳/۴)²=۹/۱۶. سه عضو اول مشترک‌اند؛ بنابراین برای برابر بودن دو مجموعه باید دو عضو باقی‌مانده نیز یکسان باشند: a=۵ و b=۱.</p></li>\n<li style=\"margin:10px 0\"><b>۸) احتمال در خانواده سه‌فرزندی</b><b>پاسخ تشریحی:</b> فضای نمونه ۸ حالت مرتب دارد. الف) فقط حالت سه دختر هیچ پسری ندارد؛ پس احتمال دست‌کم یک پسر ۷/۸ است. ب) سه حالت دارای دو دختر و یک پسر داریم؛ احتمال ۳/۸ است. پ) با سه فرزند تعداد دختر و پسر برابر نمی‌شود؛ احتمال صفر است.</p></li>\n<li style=\"margin:10px 0\"><b>۹) احتمال با پرتاب دو تاس</b><b>پاسخ تشریحی:</b> فضای نمونه ۳۶ زوج مرتب دارد. الف) پنج حالت مجموع ۸ می‌سازند؛ پس ۵/۳۶. ب) سه انتخاب زوج برای هر تاس داریم، یعنی ۹ حالت؛ پس ۹/۳۶=۱/۴. پ) ۱۲ حالت مجموع مضرب ۳ می‌سازند؛ پس ۱۲/۳۶=۱/۳.</p></li>\n<li style=\"margin:10px 0\"><b>۱۰) انتخاب توپ شماره‌دار از کیسه</b><b>پاسخ تشریحی:</b> الف) پیشامد «عدد اول بیرون بیاید»؛ اعداد اول {۲،۳،۵،۷،۱۱،۱۳،۱۷،۱۹} هستند و ۸ عضو دارند. ب) ده عدد زوج داریم؛ احتمال ۱۰/۲۰=۱/۲ است. پ) مجموعه مضرب‌های ۴ برابر {۴،۸،۱۲،۱۶،۲۰} است؛ احتمال ۵/۲۰=۱/۴ خواهد بود.</p></li></ol>\n</details>\n</article>\n<p class=\"lesson-end\"><b>معیار تسلط:</b> بتوانی عبارت مبهم را از عبارت دقیق تشخیص بدهی؛ مجموعه را با اعضا، ویژگی و نمودار ون نمایش بدهی؛ برابری و زیرمجموعه را با دلیل بررسی کنی؛ اعمال مجموعه‌ای را درست انجام دهی؛ و فضای نمونه احتمال را بدون حذف یا تکرار حالت‌ها تشکیل بدهی.</p>\n"; }
+  function chapterTwoDeepDive(){ return `
+<section class="extra-examples" style="border:2px solid #0f766e;background:#f0fdfa;padding:18px;border-radius:18px;margin-top:24px">
+<h3>آموزش تکمیلی فصل دوم ــ عددهای حقیقی</h3>
+<p>در این فصل باید بتوانی عددهای گویا و گنگ را از هم تشخیص بدهی، جایگاهشان را روی محور توضیح بدهی، فاصله را با قدر مطلق محاسبه کنی و مقدار تقریبی ریشه‌ها را با استدلال به دست بیاوری. نکته اصلی این است که «تقریب» را با «مقدار دقیق» اشتباه نگیری.</p>
+
+<article class="example-card">
+<h4>درس اول: عددهای گویا؛ نمایش کسری و اعشاری</h4>
+<p>عدد گویا عددی است که بتوان آن را به شکل a/b نوشت؛ در این نمایش a و b عدد صحیح‌اند و b≠۰ است. بنابراین هر عدد صحیح نیز گویاست، چون مثلاً −۴=−۴/۱. اعشار مختوم و اعشار متناوب هم گویا هستند.</p>
+<figure class="lesson-visual"><svg viewBox="0 0 620 205" role="img" aria-label="دسته‌بندی عددهای گویا و نمونه نمایش اعشاری">
+<rect x="12" y="12" width="596" height="180" rx="14" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+<rect x="35" y="42" width="165" height="112" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<rect x="227" y="42" width="165" height="112" rx="12" fill="#dcfce7" stroke="#15966a" stroke-width="2"/>
+<rect x="419" y="42" width="165" height="112" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<g text-anchor="middle" fill="#172554" font-size="17"><text x="117" y="68">کسر</text><text x="117" y="105">۳/۴</text><text x="309" y="68">اعشار مختوم</text><text x="309" y="105">۰٫۷۵</text><text x="501" y="68">اعشار متناوب</text><text x="501" y="105">۰٫۳۳۳...</text><text x="310" y="178" font-size="15">هر سه نمایش، یک عدد گویا را نشان می‌دهند.</text></g></svg><figcaption>۳/۴، ۰٫۷۵ و ۰٫۷۵۰ نمایش‌های متفاوت یک مقدارند.</figcaption></figure>
+<h5>مثال پیشرفته ۱: تشخیص گویا بودن بدون ماشین‌حساب</h5>
+<p>عدد ۰٫۱۲۵ گویاست؛ زیرا اعشار مختوم است و ۰٫۱۲۵=۱۲۵/۱۰۰۰=۱/۸. همچنین ۰٫۲۷۲۷۲۷... گویاست، چون دوره ۲۷ تکرار می‌شود. در مقابل، نمایش اعشاری نامتناهی و غیرمتناوب، مانند √۲، گویا نیست.</p>
+<h5>مثال پیشرفته ۲: مقایسه کسرها با استدلال</h5>
+<p>برای مقایسه ۵/۸ و ۳/۵، مخرج مشترک ۴۰ می‌گیریم: ۵/۸=۲۵/۴۰ و ۳/۵=۲۴/۴۰؛ پس ۵/۸ بزرگ‌تر است. راه دیگر، ضرب طرفین است: ۵×۵=۲۵ و ۳×۸=۲۴. چون مخرج‌ها مثبت‌اند، مقایسه حاصل‌ضرب‌ها جهت نامساوی را مشخص می‌کند.</p>
+<p><b>خطای رایج:</b> در جمع کسرها، صورت و مخرج را جداگانه جمع نکن. مثلاً ۱/۲+۱/۳ برابر ۲/۵ نیست؛ مخرج مشترک می‌گیریم و جواب ۵/۶ می‌شود.</p>
+</article>
+
+<article class="example-card">
+<h4>درس دوم: عددهای حقیقی؛ گویا و گنگ روی محور</h4>
+<p>عددهای حقیقی از دو گروه گویا و گنگ تشکیل می‌شوند. عدد گنگ را نمی‌توان به صورت نسبت دو عدد صحیح نوشت و نمایش اعشاری آن نامتناهی و غیرمتناوب است؛ مانند √۲ و π. هر عدد حقیقی نقطه‌ای روی محور دارد و هر نقطه محور نیز یک عدد حقیقی را نشان می‌دهد.</p>
+<figure class="lesson-visual"><svg viewBox="0 0 620 205" role="img" aria-label="محور اعداد با جایگاه ریشه دو و عددهای گویا">
+<path d="M35 105 H585 M575 96 L585 105 L575 114" stroke="#334155" stroke-width="3" fill="none"/>
+<g stroke="#334155" stroke-width="2"><path d="M70 95 V115 M170 95 V115 M270 95 V115 M370 95 V115 M470 95 V115 M570 95 V115"/></g>
+<g fill="#172554" font-size="16" text-anchor="middle"><text x="70" y="139">۰</text><text x="170" y="139">۱</text><text x="270" y="139">۲</text><text x="370" y="139">۳</text><text x="470" y="139">۴</text><text x="570" y="139">۵</text></g>
+<circle cx="311" cy="105" r="7" fill="#dc2626"/><path d="M311 97 L311 48" stroke="#dc2626" stroke-width="2"/><text x="311" y="35" fill="#b91c1c" font-size="17" text-anchor="middle">√۲≈۱٫۴۱۴</text>
+<circle cx="270" cy="105" r="6" fill="#2563eb"/><path d="M270 112 L270 165" stroke="#2563eb" stroke-width="2"/><text x="270" y="186" fill="#1d4ed8" font-size="15" text-anchor="middle">۲</text>
+<text x="500" y="30" fill="#475569" font-size="14" text-anchor="middle">حرکت به راست: عدد بزرگ‌تر</text></svg><figcaption>√۲ بین ۱ و ۲ قرار دارد؛ جای دقیق آن با تقریب مشخص می‌شود.</figcaption></figure>
+<h5>مثال پیشرفته ۳: چرا √۲ گنگ است؟</h5>
+<p>اگر √۲ گویا بود، می‌شد آن را به صورت کسر ساده‌شده a/b نوشت. از a²=۲b² نتیجه می‌شد a² زوج و بنابراین a زوج است؛ پس a=۲k. با جای‌گذاری، ۴k²=۲b² و در نتیجه b²=۲k²، پس b نیز زوج می‌شد. اما این با ساده‌شده بودن کسر a/b تناقض دارد؛ بنابراین √۲ گویاست؟ خیر، این تناقض نشان می‌دهد √۲ گنگ است.</p>
+<h5>مثال پیشرفته ۴: قرار دادن عدد گنگ بین دو کسر</h5>
+<p>چون ۱٫۴²=۱٫۹۶ و ۱٫۵²=۲٫۲۵ و ۱٫۹۶&lt;۲&lt;۲٫۲۵، داریم ۱٫۴&lt;√۲&lt;۱٫۵. پس √۲ نه برابر ۱٫۴ است و نه ۱٫۵؛ فقط بین آن‌ها قرار دارد.</p>
+</article>
+
+<article class="example-card">
+<h4>درس سوم: قدر مطلق؛ فاصله، نه علامت</h4>
+<p>قدر مطلق عدد a فاصله آن از صفر روی محور است؛ پس همیشه نامنفی است. اگر a≥۰ باشد |a|=a و اگر a&lt;۰ باشد |a|=−a. فاصله دو عدد a و b برابر |a−b| است. ترتیب تفریق در قدر مطلق فاصله را تغییر نمی‌دهد، چون |a−b|=|b−a|.</p>
+<figure class="lesson-visual"><svg viewBox="0 0 620 190" role="img" aria-label="فاصله دو عدد منفی دو و مثبت سه روی محور">
+<path d="M40 95 H580" stroke="#334155" stroke-width="3"/><path d="M570 86 L580 95 L570 104" stroke="#334155" stroke-width="2" fill="none"/>
+<g stroke="#334155" stroke-width="2"><path d="M90 85 V105 M190 85 V105 M290 85 V105 M390 85 V105 M490 85 V105"/></g>
+<g fill="#172554" font-size="15" text-anchor="middle"><text x="90" y="128">−۴</text><text x="190" y="128">−۲</text><text x="290" y="128">۰</text><text x="390" y="128">۲</text><text x="490" y="128">۴</text></g>
+<circle cx="190" cy="95" r="7" fill="#2563eb"/><circle cx="440" cy="95" r="7" fill="#dc2626"/>
+<path d="M190 60 V48 H440 V60" stroke="#0f766e" stroke-width="3" fill="none"/><text x="315" y="35" fill="#0f766e" font-size="17" text-anchor="middle">فاصله = ۵ واحد</text><text x="190" y="157" fill="#1d4ed8" font-size="14" text-anchor="middle">−۲</text><text x="440" y="157" fill="#b91c1c" font-size="14" text-anchor="middle">۳</text></svg><figcaption>فاصله −۲ و ۳ برابر |۳−(−۲)|=۵ است.</figcaption></figure>
+<h5>مثال پیشرفته ۵: حل معادله قدرمطلق</h5>
+<p>|۲x−۳|=۷ دو حالت دارد: ۲x−۳=۷ یا ۲x−۳=−۷. از حالت اول x=۵ و از حالت دوم x=−۲ به دست می‌آید. هر دو جواب را در معادله اصلی بررسی می‌کنیم: |۱۰−۳|=۷ و |−۴−۳|=۷.</p>
+<h5>مثال پیشرفته ۶: نامعادله قدرمطلق و بازه جواب</h5>
+<p>|x−۲|&lt;۳ یعنی فاصله x از ۲ کمتر از ۳ باشد؛ پس −۳&lt;x−۲&lt;۳. با افزودن ۲ به هر سه طرف، −۱&lt;x&lt;۵. روی محور، دو سر بازه باز هستند؛ زیرا خود −۱ و ۵ فاصله دقیقاً ۳ دارند و شرط «کمتر از ۳» را برآورده نمی‌کنند.</p>
+<p><b>نکته:</b> |x|=−۴ هیچ جواب حقیقی ندارد؛ قدر مطلق نمی‌تواند منفی باشد.</p>
+</article>
+
+<article class="example-card">
+<h4>درس چهارم: محاسبه تقریبی و ریشه‌ها</h4>
+<p>برای محدود کردن √a، مربع عددهای نزدیک را مقایسه می‌کنیم. اگر m²&lt;a&lt;n² و m,n نامنفی باشند، آنگاه m&lt;√a&lt;n. برای تقریب دقیق‌تر، عددهای اعشاری را مربع می‌کنیم و بازه را کوچک‌تر می‌سازیم.</p>
+<h5>مثال پیشرفته ۷: تقریب ریشه با دو مرحله کران‌گذاری</h5>
+<p>√۷۰ را تا یک رقم اعشار تقریب بزن. چون ۸²=۶۴ و ۹²=۸۱، ریشه بین ۸ و ۹ است. حالا ۸٫۳²=۶۸٫۸۹ و ۸٫۴²=۷۰٫۵۶؛ پس ۸٫۳&lt;√۷۰&lt;۸٫۴. برای تعیین نزدیک‌ترین دهم، ۸٫۳۵ را بررسی می‌کنیم: ۸٫۳۵²=۶۹٫۷۲۲۵. چون ۷۰ بزرگ‌تر است، √۷۰ از ۸٫۳۵ بزرگ‌تر است؛ بنابراین به ۸٫۴ نزدیک‌تر است و تقریب یک‌رقم اعشار ۸٫۴ می‌شود.</p>
+<h5>مثال پیشرفته ۸: مقایسه بدون محاسبه ریشه</h5>
+<p>برای مقایسه √۱۸ و ۴٫۲، چون هر دو نامنفی‌اند، مربع می‌کنیم: (۴٫۲)²=۱۷٫۶۴ و ۱۸&gt;۱۷٫۶۴؛ پس √۱۸&gt;۴٫۲. این روش وقتی دو طرف نامنفی‌اند، مقایسه را ساده می‌کند.</p>
+<h5>گرد کردن و دقت پاسخ</h5>
+<p>برای گرد کردن تا یک رقم اعشار، رقم صدم را بررسی می‌کنیم. مثلاً ۳٫۱۴۶ تا یک رقم اعشار برابر ۳٫۱ است؟ رقم صدم ۴ است، پس رقم دهم تغییر نمی‌کند و جواب ۳٫۱ می‌شود. اما ۳٫۱۷ تا یک رقم اعشار ۳٫۲ است، چون رقم صدم ۷ است. علامت ≈ برای مقدار تقریبی به کار می‌رود.</p>
+</article>
+
+<article class="example-card" style="border-top:4px solid #0f766e">
+<h4>تمرین جمع‌بندی فصل دوم</h4>
+<p>۱) مشخص کن کدام عددها گویا و کدام گنگ‌اند: ۰٫۱۲۵، √۳۶، √۱۰، ۰٫۴۴۴...، π.</p>
+<p>۲) بدون ماشین‌حساب نشان بده ۳٫۱&lt;√۱۰&lt;۳٫۲.</p>
+<p>۳) معادله |۳x+۱|=۸ را حل کن.</p>
+<p>۴) نامعادله |x−۴|≤۲ را حل کن و بازه جواب را بنویس.</p>
+<p>۵) فاصله دو عدد −۷ و ۲٫۵ را به دست آور.</p>
+<p>۶) √۳۰ را بین دو عدد صحیح متوالی قرار بده و سپس تا یک رقم اعشار تقریب بزن.</p>
+<details style="padding:10px;border:1px solid #cbd5e1;border-radius:10px;margin:10px 0"><summary style="cursor:pointer;font-weight:bold">پاسخ تشریحی تمرین‌ها</summary>
+<ol><li>۰٫۱۲۵ گویاست چون ۱/۸ است؛ √۳۶=۶ گویاست؛ √۱۰ و π گنگ‌اند؛ ۰٫۴۴۴... گویاست چون اعشار متناوب است.</li><li>۳٫۱²=۹٫۶۱ و ۳٫۲²=۱۰٫۲۴؛ پس ۹٫۶۱&lt;۱۰&lt;۱۰٫۲۴ و نتیجه ۳٫۱&lt;√۱۰&lt;۳٫۲ است.</li><li>۳x+۱=۸ یا ۳x+۱=−۸؛ پس x=۷/۳ یا x=−۳.</li><li>−۲≤x−۴≤۲؛ با افزودن ۴: ۲≤x≤۶.</li><li>|۲٫۵−(−۷)|=۹٫۵ واحد.</li><li>۵²=۲۵ و ۶²=۳۶؛ پس ۵&lt;√۳۰&lt;۶. چون ۵٫۴²=۲۹٫۱۶ و ۵٫۵²=۳۰٫۲۵، ریشه بین ۵٫۴ و ۵٫۵ است؛ با بررسی ۵٫۴۵²=۲۹٫۷۰۲۵ می‌بینیم √۳۰&gt;۵٫۴۵، پس تا یک رقم اعشار ۵٫۵ می‌شود.</li></ol>
+</details>
+<p class="lesson-end"><b>معیار تسلط:</b> بتوانی دلیل گویا یا گنگ بودن عدد را بیان کنی، مقایسه را با محور یا مربع‌کردن انجام بدهی، قدر مطلق را به‌عنوان فاصله تفسیر کنی و تقریب ریشه را با کران‌گذاری توجیه کنی.</p>
+</article>
+`; }
+  
+function chapterThreeDeepDive(){return `
+<section class="extra-examples" style="border:2px solid #2563eb;background:#f8fbff;padding:18px;border-radius:18px;margin-top:24px">
+<h3>آموزش تکمیلی فصل سوم ــ استدلال و اثبات در هندسه</h3>
+<p>این فصل پنج درس دارد: استدلال، آشنایی با اثبات در هندسه، هم‌نهشتی مثلث‌ها، حل مسئله در هندسه و شکل‌های متشابه. اصل مهم فصل: شکل به ما برای حدس‌زدن کمک می‌کند، اما برای اثبات باید از فرض‌ها و قضیه‌های معتبر استفاده کنیم.</p>
+<article class="example-card"><h4>درس اول: استدلال؛ از مشاهده تا نتیجه معتبر</h4>
+<p>استدلال یعنی با تکیه بر دانسته‌های قبلی، برای یک ادعا دلیل بیاوریم. مشاهده چند نمونه به‌تنهایی یک حکم همیشگی را ثابت نمی‌کند. برای رد یک حکم کلی، پیدا کردن حتی یک مثال نقض کافی است.</p>
+<figure class="lesson-visual"><svg viewBox="0 0 620 180" role="img" aria-label="مقایسه مشاهده و استدلال"><rect x="15" y="20" width="270" height="130" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><rect x="335" y="20" width="270" height="130" rx="14" fill="#dcfce7" stroke="#15966a" stroke-width="2"/><g font-size="18" text-anchor="middle" fill="#172554"><text x="150" y="55">مشاهده</text><text x="150" y="88">چند نمونه دیدیم</text><text x="150" y="118">حدس می‌زنیم</text><text x="470" y="55">اثبات</text><text x="470" y="88">فرض + دلیل معتبر</text><text x="470" y="118">نتیجه قطعی</text></g><path d="M290 85H330 M320 76L330 85L320 94" stroke="#334155" stroke-width="3" fill="none"/></svg><figcaption>حدس از مشاهده به دست می‌آید؛ اثبات به زنجیره‌ای از دلیل‌های معتبر نیاز دارد.</figcaption></figure>
+<h5>مثال ۱: ساختن مثال نقض</h5><p>ادعا: «هر چهارضلعی که قطرهایش برابر باشند، مستطیل است.» مربع و مستطیل این ویژگی را دارند، اما یک شبه‌منحرف متساوی‌الساقین نیز می‌تواند قطرهای برابر داشته باشد و مستطیل نباشد. پس ادعا نادرست است؛ یک مثال نقض کافی است.</p>
+<h5>مثال ۲: چرا چند مشاهده کافی نیست؟</h5><p>اگر در پنج مثلث محل برخورد ارتفاع‌ها را داخل مثلث ببینیم، نمی‌توان نتیجه گرفت این اتفاق در همه مثلث‌ها رخ می‌دهد. در مثلث منفرجه محل برخورد ارتفاع‌ها بیرون مثلث است؛ این نمونه، ادعای کلی را نقض می‌کند.</p>
+</article>
+<article class="example-card"><h4>درس دوم: آشنایی با اثبات در هندسه</h4>
+<p>در یک اثبات هندسی، ابتدا فرض‌ها را جدا می‌کنیم، سپس با تعریف‌ها و قضیه‌های شناخته‌شده به نتیجه می‌رسیم. هر خط اثبات باید دلیل مشخص داشته باشد؛ مانند ضلع مشترک، زاویه‌های متقابل به رأس، زاویه‌های متناوب داخلی یا فرض مسئله.</p>
+<p><b>الگوی نوشتن:</b> فرض: داده‌های مسئله. حکم: چیزی که باید ثابت شود. استدلال: زنجیره‌ای از برابری‌ها و نتیجه‌گیری‌ها که حکم را نتیجه می‌دهد.</p>
+<h5>مثال ۳: زاویه‌های متقابل به رأس</h5><p>دو خط همدیگر را در O قطع می‌کنند. چون دو زاویه مجاور روی یک خط راست مکمل‌اند، اگر یکی را α و دیگری را β بنامیم، از دو رابطه مکمل بودن نتیجه می‌شود دو زاویه متقابل به رأس با هم برابرند. بنابراین برابری از تعریف زاویه‌های مکمل به دست می‌آید، نه از ظاهر شکل.</p>
+</article>
+<article class="example-card"><h4>درس سوم: هم‌نهشتی مثلث‌ها</h4>
+<p>دو مثلث هم‌نهشت‌اند اگر بتوان یکی را با جابه‌جایی یا چرخش یا قرینه‌کردن، دقیقاً بر دیگری منطبق کرد. در این صورت ضلع‌ها و زاویه‌های متناظر برابرند. حالت‌های رایج اثبات هم‌نهشتی در این فصل: سه ضلع متناظر (ض‌ض‌ض)، دو ضلع و زاویه بین آن‌ها (ض‌ز‌ض)، و دو زاویه و ضلع بین آن‌ها (ز‌ض‌ز).</p>
+<figure class="lesson-visual"><svg viewBox="0 0 620 210" role="img" aria-label="دو مثلث هم نهشت"><path d="M70 170L145 35L235 170Z" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="3"/><path d="M365 170L440 35L530 170Z" fill="#bbf7d0" stroke="#15803d" stroke-width="3"/><g font-size="17" text-anchor="middle" fill="#172554"><text x="145" y="22">A</text><text x="55" y="190">B</text><text x="250" y="190">C</text><text x="440" y="22">D</text><text x="350" y="190">E</text><text x="545" y="190">F</text><text x="310" y="105" font-size="15">↔</text></g><path d="M105 105L120 113 M400 105L415 113 M190 105L205 113 M485 105L500 113" stroke="#dc2626" stroke-width="3"/></svg><figcaption>برای نوشتن هم‌نهشتی، ترتیب رأس‌های متناظر را دقیق حفظ کن: △ABC ≅ △DEF.</figcaption></figure>
+<h5>مثال ۴: اثبات با ض‌ز‌ض</h5><p>در مثلث متساوی‌الساقین ABC، داریم AB=AC و AD نیمساز زاویه A است. دو مثلث ABD و ACD را بررسی می‌کنیم: AB=AC طبق فرض، AD ضلع مشترک است و ∠BAD=∠DAC چون AD نیمساز است. پس دو مثلث به حالت ض‌ز‌ض هم‌نهشت‌اند و در نتیجه BD=DC.</p>
+<h5>مثال ۵: تشخیص حالت ناکافی</h5><p>برابر بودن سه زاویه دو مثلث برای هم‌نهشتی کافی نیست؛ ممکن است یکی بزرگ‌نمایی دیگری باشد. برابری سه زاویه، شکل مشابه را نشان می‌دهد و برای هم‌نهشتی باید اندازه نیز یکسان باشد.</p>
+</article>
+<article class="example-card"><h4>درس چهارم: حل مسئله در هندسه</h4>
+<p>برای حل مسئله، شکل را تمیز رسم کن، داده‌ها را روی آن علامت بزن، خواسته را مشخص کن و به دنبال مثلث‌ها یا زاویه‌های مرتبط بگرد. اگر برابری طولی لازم است، ممکن است هم‌نهشتی راه مناسبی باشد؛ اگر نسبت طول‌ها مطرح است، تشابه را بررسی کن.</p>
+<h5>مثال ۶: پیدا کردن طول با هم‌نهشتی</h5><p>اگر دو مثلث هم‌نهشت باشند و ضلع متناظر در مثلث اول ۷ سانتی‌متر باشد، ضلع متناظر در مثلث دوم نیز ۷ سانتی‌متر است. نکته اصلی تشخیص درست تناظر رأس‌هاست؛ برابر بودن دو مثلث به معنی برابر بودن هر ضلع با هر ضلع دلخواه نیست.</p>
+</article>
+<article class="example-card"><h4>درس پنجم: شکل‌های متشابه</h4>
+<p>دو شکل متشابه، زاویه‌های متناظر برابر و طول ضلع‌های متناظر متناسب دارند. نسبت ثابت طول‌های متناظر را ضریب تشابه می‌نامیم. اگر ضریب تشابه k باشد، محیط‌ها با k و مساحت‌ها با k² تغییر می‌کنند.</p>
+<figure class="lesson-visual"><svg viewBox="0 0 620 190" role="img" aria-label="دو مثلث متشابه با نسبت ضلع ها"><path d="M65 155L125 45L195 155Z" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="3"/><path d="M310 155L430 15L570 155Z" fill="#bbf7d0" stroke="#15803d" stroke-width="3"/><g font-size="17" text-anchor="middle" fill="#172554"><text x="125" y="30">مثلث کوچک</text><text x="440" y="12">مثلث بزرگ</text><text x="130" y="180">ضلع ۶</text><text x="440" y="180">ضلع ۱۲</text><text x="270" y="95">k=۲</text></g></svg><figcaption>اگر همه ضلع‌های متناظر دو برابر شوند، محیط دو برابر و مساحت چهار برابر می‌شود.</figcaption></figure>
+<h5>مثال ۷: محاسبه ضلع مجهول</h5><p>دو مثلث متشابه‌اند. ضلع‌های متناظر مثلث کوچک ۳، ۴ و ۵ و ضلع‌های متناظر مثلث بزرگ ۶، ۸ و x هستند. نسبت بزرگ به کوچک ۲ است؛ پس x=۵×۲=۱۰.</p>
+<h5>مثال ۸: تفاوت نسبت محیط و مساحت</h5><p>اگر ضریب تشابه ۳ باشد، نسبت محیط‌ها ۳ است، اما نسبت مساحت‌ها ۹ است؛ چون هر دو بُعد شکل سه برابر می‌شوند و ۳×۳=۹.</p>
+<div class="note"><b>اشتباه رایج:</b> برای اثبات هم‌نهشتی از برابر بودن سه زاویه استفاده نکن؛ و در تشابه، نسبت ضلع‌ها را در یک ترتیب ثابت بنویس.</div>
+</article>
+<section class="question-bank"><h4>بانک تمرین فصل سوم ــ تستی</h4>
+<p>۱) کدام مورد برای رد یک حکم کلی کافی است؟ الف) یک مثال نقض ب) چند مشاهده مشابه ج) رسم دقیق‌تر شکل د) اندازه‌گیری تقریبی</p>
+<p>۲) اگر دو ضلع و زاویه بین آن‌ها در دو مثلث متناظر برابر باشند، کدام حالت برقرار است؟ الف) ز‌ز‌ز ب) ض‌ز‌ض ج) فقط تشابه د) هیچ‌کدام</p>
+<p>۳) اگر ضریب تشابه دو شکل ۴ باشد، نسبت مساحت‌ها چقدر است؟ الف) ۴ ب) ۸ ج) ۱۲ د) ۱۶</p>
+<h4>تمرین‌های تشریحی فصل سوم</h4>
+<p>۱) توضیح بده چرا اندازه‌گیری شکل به‌تنهایی اثبات هندسی نیست.</p><p>۲) در مثلث متساوی‌الساقین ABC با AB=AC، نیمساز زاویه A را رسم کن و با ذکر دلیل ثابت کن BD=DC.</p><p>۳) دو مثلث متشابه‌اند و ضلع‌های متناظرشان ۵ و ۱۵ هستند. اگر محیط مثلث کوچک ۱۸ باشد، محیط مثلث بزرگ را بیاب.</p><p>۴) دو مثلث متشابه‌اند و نسبت ضلع‌های متناظر مثلث بزرگ به کوچک ۳/۲ است. اگر مساحت مثلث کوچک ۲۰ باشد، مساحت مثلث بزرگ را محاسبه کن.</p>
+<details><summary>پاسخ‌نامه مستقل فصل سوم</summary><p><b>تستی:</b> ۱) الف، ۲) ب، ۳) د.</p><p><b>تشریحی:</b> ۱) اندازه‌گیری تقریبی است و خطای رسم دارد؛ اثبات باید بر فرض‌ها و قضیه‌ها تکیه کند. ۲) AB=AC، AD مشترک و زاویه‌های BAD و DAC برابرند؛ پس دو مثلث به ض‌ز‌ض هم‌نهشت‌اند و BD=DC. ۳) ضریب ۳ است، پس محیط بزرگ ۵۴. ۴) ضریب طول از کوچک به بزرگ ۳/۲ است؛ نسبت مساحت ۹/۴ می‌شود، پس مساحت بزرگ ۲۰×۹/۴=۴۵ واحد مربع.</p></details>
+</section></section>`;}
+function chapterFourDeepDive(){return `
+<section class="extra-examples" style="border:2px solid #7c3aed;background:#faf5ff;padding:18px;border-radius:18px;margin-top:24px">
+<h3>آموزش تکمیلی فصل چهارم ــ توان و ریشه</h3>
+<p>چهار درس فصل: توان صحیح، نماد علمی، ریشه‌گیری و جمع و تفریق رادیکال‌ها. هدف این است که قوانین را با دلیل به کار ببری و پیش از محاسبه، ساختار عبارت را تشخیص بدهی.</p>
+<article class="example-card"><h4>درس اول: توان صحیح</h4><p>برای n طبیعی، توان یعنی ضرب تکراری: aⁿ یعنی n عامل برابر a. اگر پایه ناصفر باشد، a⁰=۱ و a⁻ⁿ=۱/aⁿ. در ضرب توان‌های هم‌پایه، توان‌ها جمع می‌شوند؛ در تقسیم، توان مخرج از صورت کم می‌شود؛ و توانِ توان، توان‌ها را در هم ضرب می‌کند.</p>
+<figure class="lesson-visual"><svg viewBox="0 0 620 170" role="img" aria-label="نمایش توان به صورت ضرب تکراری"><g fill="#dbeafe" stroke="#2563eb" stroke-width="2"><rect x="60" y="35" width="100" height="75" rx="12"/><rect x="190" y="35" width="100" height="75" rx="12"/><rect x="320" y="35" width="100" height="75" rx="12"/></g><g font-size="28" fill="#1e3a8a" text-anchor="middle"><text x="110" y="82">۲</text><text x="240" y="82">۲</text><text x="370" y="82">۲</text><text x="480" y="82">= ۸</text><text x="310" y="145" font-size="19">۲³ = ۲ × ۲ × ۲</text></g></svg><figcaption>توان ۳ تعداد عامل‌های برابر ۲ را نشان می‌دهد.</figcaption></figure>
+<h5>مثال ۱: ترکیب قوانین توان</h5><p>(۳²×۳⁻⁴)÷۳⁻¹ را ساده کن: ابتدا توان‌ها را در صورت جمع می‌کنیم: ۳⁽²−⁴⁾=۳⁻². سپس تقسیم بر ۳⁻¹ یعنی کم کردن توان −۱: ۳⁽−۲−(−۱)⁾=۳⁻¹=۱/۳.</p>
+<h5>مثال ۲: توان منفی</h5><p>(۲/۵)⁻² را محاسبه کن. توان منفی یعنی معکوس پایه را به توان مثبت برسانیم: (۵/۲)²=۲۵/۴. توان منفی، علامت عدد را منفی نمی‌کند.</p><div class="note"><b>دام رایج:</b> a⁰ فقط وقتی تعریف می‌شود که a≠۰؛ و (a+b)² را نمی‌توان برابر a²+b² گرفت.</div></article>
+<article class="example-card"><h4>درس دوم: نماد علمی</h4><p>در نماد علمی، عدد به صورت a×۱۰ⁿ نوشته می‌شود که ۱≤|a|&lt;۱۰ و n عدد صحیح است. برای عددهای بزرگ، توان معمولاً مثبت و برای عددهای بسیار کوچک، توان منفی است.</p>
+<h5>مثال ۳: تبدیل به نماد علمی</h5><p>عدد ۴۵۶۰۰۰۰ را می‌نویسیم ۴٫۵۶×۱۰⁶؛ ممیز شش خانه به چپ رفته است. عدد ۰٫۰۰۰۰۷۲ برابر ۷٫۲×۱۰⁻⁵ است؛ ممیز پنج خانه به راست جابه‌جا شده است.</p>
+<h5>مثال ۴: محاسبه در نماد علمی</h5><p>(۳×۱۰⁵)(۲×۱۰⁻³)=۶×۱۰². ضریب‌ها را ضرب و توان‌های ۱۰ را جمع می‌کنیم. اگر ضریب حاصل خارج از بازه ۱ تا ۱۰ باشد، آن را دوباره تنظیم می‌کنیم.</p></article>
+<article class="example-card"><h4>درس سوم: ریشه‌گیری</h4><p>ریشه دوم عدد نامنفی a، عدد نامنفی‌ای است که مربع آن a باشد. بنابراین √a عددی است که (√a)²=a. در اعداد حقیقی، ریشه دوم عدد منفی تعریف نمی‌شود. برای تخمین ریشه، مربع‌های کامل مجاور را پیدا کن.</p>
+<h5>مثال ۵: کران‌گذاری ریشه</h5><p>برای √۷۰، چون ۸²=۶۴ و ۹²=۸۱ است، داریم ۸&lt;√۷۰&lt;۹. برای تقریب دقیق‌تر، عددهای اعشاری بین ۸ و ۹ را مربع می‌کنیم تا بازه کوچک‌تر شود.</p>
+<h5>مثال ۶: ساده کردن رادیکال</h5><p>√۱۸۰=√(۳۶×۵)=۶√۵. بزرگ‌ترین مربع کاملِ مقسوم‌علیه ۱۸۰ را بیرون می‌آوریم تا رادیکال ساده شود.</p></article>
+<article class="example-card"><h4>درس چهارم: جمع و تفریق رادیکال‌ها</h4><p>فقط رادیکال‌های هم‌نوع را می‌توان مستقیم جمع یا تفریق کرد؛ یعنی پس از ساده‌سازی، عبارت زیر رادیکال یکسان باشد. مانند جمله‌های جبری، ضریب‌ها را جمع می‌کنیم.</p>
+<h5>مثال ۷: ساده‌سازی و جمع</h5><p>۲√۱۲+√۲۷−√۷۵ = ۲(۲√۳)+۳√۳−۵√۳ = (۴+۳−۵)√۳=۲√۳.</p>
+<h5>مثال ۸: تشخیص عبارت‌های غیرهم‌نوع</h5><p>√۲+√۳ را نمی‌توان به √۵ تبدیل کرد. اما √۸+√۱۸=۲√۲+۳√۲=۵√۲، چون پس از ساده‌سازی رادیکال‌ها هم‌نوع شده‌اند.</p><div class="note"><b>اشتباه رایج:</b> √a+√b عموماً برابر √(a+b) نیست. ابتدا هر رادیکال را جداگانه ساده کن.</div></article>
+<section class="question-bank"><h4>بانک تمرین فصل چهارم ــ تستی</h4><p>۱) ۵⁻² برابر است با: الف) −۲۵ ب) ۱/۲۵ ج) ۲۵ د) −۱/۲۵</p><p>۲) نماد علمی ۰٫۰۰۰۳۴ کدام است؟ الف) ۳٫۴×۱۰⁻⁴ ب) ۳۴×۱۰⁻⁵ ج) ۳٫۴×۱۰⁴ د) ۰٫۳۴×۱۰⁻³</p><p>۳) √۷۲ ساده‌شده کدام است؟ الف) ۶√۲ ب) ۸√۲ ج) ۳√۸ د) ۱۲√۲</p>
+<h4>تمرین‌های تشریحی فصل چهارم</h4><p>۱) عبارت (۲⁴×۲⁻⁶)÷۲⁻¹ را ساده کن.</p><p>۲) عدد ۰٫۰۰۰۰۰۸۵ را به نماد علمی بنویس.</p><p>۳) بدون ماشین‌حساب نشان بده √۱۳ بین ۳ و ۴ است.</p><p>۴) عبارت ۳√۲۰−۲√۴۵+√۸۰ را ساده کن.</p>
+<details><summary>پاسخ‌نامه مستقل فصل چهارم</summary><p><b>تستی:</b> ۱) ب، ۲) الف، ۳) الف.</p><p><b>تشریحی:</b> ۱) ۲⁽⁴−۶−(−۱)⁾=۲⁻¹=۱/۲. ۲) ۸٫۵×۱۰⁻⁶. ۳) چون ۳²=۹&lt;۱۳&lt;۱۶=۴². ۴) ۳×۲√۵−۲×۳√۵+۴√۵=(۶−۶+۴)√۵=۴√۵.</p></details></section></section>`;}
+function chapterFiveDeepDive(){return `
+<section class="extra-examples" style="border:2px solid #0f766e;background:#f0fdfa;padding:18px;border-radius:18px;margin-top:24px">
+<h3>آموزش تکمیلی فصل پنجم ــ عبارت‌های جبری</h3>
+<p>سه درس فصل: عبارت‌های جبری و مفهوم اتحاد؛ چند اتحاد دیگر، تجزیه و کاربردها؛ نابرابری‌ها و نامعادله‌ها. در این فصل باید تفاوت «اتحاد» و «معادله» و نیز ارتباط بسط و تجزیه را دقیق بفهمی.</p>
+<article class="example-card"><h4>درس اول: عبارت جبری و مفهوم اتحاد</h4><p>عبارت جبری از عددها، متغیرها و عمل‌ها ساخته می‌شود. اگر دو عبارت برای همه مقدارهای مجاز متغیر برابر باشند، برابری آن‌ها اتحاد است؛ اما معادله فقط برای بعضی مقدارها درست می‌شود.</p>
+<figure class="lesson-visual"><svg viewBox="0 0 620 185" role="img" aria-label="مدل مساحتی مربع دو جمله ای"><rect x="90" y="35" width="150" height="100" fill="#bfdbfe" stroke="#2563eb" stroke-width="3"/><rect x="240" y="35" width="60" height="100" fill="#bbf7d0" stroke="#15803d" stroke-width="3"/><rect x="90" y="135" width="150" height="30" fill="#fef3c7" stroke="#d97706" stroke-width="3"/><rect x="240" y="135" width="60" height="30" fill="#fce7f3" stroke="#be185d" stroke-width="3"/><g font-size="18" text-anchor="middle" fill="#172554"><text x="165" y="90">x²</text><text x="270" y="90">۲x</text><text x="165" y="157">۲x</text><text x="270" y="157">۴</text><text x="450" y="70">(x+۲)²</text><text x="450" y="108">= x²+۴x+۴</text></g></svg><figcaption>مساحت مربع با ضلع x+2 برابر مجموع چهار قسمت آن است.</figcaption></figure>
+<h5>مثال ۱: بسط مربع دو جمله‌ای</h5><p>(۳x+۲)²=(۳x)²+۲×۳x×۲+۲²=۹x²+۱۲x+۴. جمله میانی را فراموش نکن؛ حاصل فقط جمع مربع‌ها نیست.</p>
+<h5>مثال ۲: اتحاد یا معادله؟</h5><p>(x+۲)²=x²+۴x+۴ برای همه x درست است، پس اتحاد است. اما ۳x+۱=۱۰ فقط برای x=۳ درست است، پس معادله است.</p></article>
+<article class="example-card"><h4>درس دوم: اتحادهای دیگر، تجزیه و کاربردها</h4><p>اتحاد مزدوج: (a+b)(a−b)=a²−b². اتحاد مربع تفاضل: (a−b)²=a²−۲ab+b². اتحاد مربع سه‌جمله‌ای: (a+b+c)²=a²+b²+c²+۲ab+۲ac+۲bc. تجزیه، برعکس بسط است: عبارت جمعی را به حاصل‌ضرب عامل‌ها تبدیل می‌کنیم.</p>
+<h5>مثال ۳: استفاده از اتحاد مزدوج</h5><p>۹۹×۱۰۱=(۱۰۰−۱)(۱۰۰+۱)=۱۰۰²−۱²=۹۹۹۹. این روش از ضرب مستقیم سریع‌تر است.</p>
+<h5>مثال ۴: تجزیه مرحله‌ای</h5><p>۶x²−۲۴=۶(x²−۴)=۶(x−۲)(x+۲). ابتدا عامل مشترک را خارج کردیم، سپس تفاضل دو مربع را به کار بردیم.</p>
+<h5>مثال ۵: مربع سه‌جمله‌ای</h5><p>(x+۲y+۱)²=x²+۴y²+۱+۴xy+۲x+۴y. همه حاصل‌ضرب‌های دوتایی باید دو برابر شوند.</p><div class="note"><b>اشتباه رایج:</b> در تجزیه، خارج کردن عامل مشترک را جا نینداز؛ و اتحاد مزدوج را با مربع دو جمله‌ای اشتباه نگیر.</div></article>
+<article class="example-card"><h4>درس سوم: نابرابری‌ها و نامعادله‌ها</h4><p>نامعادله رابطه‌ای مانند &lt;، &gt;، ≤ یا ≥ است. برای حل، مانند معادله جمله‌ها را جابه‌جا و ساده می‌کنیم؛ اما اگر دو طرف را در عدد منفی ضرب یا بر آن تقسیم کنیم، جهت نامساوی برعکس می‌شود.</p>
+<h5>مثال ۶: حل نامعادله</h5><p>۳x−۵&lt;۷ ⇒ ۳x&lt;۱۲ ⇒ x&lt;۴. چون بر عدد مثبت ۳ تقسیم کردیم، جهت نامساوی تغییر نکرد.</p>
+<h5>مثال ۷: ضرب در عدد منفی</h5><p>−۲x+۳≥۹ ⇒ −۲x≥۶ ⇒ x≤−۳. در مرحله تقسیم بر −۲ جهت نامساوی عوض شد.</p>
+<h5>مثال ۸: نمایش جواب</h5><p>جواب x&lt;۴ یعنی همه عددهای کوچک‌تر از ۴. روی محور، دایره توخالی روی ۴ می‌گذاریم و نیم‌خط را به سمت چپ ادامه می‌دهیم؛ چون خود ۴ در جواب نیست.</p></article>
+<section class="question-bank"><h4>بانک تمرین فصل پنجم ــ تستی</h4><p>۱) بسط (x−۳)² کدام است؟ الف) x²−۹ ب) x²−۶x+۹ ج) x²+۶x+۹ د) x²−۳x+۹</p><p>۲) تجزیه x²−۲۵ کدام است؟ الف) (x−۵)² ب) (x+۵)² ج) (x−۵)(x+۵) د) x(x−۲۵)</p><p>۳) جواب −۳x&lt;۱۲ کدام است؟ الف) x&lt;−۴ ب) x&gt;−۴ ج) x&lt;۴ د) x&gt;۴</p>
+<h4>تمرین‌های تشریحی فصل پنجم</h4><p>۱) عبارت (۲x−۳)² را بسط بده.</p><p>۲) عبارت ۴x²−۳۶ را کاملاً تجزیه کن.</p><p>۳) نامعادله ۵−۲x≤۱۱ را حل کن و روی محور نشان بده.</p><p>۴) توضیح بده چرا (a+b)² با a²+b² برابر نیست.</p>
+<details><summary>پاسخ‌نامه مستقل فصل پنجم</summary><p><b>تستی:</b> ۱) ب، ۲) ج، ۳) ب.</p><p><b>تشریحی:</b> ۱) ۴x²−۱۲x+۹. ۲) ۴(x²−۹)=۴(x−۳)(x+۳). ۳) −۲x≤۶، پس x≥−۳. ۴) چون هنگام ضرب دو جمله، دو جمله میانی ab و ab نیز پدید می‌آیند؛ پس جمله ۲ab حذف‌شدنی نیست.</p></details></section></section>`;}
+function chapterSixDeepDive(){return `
+<section class="extra-examples" style="border:2px solid #0284c7;background:#f0f9ff;padding:18px;border-radius:18px;margin-top:24px">
+<h3>آموزش تکمیلی فصل ششم ــ خط و معادله‌های خطی</h3>
+<p>سه درس فصل: معادله خط، شیب خط و عرض از مبدأ، دستگاه معادله‌های خطی. ارتباط میان معادله و نمودار را درک کن؛ هر نقطه روی خط باید معادله آن را برقرار کند.</p>
+<article class="example-card"><h4>درس اول: معادله خط</h4><p>معادله خط رابطه‌ای خطی میان x و y است. در فرم y=ax+b، مقدار a ضریب x و b عدد ثابت است. برای رسم خط، دو نقطه کافی است: دو مقدار دلخواه برای x انتخاب کن، y متناظر را به دست آور و نقطه‌ها را در دستگاه مختصات رسم کن.</p>
+<figure class="lesson-visual"><svg viewBox="0 0 620 230" role="img" aria-label="نمودار خط y برابر دو x به علاوه یک"><path d="M70 20V205 M35 170H590" stroke="#334155" stroke-width="2"/><path d="M580 162L590 170L580 178 M62 30L70 20L78 30" stroke="#334155" stroke-width="2" fill="none"/><path d="M95 190L510 45" stroke="#2563eb" stroke-width="4"/><g fill="#dc2626"><circle cx="180" cy="160" r="6"/><circle cx="350" cy="100" r="6"/></g><g font-size="17" fill="#172554"><text x="480" y="32">خط با شیب منفی</text><text x="600" y="190">x</text><text x="50" y="25">y</text></g></svg><figcaption>هر نقطه‌ای که روی خط قرار دارد، زوج مرتبِ سازگار با معادله خط است.</figcaption></figure>
+<h5>مثال ۱: رسم خط از جدول</h5><p>برای y=2x−1، اگر x=0 باشد y=−1 و اگر x=2 باشد y=3. دو نقطه (۰،−۱) و (۲،۳) را رسم و به هم وصل می‌کنیم.</p>
+<h5>مثال ۲: بررسی عضویت نقطه</h5><p>آیا نقطه (۳،۵) روی خط y=2x−1 است؟ با جای‌گذاری x=۳، مقدار y برابر ۵ می‌شود؛ پس بله. نقطه (۲،۵) روی خط نیست چون ۲×۲−۱=۳.</p></article>
+<article class="example-card"><h4>درس دوم: شیب خط و عرض از مبدأ</h4><p>در معادله y=ax+b، عدد a شیب خط و b عرض از مبدأ است؛ یعنی محل برخورد خط با محور y. شیب از تغییر y نسبت به تغییر x به دست می‌آید: m=(y₂−y₁)/(x₂−x₁)، به شرط x₂≠x₁. شیب مثبت یعنی خط از چپ به راست بالا می‌رود؛ شیب منفی یعنی پایین می‌آید.</p>
+<figure class="lesson-visual"><svg viewBox="0 0 620 220" role="img" aria-label="مثلث شیب روی خط"><path d="M65 185V25 M35 160H570" stroke="#334155" stroke-width="2"/><path d="M130 145L430 55" stroke="#2563eb" stroke-width="4"/><path d="M130 145H430V55" stroke="#16a34a" stroke-width="3" stroke-dasharray="7 5"/><g font-size="17" fill="#172554"><text x="275" y="178">Δx</text><text x="445" y="105">Δy</text><text x="310" y="42">m=Δy/Δx</text></g></svg><figcaption>شیب، نسبت تغییر عمودی به تغییر افقی است.</figcaption></figure>
+<h5>مثال ۳: محاسبه شیب از دو نقطه</h5><p>شیب خط گذرنده از (۱،۲) و (۴،۸) برابر (۸−۲)/(۴−۱)=۶/۳=۲ است. با جای‌گذاری نقطه اول در y=2x+b، داریم ۲=۲×۱+b؛ پس b=۰ و معادله y=2x.</p>
+<h5>مثال ۴: خط‌های موازی</h5><p>خط‌های y=2x−1 و y=2x+4 شیب یکسان ۲ دارند، اما عرض از مبدأ متفاوت است؛ بنابراین موازی‌اند و همدیگر را قطع نمی‌کنند.</p></article>
+<article class="example-card"><h4>درس سوم: دستگاه معادله‌های خطی</h4><p>دستگاه دو معادله دو مجهولی، به دنبال زوج مرتب مشترکی است که هر دو معادله را هم‌زمان برقرار کند. روش ترسیمی، حذفی و جای‌گذاری از راه‌های حل‌اند. اگر دو خط یک نقطه مشترک داشته باشند جواب یکتا، موازی باشند بدون جواب و منطبق باشند بی‌نهایت جواب دارند.</p>
+<h5>مثال ۵: روش حذفی</h5><p>دستگاه x+y=۷ و x−y=۱ را جمع می‌کنیم تا y حذف شود: ۲x=۸، پس x=۴. در معادله اول، y=۳. جواب (۴،۳) است و با جای‌گذاری در هر دو معادله بررسی می‌شود.</p>
+<h5>مثال ۶: تشخیص دستگاه بدون جواب</h5><p>دستگاه y=2x+1 و y=2x−3 دو خط با شیب برابر و عرض از مبدأ متفاوت دارد؛ پس موازی‌اند و نقطه مشترکی ندارند.</p><h5>مثال ۷: مسئله متنی</h5><p>تعداد دو نوع وسیله ۲۰ عدد و مجموع چرخ‌هایشان ۵۶ است؛ اگر نوع اول دو چرخ و نوع دوم چهار چرخ داشته باشد، با x+y=۲۰ و ۲x+۴y=۵۶ دستگاه می‌سازیم. از معادله دوم منهای دو برابر اول، ۲y=۱۶، پس y=۸ و x=۱۲.</p></article>
+<section class="question-bank"><h4>بانک تمرین فصل ششم ــ تستی</h4><p>۱) شیب خط y=−۳x+۵ چیست؟ الف) ۵ ب) −۳ ج) ۳ د) −۵</p><p>۲) عرض از مبدأ خط y=۴x−۲ کدام است؟ الف) ۴ ب) ۲ ج) −۲ د) −۴</p><p>۳) دو خط با شیب برابر و عرض از مبدأ متفاوت چه وضعی دارند؟ الف) عمود ب) منطبق ج) موازی د) متقاطع</p>
+<h4>تمرین‌های تشریحی فصل ششم</h4><p>۱) معادله خطی را بنویس که شیب ۳ و عرض از مبدأ −۲ دارد.</p><p>۲) شیب خط گذرنده از (۲،۱) و (۵،۱۰) را بیاب.</p><p>۳) دستگاه x+y=۹ و x−y=۳ را به روش حذفی حل کن.</p><p>۴) دو خط y=−x+۲ و y=۲x−۴ را از نظر تعداد نقاط اشتراک بررسی کن.</p>
+<details><summary>پاسخ‌نامه مستقل فصل ششم</summary><p><b>تستی:</b> ۱) ب، ۲) ج، ۳) ج.</p><p><b>تشریحی:</b> ۱) y=3x−2. ۲) (۱۰−۱)/(۵−۲)=۳. ۳) با جمع دو معادله ۲x=۱۲، x=۶ و y=۳. ۴) شیب‌ها متفاوت‌اند؛ پس دو خط یک نقطه مشترک دارند.</p></details></section></section>`;}
+function chapterSevenDeepDive(){return `
+<section class="extra-examples" style="border:2px solid #d97706;background:#fffbeb;padding:18px;border-radius:18px;margin-top:24px">
+<h3>آموزش تکمیلی فصل هفتم ــ عبارت‌های گویا</h3>
+<p>سه درس فصل: معرفی و ساده کردن عبارت‌های گویا، محاسبات عبارت‌های گویا و تقسیم چندجمله‌ای‌ها. عبارت گویا کسری است که صورت و مخرج آن چندجمله‌ای باشد و مخرج آن نباید صفر شود.</p>
+<article class="example-card"><h4>درس اول: معرفی و ساده کردن عبارت‌های گویا</h4><p>برای عبارت (x+۲)/(x−۳)، مقدار x=۳ مجاز نیست؛ زیرا مخرج صفر می‌شود. پیش از ساده‌سازی، محدودیت‌های متغیر را پیدا کن. ساده کردن یعنی صورت و مخرج را بر عامل مشترکِ ناصفر تقسیم کنیم؛ جمله‌های جمعی را نمی‌توان جداگانه خط زد.</p>
+<figure class="lesson-visual"><svg viewBox="0 0 620 180" role="img" aria-label="ساده سازی عبارت گویا با عامل مشترک"><rect x="45" y="30" width="225" height="115" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><rect x="350" y="30" width="225" height="115" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2"/><g font-size="23" text-anchor="middle" fill="#172554"><text x="157" y="78">۶x</text><path d="M100 92L210 92" stroke="#334155" stroke-width="2"/><text x="157" y="125">۹</text><text x="310" y="95">=</text><text x="462" y="78">۲x</text><path d="M405 92L520 92" stroke="#334155" stroke-width="2"/><text x="462" y="125">۳</text></g></svg><figcaption>عامل مشترک ۳ را از صورت و مخرج حذف می‌کنیم؛ ۳ باید ناصفر باشد.</figcaption></figure>
+<h5>مثال ۱: تعیین دامنه و ساده‌سازی</h5><p>(x²−۹)/(x−۳) را بررسی کن. مخرج نشان می‌دهد x≠۳. صورت را تجزیه می‌کنیم: (x−۳)(x+۳)/(x−۳)=x+۳، اما شرط x≠۳ همچنان باقی است؛ ساده‌سازی، مقدار ممنوع را مجاز نمی‌کند.</p>
+<h5>مثال ۲: تجزیه پیش از ساده‌سازی</h5><p>(x²+۵x)/(x²−۲۵)=x(x+۵)/[(x−۵)(x+۵)]=x/(x−۵)، با شرط‌های x≠۵ و x≠−۵.</p><div class="note"><b>خطای مهم:</b> در (x+۳)/(x+۵) نمی‌توان xها را حذف کرد؛ فقط عامل‌های ضربی مشترک حذف می‌شوند، نه جمله‌های داخل جمع.</div></article>
+<article class="example-card"><h4>درس دوم: محاسبات عبارت‌های گویا</h4><p>در ضرب، صورت‌ها و مخرج‌ها را ضرب می‌کنیم و بهتر است پیش از ضرب عامل‌های مشترک را ساده کنیم. در تقسیم، عبارت دوم را معکوس و سپس ضرب می‌کنیم. در جمع و تفریق، ابتدا مخرج مشترک می‌گیریم.</p>
+<h5>مثال ۳: جمع با مخرج مشترک</h5><p>۱/x + ۲/(x+۱) = (x+۱+۲x)/[x(x+۱)] = (۳x+۱)/[x(x+۱)]؛ شرط‌ها x≠۰ و x≠−۱ هستند.</p>
+<h5>مثال ۴: ضرب و ساده‌سازی</h5><p>(x²−۴)/(x²+۳x+۲) × (x+۱)/(x−۲). تجزیه می‌کنیم: [(x−۲)(x+۲)]/[(x+۱)(x+۲)] × (x+۱)/(x−۲)=۱، با حفظ شرط‌های اولیه x≠−۱،−۲،۲.</p>
+<h5>مثال ۵: تقسیم عبارت گویا</h5><p>(x/۳) ÷ (۲x/۹) = (x/۳)×(۹/۲x)=۳/۲؛ البته x≠۰، چون مقسوم‌علیه نباید صفر باشد.</p></article>
+<article class="example-card"><h4>درس سوم: تقسیم چندجمله‌ای‌ها</h4><p>برای تقسیم چندجمله‌ای بر یک تک‌جمله‌ای، هر جمله صورت را جداگانه بر مقسوم‌علیه تقسیم می‌کنیم. در تقسیم بر چندجمله‌ای، از تقسیم مرحله‌ای استفاده می‌کنیم: جمله‌های هم‌درجه را مرتب کن، جمله اول خارج‌قسمت را پیدا کن، ضرب و تفریق را انجام بده و تا باقی‌مانده‌ای با درجه کمتر از مقسوم‌علیه بماند ادامه بده.</p>
+<h5>مثال ۶: تقسیم بر تک‌جمله‌ای</h5><p>(۱۲x³−۶x²+۹x)÷۳x = ۴x²−۲x+۳، به شرط x≠۰.</p>
+<h5>مثال ۷: تقسیم چندجمله‌ای ساده</h5><p>(x²+۵x+۶)÷(x+۲): جمله اول x²÷x=x را در خارج‌قسمت می‌نویسیم؛ x(x+۲)=x²+۲x و با تفریق، ۳x+۶ می‌ماند. سپس ۳x÷x=۳ و ۳(x+۲)=۳x+۶؛ باقی‌مانده صفر است، پس خارج‌قسمت x+۳ است.</p></article>
+<section class="question-bank"><h4>بانک تمرین فصل هفتم ــ تستی</h4><p>۱) عبارت (x+۱)/(x−۴) برای کدام مقدار تعریف نشده است؟ الف) ۱ ب) −۱ ج) ۴ د) −۴</p><p>۲) (x²−۱)/(x−۱) پس از ساده‌سازی و با شرط دامنه برابر است با: الف) x−۱ ب) x+۱ ج) x²+۱ د) ۱</p><p>۳) خارج‌قسمت (۸x³−۴x²)÷۴x کدام است؟ الف) ۲x²−x ب) ۲x²−۴x ج) ۴x²−x د) ۲x³−x²</p>
+<h4>تمرین‌های تشریحی فصل هفتم</h4><p>۱) دامنه عبارت (x+۲)/(x²−۹) را مشخص کن.</p><p>۲) عبارت (x²−۱)/(x²+۲x+۱) را ساده کن و شرط‌ها را بنویس.</p><p>۳) حاصل ۱/x−۱/(x+۲) را به دست آور.</p><p>۴) خارج‌قسمت (x²+۷x+۱۰)÷(x+۵) را پیدا کن.</p>
+<details><summary>پاسخ‌نامه مستقل فصل هفتم</summary><p><b>تستی:</b> ۱) ج، ۲) ب، ۳) الف.</p><p><b>تشریحی:</b> ۱) x≠۳ و x≠−۳. ۲) (x−۱)(x+۱)/(x+۱)²=(x−۱)/(x+۱)، با x≠−۱. ۳) [(x+۲)−x]/[x(x+۲)]=۲/[x(x+۲)]، با x≠۰ و −۲. ۴) (x+۲)(x+۵)/(x+۵)=x+۲، با شرط x≠−۵.</p></details></section></section>`;}
+function chapterEightDeepDive(){return `
+<section class="extra-examples" style="border:2px solid #16a34a;background:#f0fdf4;padding:18px;border-radius:18px;margin-top:24px">
+<h3>آموزش تکمیلی فصل هشتم ــ حجم و مساحت</h3>
+<p>سه درس فصل: حجم و مساحت کره، حجم هرم و مخروط، سطح و حجم. در مسائل فضایی، ابتدا شکل را تشخیص بده، شعاع یا ارتفاع را از متن استخراج کن، واحدها را یکسان کن و سپس فرمول مناسب را انتخاب کن.</p>
+<article class="example-card"><h4>درس اول: حجم و مساحت کره</h4><p>کره مجموعه نقاطی در فضاست که فاصله‌شان از مرکز برابر شعاع R است. مساحت سطح کره ۴πR² و حجم آن (۴/۳)πR³ است. اگر شعاع دو برابر شود، مساحت چهار برابر و حجم هشت برابر می‌شود.</p>
+<figure class="lesson-visual"><svg viewBox="0 0 620 220" role="img" aria-label="کره و شعاع"><circle cx="180" cy="105" r="78" fill="#bfdbfe" fill-opacity=".7" stroke="#2563eb" stroke-width="3"/><ellipse cx="180" cy="105" rx="78" ry="27" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="6 4"/><path d="M180 105L250 68" stroke="#dc2626" stroke-width="3"/><circle cx="180" cy="105" r="5" fill="#172554"/><g font-size="18" fill="#172554"><text x="165" y="128">O</text><text x="220" y="65">R</text><text x="360" y="75">S=۴πR²</text><text x="360" y="125">V=۴/۳πR³</text></g></svg><figcaption>R شعاع کره است؛ در فرمول حجم، توان شعاع سه و در مساحت دو است.</figcaption></figure>
+<h5>مثال ۱: حجم کره</h5><p>شعاع کره ۳ سانتی‌متر است. V=(۴/۳)π×۳³=(۴/۳)π×۲۷=۳۶π سانتی‌متر مکعب.</p>
+<h5>مثال ۲: مساحت سطح کره</h5><p>اگر قطر کره ۱۰ باشد، شعاع ۵ است. S=۴π×۵²=۱۰۰π واحد مربع. دقت کن در فرمول باید شعاع قرار گیرد، نه قطر.</p></article>
+<article class="example-card"><h4>درس دوم: حجم هرم و مخروط</h4><p>حجم هرم برابر یک‌سوم مساحت قاعده ضرب‌در ارتفاع عمودی است: V=(۱/۳)Bh. برای مخروط نیز قاعده دایره‌ای است، پس V=(۱/۳)πr²h. ارتفاع، فاصله عمودی رأس از صفحه قاعده است؛ طول مایلِ سطح جانبی ارتفاع نیست.</p>
+<figure class="lesson-visual"><svg viewBox="0 0 620 220" role="img" aria-label="مقایسه هرم و مخروط"><path d="M65 160L145 35L235 160L150 190Z" fill="#bfdbfe" stroke="#2563eb" stroke-width="3"/><path d="M145 35L150 190 M145 35L65 160 M145 35L235 160" stroke="#2563eb" stroke-width="2"/><path d="M350 160L440 35L530 160" fill="#bbf7d0" fill-opacity=".6" stroke="#15803d" stroke-width="3"/><ellipse cx="440" cy="160" rx="90" ry="28" fill="#dcfce7" stroke="#15803d" stroke-width="3"/><path d="M440 35V160" stroke="#dc2626" stroke-width="3" stroke-dasharray="6 4"/><g font-size="17" fill="#172554" text-anchor="middle"><text x="150" y="212">هرم</text><text x="440" y="212">مخروط</text><text x="460" y="105" fill="#b91c1c">h</text></g></svg><figcaption>در هر دو شکل، حجم یک‌سوم حجم منشوری یا استوانه‌ای با همان قاعده و ارتفاع است.</figcaption></figure>
+<h5>مثال ۳: حجم مخروط</h5><p>شعاع قاعده ۳ و ارتفاع ۸ است: V=(۱/۳)π×۹×۸=۲۴π واحد مکعب.</p>
+<h5>مثال ۴: حجم هرم</h5><p>مساحت قاعده هرمی ۳۰ سانتی‌متر مربع و ارتفاع عمودی آن ۹ سانتی‌متر است: V=(۱/۳)×۳۰×۹=۹۰ سانتی‌متر مکعب.</p></article>
+<article class="example-card"><h4>درس سوم: سطح و حجم</h4><p>حجم مقدار فضای اشغال‌شده درون جسم و واحد آن مکعبی است؛ مساحت سطح، مجموع مساحت وجه‌ها یا سطح خمیده بیرونی و واحد آن مربعی است. برای منشور، حجم برابر مساحت قاعده ضرب‌در ارتفاع است. برای استوانه نیز V=πr²h و مساحت کل سطح آن ۲πr²+۲πrh است.</p>
+<h5>مثال ۵: حجم استوانه</h5><p>شعاع قاعده ۴ و ارتفاع ۷ است: V=π×۱۶×۷=۱۱۲π واحد مکعب.</p>
+<h5>مثال ۶: مساحت کل استوانه</h5><p>برای همان استوانه، S=۲πr²+۲πrh=۲π×۱۶+۲π×۴×۷=۳۲π+۵۶π=۸۸π واحد مربع.</p>
+<h5>مثال ۷: تغییر مقیاس</h5><p>اگر همه طول‌های یک جسم سه برابر شوند، مساحت سطح ۹ برابر و حجم ۲۷ برابر می‌شود؛ زیرا مساحت با مربع و حجم با مکعب ضریب طول تغییر می‌کند.</p>
+<h5>مثال ۸: انتخاب فرمول درست</h5><p>اگر سؤال «مقدار رنگ لازم برای پوشاندن سطح بیرونی» را بخواهد، مساحت سطح لازم است؛ اگر «ظرفیت یا فضای داخل» را بخواهد، حجم را حساب می‌کنیم.</p><div class="note"><b>اشتباه رایج:</b> شعاع را با قطر اشتباه نگیر؛ واحد مساحت را مربع و واحد حجم را مکعب بنویس؛ ارتفاع هرم و مخروط عمودی است.</div></article>
+<section class="question-bank"><h4>بانک تمرین فصل هشتم ــ تستی</h4><p>۱) حجم کره با شعاع r کدام است؟ الف) ۴πr² ب) (۴/۳)πr³ ج) πr²h د) ۲πr</p><p>۲) حجم مخروط با شعاع ۲ و ارتفاع ۶ برابر است با: الف) ۲۴π ب) ۸π ج) ۱۲π د) ۴۸π</p><p>۳) اگر همه طول‌های یک جسم دو برابر شوند، حجم چند برابر می‌شود؟ الف) ۲ ب) ۴ ج) ۶ د) ۸</p>
+<h4>تمرین‌های تشریحی فصل هشتم</h4><p>۱) حجم کره‌ای با شعاع ۶ را بر حسب π به دست آور.</p><p>۲) مساحت سطح کره‌ای با قطر ۸ را محاسبه کن.</p><p>۳) حجم هرمی با مساحت قاعده ۴۸ و ارتفاع ۱۰ را پیدا کن.</p><p>۴) استوانه‌ای با شعاع ۳ و ارتفاع ۵ داریم؛ حجم و مساحت کل آن را حساب کن.</p>
+<details><summary>پاسخ‌نامه مستقل فصل هشتم</summary><p><b>تستی:</b> ۱) ب، ۲) ب، ۳) د.</p><p><b>تشریحی:</b> ۱) (۴/۳)π×۲۱۶=۲۸۸π. ۲) شعاع ۴، پس S=۴π×۱۶=۶۴π. ۳) V=(۱/۳)×۴۸×۱۰=۱۶۰. ۴) V=π×۹×۵=۴۵π؛ S=۲π×۹+۲π×۳×۵=۱۸π+۳۰π=۴۸π.</p></details></section></section>`;}
+
+function chapterExamFor(name){
+ const exams={
+ 'فصل دوم: عددهای حقیقی':{
+  test:[
+   ['اگر |x−۲|=۳ باشد، کدام مجموعه جواب درست است؟',['{۵، −۱}','{۵}','{−۱}','{۲، ۳}'],'۱'],
+   ['کدام عدد گنگ است؟',['۰٫۱۲۵','−۷/۳','√۵۰','۰٫۳۳۳…'],'۳'],
+   ['عدد √۷۰ بین کدام دو عدد صحیح متوالی قرار دارد؟',['۶ و ۷','۷ و ۸','۸ و ۹','۹ و ۱۰'],'۳'],
+   ['فاصله دو عدد −۲ و ۵ روی محور چند واحد است؟',['۳','۵','۷','−۷'],'۳']
+  ],
+  written:[
+   ['حاصل −۳/۴ + ۵/۶ را به دست آور و مراحل مخرج مشترک گرفتن را بنویس.','مخرج مشترک ۱۲ است: −۳/۴=−۹/۱۲ و ۵/۶=۱۰/۱۲؛ پس حاصل برابر ۱/۱۲ است.'],
+   ['معادله |x+۱|=۴ را حل کن و هر دو جواب را بررسی کن.','دو حالت داریم: x+۱=۴ یا x+۱=−۴؛ بنابراین x=۳ یا x=−۵. بررسی: |۳+۱|=۴ و |−۵+۱|=۴.'],
+   ['بدون ماشین‌حساب نشان بده √۷۰ به ۸ نزدیک‌تر است یا ۹.','داریم ۸²=۶۴ و ۹²=۸۱، پس ۸<√۷۰<۹. عدد میانی ۸٫۵ است و ۸٫۵²=۷۲٫۲۵؛ چون ۷۰<۷۲٫۲۵، ریشه از ۸٫۵ کوچک‌تر و به ۸ نزدیک‌تر است.'],
+   ['عددهای زیر را به گویا و گنگ دسته‌بندی کن و برای هر دسته دلیل بیاور: ۳/۵، √۱۱، −۴، π، ۰٫۲۵.','گویا: ۳/۵، −۴ و ۰٫۲۵؛ زیرا به صورت نسبت دو عدد صحیح نوشته می‌شوند. گنگ: √۱۱ و π؛ زیرا نمایش اعشاری نامتناهی و غیرمتناوب دارند و به صورت کسر دو عدد صحیح نوشته نمی‌شوند.'],
+   ['فاصله عددهای −۳ و ۴ را روی محور با عبارت قدرمطلق نمایش بده و حساب کن.','فاصله برابر |۴−(−۳)|=|۷|=۷ واحد است.']
+  ]
+ },
+ 'فصل سوم: استدلال و اثبات در هندسه':{
+  test:[
+   ['در مثلث ABC اگر AB=AC باشد، کدام دو زاویه برابرند؟',['∠A و ∠B','∠B و ∠C','∠A و ∠C','هیچ‌کدام'],'۲'],
+   ['برای هم‌نهشتی دو مثلث، برابری سه ضلع متناظر از کدام حالت‌هاست؟',['ض‌ض‌ض','ز‌ز‌ز','ض‌ز','فقط برابری محیط'],'۱'],
+   ['کدام عبارت برای رد یک حکم کلی کافی است؟',['اندازه‌گیری یک شکل','رسم چند شکل مشابه','ارائه یک مثال نقض','تکرار همان حکم'],'۳'],
+   ['اگر دو زاویه یک مثلث ۴۵ و ۶۵ درجه باشند، زاویه سوم چند درجه است؟',['۶۰','۷۰','۸۰','۹۰'],'۲']
+  ],
+  written:[
+   ['در مثلث ABC اگر AB=AC باشد، با استفاده از ویژگی مثلث متساوی‌الساقین رابطه زاویه‌های قاعده را بیان کن و دلیل بنویس.','چون AB=AC، مثلث ABC متساوی‌الساقین است؛ بنابراین زاویه‌های روبه‌روی این دو ضلع برابرند: ∠B=∠C.'],
+   ['دو مثلث ABC و DEF دارای AB=DE، AC=DF و ∠A=∠D هستند. حالت هم‌نهشتی را مشخص کن و نتیجه‌ای درباره ضلع BC و EF بنویس.','دو ضلع و زاویه محصور بین آن‌ها در دو مثلث برابرند؛ پس به حالت ضلع–زاویه–ضلع هم‌نهشت‌اند. در نتیجه ضلع‌های متناظر BC و EF برابرند.'],
+   ['ادعای «اگر سه زاویه دو مثلث برابر باشند، آن دو مثلث هم‌نهشت‌اند» را با مثال نقض بررسی کن.','دو مثلث متساوی‌الاضلاع با ضلع‌های ۳ و ۵ در نظر بگیر. هر سه زاویه در هر دو مثلث ۶۰ درجه‌اند، اما ضلع‌های متناظر برابر نیستند؛ پس هم‌نهشت نیستند.'],
+   ['در مثلثی دو زاویه ۳۵ و ۷۵ درجه‌اند. زاویه سوم را محاسبه کن و دلیل را بنویس.','مجموع زاویه‌های داخلی مثلث ۱۸۰ درجه است؛ پس زاویه سوم برابر ۱۸۰−۳۵−۷۵=۷۰ درجه است.'],
+   ['فرض و حکم را در گزاره زیر جدا کن: «اگر دو ضلع یک مثلث برابر باشند، زاویه‌های مقابل آن‌ها برابرند.»','فرض: دو ضلع مثلث برابرند. حکم: زاویه‌های مقابل آن دو ضلع برابرند. در اثبات باید با استفاده از تعریف‌ها و قضیه‌های هندسه، حکم را از فرض نتیجه بگیریم.']
+  ]
+ },
+ 'فصل چهارم: توان و ریشه':{
+  test:[
+   ['حاصل ۲³×۲⁻¹ کدام است؟',['۲','۴','۸','۱۶'],'۲'],
+   ['حاصل (۳²)³ برابر است با:',['۳⁵','۳⁶','۳⁸','۳⁹'],'۲'],
+   ['ساده‌شده √۷۵ کدام است؟',['۳√۵','۵√۳','۱۵√۳','۲۵√۳'],'۲'],
+   ['عدد ۲⁻³ برابر کدام کسر است؟',['−۸','−۱/۸','۱/۸','۸'],'۳']
+  ],
+  written:[
+   ['عبارت (۲⁴×۲⁻²)÷۲ را با استفاده از قوانین توان ساده کن.','ابتدا توان‌های هم‌پایه را جمع می‌کنیم: ۲⁴×۲⁻²=۲²=۴. سپس ۴÷۲=۲؛ پس جواب ۲ است.'],
+   ['عبارت √۷۵−۲√۱۲+√۲۷ را ساده کن.','√۷۵=۵√۳، √۱۲=۲√۳ و √۲۷=۳√۳؛ بنابراین ۵√۳−۴√۳+۳√۳=۴√۳.'],
+   ['مقدار ۵⁰+۲⁻² را محاسبه کن.','۵⁰=۱ و ۲⁻²=۱/۲²=۱/۴؛ پس حاصل ۱+۱/۴=۵/۴ است.'],
+   ['عدد √۸۰ را به ساده‌ترین صورت رادیکالی بنویس.','√۸۰=√(۱۶×۵)=۴√۵؛ زیرا ۱۶ مربع کامل است.'],
+   ['بدون محاسبه مستقیم توان‌های بزرگ، حاصل ۱۰³×۱۰⁻⁵ را به صورت توان و سپس کسر بنویس.','توان‌ها جمع می‌شوند: ۱۰³×۱۰⁻⁵=۱۰⁻²=۱/۱۰²=۱/۱۰۰.']
+  ]
+ },
+ 'فصل پنجم: عبارت‌های جبری':{
+  test:[
+   ['تجزیه x²−۹ کدام است؟',['(x−۹)(x+۱)','(x−۳)(x+۳)','(x−۳)²','(x+۹)(x−۱)'],'۲'],
+   ['حاصل (x+۲)(x+۳) کدام است؟',['x²+۵x+۶','x²+۶x+۵','x²+۵','x²+۶'],'۱'],
+   ['جواب نامعادله ۵−۲x<۱۱ کدام است؟',['x<−۳','x>−۳','x<۳','x>۳'],'۲'],
+   ['عامل مشترک عبارت ۶x²+۹x کدام است؟',['۳x','۶x','۹x','x²'],'۱']
+  ],
+  written:[
+   ['عبارت ۳x²−۱۲ را به طور کامل تجزیه کن.','ابتدا ۳ را عامل مشترک می‌گیریم: ۳(x²−۴). سپس از اتحاد تفاضل دو مربع استفاده می‌کنیم: ۳(x−۲)(x+۲).'],
+   ['عبارت (x+۴)² را با استفاده از اتحاد مربع دو جمله‌ای بسط بده.','(x+۴)²=x²+۲×x×۴+۴²=x²+۸x+۱۶.'],
+   ['نامعادله ۷−۳x≤۱۶ را حل کن و جواب را روی محور توضیح بده.','از دو طرف ۷ کم می‌کنیم: −۳x≤۹. با تقسیم بر عدد منفی ۳− جهت نامساوی عوض می‌شود؛ پس x≥−۳. روی محور، نقطه −۳ بسته و نیم‌خط به سمت راست است.'],
+   ['اگر A=۲x+۳ و B=x−۵ باشد، عبارت ۲A−۳B را ساده کن.','۲A−۳B=۲(۲x+۳)−۳(x−۵)=۴x+۶−۳x+۱۵=x+۲۱.'],
+   ['با استفاده از اتحاد مناسب، حاصل ۱۰۱×۹۹ را حساب کن.','۱۰۱×۹۹=(۱۰۰+۱)(۱۰۰−۱)=۱۰۰²−۱²=۱۰۰۰۰−۱=۹۹۹۹.']
+  ]
+ },
+ 'فصل ششم: خط و معادله‌های خطی':{
+  test:[
+   ['شیب خط y=−۳x+۵ کدام است؟',['۵','−۳','۳','−۵'],'۲'],
+   ['عرض از مبدأ خط y=۴x−۲ چیست؟',['۴','۲','−۲','−۴'],'۳'],
+   ['دو خط با شیب برابر و عرض از مبدأ متفاوت چه وضعی دارند؟',['عمودند','منطبق‌اند','موازی‌اند','فقط در مبدأ همدیگر را قطع می‌کنند'],'۳'],
+   ['جواب دستگاه x+y=۷ و x−y=۱ کدام زوج مرتب است؟',['(۳،۴)','(۴،۳)','(۵،۲)','(۲،۵)'],'۲']
+  ],
+  written:[
+   ['معادله خطی را بنویس که شیب آن ۳ و عرض از مبدأ آن ۲− باشد.','در فرم y=mx+b، شیب m=۳ و عرض از مبدأ b=−۲ است؛ پس y=۳x−۲.'],
+   ['شیب خط گذرنده از نقاط (۲،۱) و (۵،۱۰) را محاسبه کن.','m=(۱۰−۱)/(۵−۲)=۹/۳=۳؛ بنابراین شیب خط ۳ است.'],
+   ['دستگاه x+y=۹ و x−y=۳ را به روش حذفی حل و جواب را بررسی کن.','دو معادله را جمع می‌کنیم: ۲x=۱۲، پس x=۶. با جای‌گذاری در x+y=۹، داریم y=۳. بررسی: ۶+۳=۹ و ۶−۳=۳؛ پس جواب (۶،۳) است.'],
+   ['معادله خطی را پیدا کن که از نقاط (۱،۳) و (۳،۷) می‌گذرد.','شیب m=(۷−۳)/(۳−۱)=۲ است. در y=۲x+b نقطه (۱،۳) را قرار می‌دهیم: ۳=۲+b، پس b=۱ و معادله y=۲x+۱ است.'],
+   ['دو خط y=۲x+۱ و y=۲x−۴ را از نظر تعداد نقاط اشتراک بررسی کن.','شیب هر دو خط ۲ و عرض از مبدأها متفاوت‌اند؛ بنابراین دو خط موازی و متمایزند و هیچ نقطه اشتراکی ندارند.']
+  ]
+ },
+ 'فصل هفتم: عبارت‌های گویا':{
+  test:[
+   ['عبارت (x+۱)/(x−۴) برای کدام مقدار تعریف نشده است؟',['۱','−۱','۴','−۴'],'۳'],
+   ['(x²−۱)/(x−۱) برای x≠۱ پس از ساده‌سازی برابر است با:',['x−۱','x+۱','x²+۱','۱'],'۲'],
+   ['حاصل (۸x³−۴x²)÷۴x کدام است؟',['۲x²−x','۲x²−۴x','۴x²−x','۲x³−x²'],'۱'],
+   ['در عبارت گویا، کدام مقدار برای مخرج مجاز نیست؟',['هر مقدار مثبت','هر مقدار منفی','مقداری که مخرج را صفر کند','فقط صفر'],'۳']
+  ],
+  written:[
+   ['دامنه عبارت (x+۲)/(x²−۹) را مشخص کن.','مخرج را تجزیه می‌کنیم: x²−۹=(x−۳)(x+۳). بنابراین مخرج در x=۳ و x=−۳ صفر می‌شود؛ دامنه شامل همه اعداد حقیقی به‌جز این دو مقدار است.'],
+   ['عبارت (x²−۱)/(x²+۲x+۱) را ساده کن و شرط‌های دامنه را بنویس.','صورت (x−۱)(x+۱) و مخرج (x+۱)² است؛ با حذف عامل مشترک، (x−۱)/(x+۱) به دست می‌آید. شرط اولیه x≠−۱ باقی می‌ماند.'],
+   ['حاصل ۱/x−۱/(x+۲) را به یک کسر تبدیل کن.','مخرج مشترک x(x+۲) است: [(x+۲)−x]/[x(x+۲)]=۲/[x(x+۲)]، با شرط x≠۰ و x≠−۲.'],
+   ['حاصل (x²−۴)/(x+۲) را ساده کن و دامنه را بنویس.','x²−۴=(x−۲)(x+۲)؛ پس برای x≠−۲ عبارت برابر x−۲ است. مقدار x=−۲ در عبارت اولیه مجاز نیست.'],
+   ['خارج‌قسمت (x²+۷x+۱۰)÷(x+۵) را پیدا کن.','صورت را تجزیه می‌کنیم: x²+۷x+۱۰=(x+۵)(x+۲). با تقسیم بر x+۵، خارج‌قسمت x+۲ و شرط x≠−۵ است.']
+  ]
+ },
+ 'فصل هشتم: حجم و مساحت':{
+  test:[
+   ['حجم کره‌ای با شعاع r کدام است؟',['۴πr²','(۴/۳)πr³','πr²h','۲πr'],'۲'],
+   ['حجم مخروطی با شعاع ۲ و ارتفاع ۶ چقدر است؟',['۲۴π','۸π','۱۲π','۴۸π'],'۲'],
+   ['اگر همه طول‌های یک جسم دو برابر شوند، حجم آن چند برابر می‌شود؟',['۲','۴','۶','۸'],'۴'],
+   ['مساحت سطح کره‌ای با قطر ۸ کدام است؟',['۱۶π','۳۲π','۶۴π','۱۲۸π'],'۳']
+  ],
+  written:[
+   ['حجم کره‌ای با شعاع ۶ را بر حسب π به دست آور.','V=(۴/۳)πr³=(۴/۳)π×۶³=(۴/۳)×۲۱۶π=۲۸۸π واحد مکعب.'],
+   ['مساحت سطح کره‌ای با قطر ۸ را محاسبه کن.','شعاع نصف قطر است؛ پس r=۴. مساحت سطح S=۴πr²=۴π×۱۶=۶۴π واحد مربع.'],
+   ['حجم هرمی با مساحت قاعده ۴۸ سانتی‌متر مربع و ارتفاع عمودی ۱۰ سانتی‌متر را پیدا کن.','V=(۱/۳)×مساحت قاعده×ارتفاع=(۱/۳)×۴۸×۱۰=۱۶۰ سانتی‌متر مکعب.'],
+   ['استوانه‌ای با شعاع ۳ و ارتفاع ۵ داریم؛ حجم و مساحت کل آن را حساب کن.','حجم V=πr²h=π×۹×۵=۴۵π. مساحت کل S=۲πr²+۲πrh=۱۸π+۳۰π=۴۸π واحد مربع.'],
+   ['مخروطی شعاع قاعده ۳ و ارتفاع عمودی ۴ سانتی‌متر دارد. ارتفاع مایل و حجم آن را بیاب.','در مقطع قائم، ارتفاع مایل وتر مثلث قائم‌الزاویه است: ℓ=√(۳²+۴²)=۵. حجم با ارتفاع عمودی محاسبه می‌شود: V=(۱/۳)π×۳²×۴=۱۲π سانتی‌متر مکعب.']
+  ]
+ }
+ };
+ const data=exams[name]; if(!data)return '';
+ const testHtml=data.test.map((q,i)=>'<div class="exam-question"><p><b>'+ (i+1)+' . '+q[0]+'</b></p><ol class="exam-options">'+q[1].map((o,j)=>'<li>'+['الف','ب','پ','ت'][j]+') '+o+'</li>').join('')+'</ol></div>').join('');
+ const writtenHtml=data.written.map((q,i)=>'<div class="exam-question"><p><b>'+(i+1)+' . '+q[0]+'</b></p><div class="answer-space">پاسخ و راه‌حل:</div></div>').join('');
+ const testKey=data.test.map((q,i)=>'<li>سؤال '+(i+1)+': گزینه '+q[2]+'</li>').join('');
+ const writtenKey=data.written.map((q,i)=>'<li><b>سؤال '+(i+1)+':</b> '+q[1]+'</li>').join('');
+ return '<section class="chapter-exam"><h3>آزمون فصل · '+name+'</h3><p class="exam-intro">آزمون تألیفی بر اساس مباحث همین فصل؛ ابتدا هر دو بخش را بدون مراجعه به پاسخ‌نامه حل کن.</p><div class="exam-part test-part"><h4>بخش اول: آزمون تستی</h4><p>برای هر سؤال فقط یک گزینه را انتخاب کن. پاسخ‌ها در کنار سؤال‌ها نوشته نشده‌اند.</p>'+testHtml+'</div><div class="exam-part written-part"><h4>بخش دوم: آزمون تشریحی</h4><p>راه‌حل را مرحله‌به‌مرحله بنویس؛ نوشتن دلیل و واحد در مسائل لازم است.</p>'+writtenHtml+'</div><div class="exam-keys"><h4>پاسخ‌نامه مستقل</h4><details><summary>نمایش کلید آزمون تستی</summary><ol>'+testKey+'</ol></details><details><summary>نمایش پاسخ تشریحی و راه‌حل‌ها</summary><ol>'+writtenKey+'</ol></details></div></section>';
+}
+
+function deepDiveFor(name){
+ const bank={
+ 'فصل اول: مجموعه‌ها':chapterOneDeepDive,
+ 'فصل دوم: عددهای حقیقی':chapterTwoDeepDive,
+ 'فصل سوم: استدلال و اثبات در هندسه':chapterThreeDeepDive,
+ 'فصل چهارم: توان و ریشه':chapterFourDeepDive,
+ 'فصل پنجم: عبارت‌های جبری':chapterFiveDeepDive,
+ 'فصل ششم: خط و معادله‌های خطی':chapterSixDeepDive,
+ 'فصل هفتم: عبارت‌های گویا':chapterSevenDeepDive,
+ 'فصل هشتم: حجم و مساحت':chapterEightDeepDive
+ };
+ const sources={
+ 'فصل اول: مجموعه‌ها':[
+  ['1xAI ــ ۱۲ تست چهارگزینه‌ای با پاسخ تشریحی','https://1xai.ir/nemoone-soal/riazi-nohom/fasl-1','تستی'],
+  ['از درس ــ نمونه‌سؤال‌های تشریحی مجموعه‌ها','https://azdars.com/%D9%86%D9%85%D9%88%D9%86%D9%87-%D8%B3%D9%88%D8%A7%D9%84%D8%A7%D8%AA-%D8%AA%D8%B4%D8%B1%DB%8C%D8%AD%DB%8C-%D8%AF%D8%B1%D8%B3-%D9%85%D8%AC%D9%85%D9%88%D8%B9%D9%87%D9%87%D8%A7-%D8%B1%DB%8C/','تشریحی'],
+  ['ما معلمیم ــ فایل PDF نمونه‌سؤال فصل اول با پاسخ‌نامه','https://www.mamoallemim.com/wp-content/uploads/2024/10/%D9%86%D9%85%D9%88%D9%86%D9%87-%D8%B3%D9%88%D8%A7%D9%84-%D9%81%D8%B5%D9%84-%D8%A7%D9%88%D9%84-%D8%B1%DB%8C%D8%A7%D8%B6%DB%8C-%D9%86%D9%87%D9%85-%D8%A8%D8%A7-%D9%BE%D8%A7%D8%B3%D8%AE%D9%86%D8%A7%D9%85%D9%87.pdf','PDF']
+ ],
+ 'فصل دوم: عددهای حقیقی':[
+  ['1xAI ــ ۱۲ تست چهارگزینه‌ای با پاسخ تشریحی','https://1xai.ir/nemoone-soal/riazi-nohom/fasl-2','تستی'],
+  ['از درس ــ نمونه‌سؤال‌های تشریحی عددهای حقیقی','https://azdars.com/%D9%86%D9%85%D9%88%D9%86%D9%87-%D8%B3%D9%88%D8%A7%D9%84%D8%A7%D8%AA-%D8%AA%D8%B4%D8%B1%DB%8C%D8%AD%DB%8C-%D8%AF%D8%B1%D8%B3-%D8%B9%D8%AF%D8%AF%D9%87%D8%A7%DB%8C-%D8%AD%D9%82%DB%8C%D9%82%DB%8C-%D8%B1/','تشریحی'],
+  ['علی جبرا ــ ۱۵ نمونه سؤال ویدئویی فصل دوم','https://www.aligebra.com/school/9th/math9/sample-questions/ch2/','ویدئویی']
+ ],
+ 'فصل سوم: استدلال و اثبات در هندسه':[
+  ['1xAI ــ ۱۲ تست چهارگزینه‌ای با پاسخ تشریحی','https://1xai.ir/nemoone-soal/riazi-nohom/fasl-3','تستی'],
+  ['از درس ــ سؤال‌های تشریحی استدلال و اثبات','https://azdars.com/%D9%86%D9%85%D9%88%D9%86%D9%87-%D8%B3%D9%88%D8%A7%D9%84%D8%A7%D8%AA-%D8%AA%D8%B4%D8%B1%DB%8C%D8%AD%DB%8C-%D8%AF%D8%B1%D8%B3-%D8%A7%D8%B3%D8%AA%D8%AF%D9%84%D8%A7%D9%84-%D9%88-%D8%A7%D8%AB%D8%A8%D8%A7-3/','تشریحی ــ هم‌نهشتی'],
+  ['از درس ــ سؤال‌های تشریحی درس استدلال','https://azdars.com/%D9%86%D9%85%D9%88%D9%86%D9%87-%D8%B3%D9%88%D8%A7%D9%84%D8%A7%D8%AA-%D8%AA%D8%B4%D8%B1%DB%8C%D8%AD%DB%8C-%D8%AF%D8%B1%D8%B3-%D8%A7%D8%B3%D8%AA%D8%AF%D9%84%D8%A7%D9%84-%D9%88-%D8%A7%D8%AB%D8%A8%D8%A7-2/','تشریحی']
+ ],
+ 'فصل چهارم: توان و ریشه':[
+  ['1xAI ــ ۱۱ تست چهارگزینه‌ای با پاسخ تشریحی','https://1xai.ir/nemoone-soal/riazi-nohom/fasl-4','تستی']
+ ],
+ 'فصل پنجم: عبارت‌های جبری':[
+  ['1xAI ــ نمونه‌سؤال‌های چهارگزینه‌ای با پاسخ تشریحی','https://1xai.ir/nemoone-soal/riazi-nohom/fasl-5','تستی']
+ ],
+ 'فصل ششم: خط و معادله‌های خطی':[
+  ['1xAI ــ ۱۲ تست چهارگزینه‌ای با پاسخ تشریحی','https://1xai.ir/nemoone-soal/riazi-nohom/fasl-6','تستی']
+ ],
+ 'فصل هفتم: عبارت‌های گویا':[
+  ['1xAI ــ ۱۱ تست چهارگزینه‌ای با پاسخ تشریحی','https://1xai.ir/nemoone-soal/riazi-nohom/fasl-7','تستی']
+ ],
+ 'فصل هشتم: حجم و مساحت':[
+  ['1xAI ــ ۱۲ تست چهارگزینه‌ای با پاسخ تشریحی','https://1xai.ir/nemoone-soal/riazi-nohom/fasl-8','تستی']
+ ]
+ };
+ const links=sources[name]||[];
+ const resourceBox=links.length?'<section class="question-bank" style="margin-top:18px"><h4>منابع منتخب سؤال برای تمرین بیشتر</h4><p>برای هر فصل، منابع تستی و تشریحیِ در دسترس جدا شده‌اند. با انتخاب هر پیوند، مجموعه سؤال‌ها در صفحه منبع باز می‌شود.</p><ul>'+links.map(item=>'<li><a href="'+item[1]+'" target="_blank" rel="noopener noreferrer">'+item[0]+'</a> <small>('+item[2]+')</small></li>').join('')+'</ul><p class="note"><b>یادآوری:</b> تست‌های 1xAI طبق توضیح همان وب‌سایت با هوش مصنوعی تولید شده‌اند؛ برای آمادگی بهتر، آن‌ها را در کنار تمرین‌های تشریحی و سؤال‌های کتاب حل کن.</p></section>':'';
+ const base=bank[name]?bank[name]():'';
+ const cleaned=name==='فصل اول: مجموعه‌ها'?base:base.replace(/<section class="question-bank">[\s\S]*?<\/section>/g,'');
+ return cleaned+chapterExamFor(name)+resourceBox;
+}
+
+function showLesson(chapter){
+  levelStep.classList.add('hidden');lessonStep.classList.remove('hidden');
+  const selected=chapter==='همه فصل‌ها'?Object.entries(lessonData):[[chapter,lessonData[chapter]||[]]];
+  lessonHeading.textContent=chapter==='همه فصل‌ها'?'مرور جامع هر ۸ فصل ریاضی نهم':chapter;
+  lessonContent.innerHTML=selected.map(([name,blocks])=>'<h2 style="margin-top:24px">'+name+'</h2>'+diagramFor(name)+chapterAnimation(name)+chapterLab(name,Object.keys(lessonData).indexOf(name))+chapterExamples(name)+deepDiveFor(name)+blocks.map(([title,body])=>'<article class="lesson-card"><h3>'+title+'</h3><p>'+body+'</p></article>').join('')).join('')+'<div class="lesson-end">پیشنهاد مطالعه: پس از هر بخش، شکل را در دفترت دوباره رسم کن، نکته‌های اصلی را با زبان خودت توضیح بده و یک مثال مشابه حل کن.</div>';
+
+  setupLabs(); }
+ document.getElementById('lessonBack').addEventListener('click',()=>{lessonStep.classList.add('hidden');timeStep.classList.remove('hidden');profile.stage='start';localStorage.setItem(key,JSON.stringify(profile));});
+ document.getElementById('lessonDone').addEventListener('click',()=>{profile.stage='lesson-complete';profile.reviewedAt=new Date().toISOString();localStorage.setItem(key,JSON.stringify(profile));lessonHeading.textContent='مرور این فصل به پایان رسید';lessonContent.innerHTML='<div class="lesson-end">آفرین! مرور را تمام کردی. حالا می‌توانی به صفحه آغاز برگردی و برای حل تمرین‌ها آماده شوی.</div>';document.getElementById('lessonDone').textContent='بازگشت به آغاز';document.getElementById('lessonDone').onclick=()=>{lessonStep.classList.add('hidden');timeStep.classList.remove('hidden');document.getElementById('lessonDone').textContent='پایان مرور درس';};});
+ document.getElementById('backToTime').addEventListener('click',()=>{
+  levelStep.classList.add('hidden');timeStep.classList.remove('hidden');
+ });
+ document.getElementById('toChapter').textContent='ثبت پاسخ‌ها و پایان';
+ document.getElementById('toChapter').addEventListener('click',()=>{
+  profile={...profile,minutes:minutes.value,studyMode:document.getElementById('studyMode').value,confidence:document.getElementById('confidence').value,
+   q1:document.getElementById('q1').value.trim(),q2:document.getElementById('q2').value.trim(),
+   q3:document.getElementById('q3').value.trim(),q4:document.getElementById('q4').value.trim(),
+   hardTopics:document.getElementById('hardTopics').value.trim(),stage:'complete',savedAt:new Date().toISOString()};
+  localStorage.setItem(key,JSON.stringify(profile));
+  result.textContent='اطلاعاتت ثبت شد. روش کار: «'+profile.studyMode+'»؛ فصل انتخابی: «'+profile.chapter+'». حالا می‌توانیم برنامه همین جلسه را تنظیم کنیم.';
+  result.classList.remove('hidden');
+ });
+})();
+</script>
+
+<style>
+/* Visual lesson layer: a clear diagram for every lesson subsection */
+.lesson-visual{margin:16px 0 4px;padding:14px;background:linear-gradient(145deg,#f8fbff,#eef5ff);border:1px solid #cfe0ff;border-radius:14px}
+.lesson-visual svg{display:block;width:100%;height:auto;max-height:230px}
+.lesson-visual figcaption{font-size:12px;color:#475569;text-align:center;margin-top:8px}
+.lesson-visual .vlabel{font:14px Tahoma,Arial,sans-serif;fill:#172554;text-anchor:middle}
+.lesson-visual .vsmall{font:12px Tahoma,Arial,sans-serif;fill:#334155;text-anchor:middle}
+.lesson-visual .vline{stroke:#3157c8;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.lesson-visual .vgreen{stroke:#15966a;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.lesson-card{overflow:hidden}
+</style>
+<script>
+(function(){
+ const root=document.getElementById('lessonContent');
+ if(!root)return;
+ const palettes={blue:'#dbeafe',green:'#dcfce7',yellow:'#fef3c7',pink:'#fce7f3'};
+ function svgFor(chapter,idx,title){
+  const n=idx%3, base=(body,cap)=>'<figure class="lesson-visual">'+body+'<figcaption>'+cap+'</figcaption></figure>';
+  const svg=(inner)=>'<svg viewBox="0 0 420 190" role="img" aria-label="شکل آموزشی '+title.replace(/"/g,'')+'">'+inner+'</svg>';
+  const t=(x,y,s,cls='vlabel')=>'<text x="'+x+'" y="'+y+'" class="'+cls+'">'+s+'</text>';
+  if(chapter.includes('مجموعه‌ها')){
+   if(n===0)return base(svg('<circle cx="165" cy="82" r="58" fill="'+palettes.blue+'" stroke="#3157c8" stroke-width="3"/><circle cx="245" cy="82" r="58" fill="'+palettes.green+'" fill-opacity=".85" stroke="#15966a" stroke-width="3"/>'+t(135,30,'A')+t(275,30,'B')+t(165,88,'۱، ۲')+t(210,88,'۳')+t(255,88,'۴، ۵')+t(210,170,'بخش مشترک = اشتراک','vsmall')),'نمودار ون: بخش هم‌پوشان، اعضای مشترک دو مجموعه را نشان می‌دهد.');
+   if(n===1)return base(svg('<rect x="45" y="35" width="330" height="115" rx="12" fill="#fff" stroke="#3157c8" stroke-width="3"/><rect x="110" y="60" width="200" height="65" rx="10" fill="'+palettes.green+'" stroke="#15966a" stroke-width="2"/>'+t(210,25,'مجموعه B')+t(210,100,'مجموعه A')+t(210,175,'A زیرمجموعه B است','vsmall')),'زیرمجموعه: همه اعضای A داخل B قرار گرفته‌اند.');
+   return base(svg('<rect x="35" y="55" width="105" height="75" rx="9" fill="'+palettes.blue+'" stroke="#3157c8" stroke-width="2"/><rect x="158" y="55" width="105" height="75" rx="9" fill="'+palettes.green+'" stroke="#15966a" stroke-width="2"/><rect x="281" y="55" width="105" height="75" rx="9" fill="'+palettes.yellow+'" stroke="#b7791f" stroke-width="2"/>'+t(87,85,'A ∪ B')+t(210,85,'A ∩ B')+t(333,85,'A − B')+t(210,165,'اجتماع · اشتراک · تفاضل','vsmall')),'سه عمل اصلی روی مجموعه‌ها را با هم مقایسه کن.');
+  }
+  if(chapter.includes('عددهای حقیقی')){
+   if(n===0)return base(svg('<path d="M35 90H390 M380 82l10 8-10 8" class="vline"/>'+[55,125,195,265,335].map((x,i)=>'<path d="M'+x+' 80v20" class="vline"/>'+t(x,125,['−۲','−۱','۰','۱','۲'][i])).join('')+t(230,35,'حرکت به راست: عدد بزرگ‌تر','vsmall')),'محور اعداد: جایگاه عددها و ترتیب آن‌ها.');
+   if(n===1)return base(svg('<rect x="55" y="35" width="135" height="105" rx="12" fill="'+palettes.blue+'" stroke="#3157c8" stroke-width="2"/><rect x="230" y="35" width="135" height="105" rx="12" fill="'+palettes.green+'" stroke="#15966a" stroke-width="2"/>'+t(122,70,'عددهای گویا')+t(122,100,'۳/۴ ، ۰٫۵')+t(297,70,'عددهای گنگ')+t(297,100,'√۲ ، π')+t(210,175,'هر دو گروه، عددهای حقیقی‌اند','vsmall')),'دسته‌بندی عددهای حقیقی به گویا و گنگ.');
+   return base(svg('<circle cx="210" cy="88" r="58" fill="'+palettes.yellow+'" stroke="#b7791f" stroke-width="3"/><path d="M210 88L265 88" class="vgreen"/>'+t(210,80,'۰')+t(280,82,'۵')+t(210,170,'|−۵| = ۵ واحد فاصله از صفر','vsmall')),'قدر مطلق، فاصله از صفر است و منفی نمی‌شود.');
+  }
+  if(chapter.includes('هندسه')){
+   if(n===0)return base(svg('<path d="M210 25L75 155H345Z" fill="'+palettes.blue+'" stroke="#3157c8" stroke-width="3"/>'+t(210,18,'A')+t(60,175,'B')+t(360,175,'C')+t(210,177,'A + B + C = ۱۸۰°','vsmall')),'در هر مثلث، مجموع زاویه‌های داخلی ۱۸۰ درجه است.');
+   if(n===1)return base(svg('<path d="M210 25L90 155H330Z" fill="'+palettes.green+'" stroke="#15966a" stroke-width="3"/><path d="M148 91l10 7m104-7l10 7" class="vline"/>'+t(210,18,'A')+t(75,175,'B')+t(345,175,'C')+t(210,115,'AB = AC','vsmall')),'مثلث متساوی‌الساقین: دو ساق برابر و دو زاویه قاعده برابرند.');
+   return base(svg('<path d="M45 145L145 35L235 145Z" fill="'+palettes.blue+'" stroke="#3157c8" stroke-width="3"/><path d="M255 145L325 35L395 145Z" fill="'+palettes.green+'" stroke="#15966a" stroke-width="3"/>'+t(140,175,'مثلث اول')+t(325,175,'مثلث دوم')+t(210,22,'ضلع‌ها و زاویه‌های متناظر','vsmall')),'برای اثبات هم‌نهشتی، اجزای متناظر دو مثلث را مقایسه کن.');
+  }
+  if(chapter.includes('توان و ریشه')){
+   if(n===0)return base(svg([0,1,2].map(i=>'<rect x="'+(55+i*105)+'" y="45" width="75" height="75" rx="10" fill="'+palettes.blue+'" stroke="#3157c8" stroke-width="2"/>'+t(92+i*105,90,'۲')).join('')+t(210,165,'۲³ = ۲ × ۲ × ۲ = ۸')),'توان، تعداد دفعات تکرار ضرب پایه در خودش را نشان می‌دهد.');
+   if(n===1)return base(svg('<rect x="100" y="35" width="220" height="110" fill="'+palettes.green+'" stroke="#15966a" stroke-width="3"/><path d="M210 35V145M100 90H320" class="vline"/>'+t(155,75,'مساحت ۹')+t(265,75,'۳')+t(155,125,'۳')+t(265,125,'۳')+t(210,175,'√۹ = ۳ چون ۳² = ۹','vsmall')),'ریشه دوم، طول ضلع مربعی با مساحت داده‌شده است.');
+   return base(svg('<path d="M55 140H365" class="vline"/><path d="M100 132V148M210 132V148M320 132V148" class="vline"/>'+t(100,115,'aᵐ')+t(210,115,'×')+t(320,115,'aⁿ')+t(210,55,'aᵐ × aⁿ = aᵐ⁺ⁿ')),'در ضرب توان‌های هم‌پایه، توان‌ها جمع می‌شوند.');
+  }
+  if(chapter.includes('عبارت‌های جبری')){
+   if(n===0)return base(svg('<rect x="70" y="35" width="280" height="115" fill="'+palettes.blue+'" stroke="#3157c8" stroke-width="3"/><path d="M210 35V150M70 92H350" class="vline"/>'+t(140,72,'x²')+t(280,72,'ax')+t(140,128,'bx')+t(280,128,'ab')+t(210,178,'مدل مساحتی (x+a)(x+b)','vsmall')),'مدل مساحتی برای درک ضرب دو عبارت جبری.');
+   if(n===1)return base(svg('<rect x="55" y="55" width="85" height="65" rx="8" fill="'+palettes.blue+'" stroke="#3157c8"/><rect x="165" y="55" width="85" height="65" rx="8" fill="'+palettes.green+'" stroke="#15966a"/><rect x="275" y="55" width="85" height="65" rx="8" fill="'+palettes.yellow+'" stroke="#b7791f"/>'+t(97,95,'۳x')+t(207,95,'۲x')+t(317,95,'۵x')+t(210,170,'۳x + ۲x = ۵x','vsmall')),'جمله‌های متشابه را می‌توان با جمع ضرایب ساده کرد.');
+   return base(svg('<path d="M60 100H360" class="vline"/><circle cx="125" cy="100" r="22" fill="'+palettes.green+'" stroke="#15966a" stroke-width="2"/><circle cx="295" cy="100" r="22" fill="'+palettes.blue+'" stroke="#3157c8" stroke-width="2"/>'+t(125,105,'x')+t(295,105,'−x')+t(210,45,'عامل مشترک را بیرون می‌کشیم')+t(210,165,'۶x + ۹ = ۳(۲x + ۳)','vsmall')),'تجزیه یعنی تبدیل جمع یا تفریق به ضرب عامل‌ها.');
+  }
+  if(chapter.includes('خط و معادله')){
+   if(n===0)return base(svg('<path d="M40 150H385M65 170V20" class="vline"/><path d="M65 135L340 35" stroke="#15966a" stroke-width="4" fill="none"/>'+t(335,24,'y = mx + b')+t(65,165,'۰','vsmall')+t(205,178,'محور x و y','vsmall')),'نمودار یک معادله خطی، خط راست است.');
+   if(n===1)return base(svg('<path d="M55 145H365M75 165V20" class="vline"/><path d="M95 125L315 55" stroke="#3157c8" stroke-width="3"/><circle cx="95" cy="125" r="5" fill="#15966a"/><circle cx="315" cy="55" r="5" fill="#15966a"/>'+t(95,108,'نقطه ۱')+t(315,38,'نقطه ۲')+t(210,180,'شیب = تغییر عمودی ÷ تغییر افقی','vsmall')),'شیب خط از تغییر y نسبت به تغییر x به دست می‌آید.');
+   return base(svg('<path d="M45 145H380M65 165V20" class="vline"/><path d="M80 130L320 35M80 45L320 145" stroke="#3157c8" stroke-width="3" fill="none"/><circle cx="200" cy="82" r="7" fill="#15966a"/>'+t(210,20,'نقطه برخورد دو خط')+t(210,180,'جواب دستگاه دو معادله','vsmall')),'جواب دستگاه، محل برخورد دو خط روی نمودار است.');
+  }
+  if(chapter.includes('عبارت‌های گویا')){
+   if(n===0)return base(svg('<text x="210" y="60" font-size="25" fill="#172554" text-anchor="middle">(x² − ۹) / (x − ۳)</text><path d="M70 82H350" class="vline"/>'+t(210,125,'= x + ۳  ،  x ≠ ۳')+t(210,165,'ابتدا تجزیه، سپس حذف عامل مشترک','vsmall')),'ساده‌سازی کسر جبری با حذف عامل مشترک انجام می‌شود.');
+   if(n===1)return base(svg('<rect x="65" y="40" width="125" height="100" rx="10" fill="'+palettes.blue+'" stroke="#3157c8" stroke-width="2"/><rect x="230" y="40" width="125" height="100" rx="10" fill="'+palettes.green+'" stroke="#15966a" stroke-width="2"/>'+t(127,80,'صورت‌ها')+t(127,110,'× هم')+t(292,80,'مخرج‌ها')+t(292,110,'× هم')+t(210,175,'ضرب کسرهای جبری','vsmall')),'در ضرب کسرها، صورت‌ها و مخرج‌ها جداگانه ضرب می‌شوند.');
+   return base(svg('<path d="M55 90H365" class="vline"/>'+t(210,55,'مخرج مشترک')+t(125,130,'a/b')+t(295,130,'c/d')+t(210,175,'برای جمع و تفریق، مخرج‌ها را یکسان کن','vsmall')),'برای جمع و تفریق عبارت‌های گویا، ابتدا مخرج مشترک می‌گیریم.');
+  }
+  if(chapter.includes('حجم و مساحت')){
+   if(n===0)return base(svg('<path d="M105 55Q210 5 315 55V125Q210 175 105 125Z" fill="'+palettes.blue+'" stroke="#3157c8" stroke-width="3"/><path d="M105 55Q210 105 315 55" class="vline"/>'+t(210,95,'r')+t(210,180,'کره: V = ۴/۳ πr³','vsmall')),'کره: شعاع از مرکز تا سطح و قطر دو برابر شعاع است.');
+   if(n===1)return base(svg('<path d="M210 25L85 145H335Z" fill="'+palettes.green+'" stroke="#15966a" stroke-width="3"/><path d="M210 25V145" stroke="#3157c8" stroke-width="2" stroke-dasharray="5 4"/>'+t(225,85,'h')+t(210,175,'حجم هرم = یک‌سوم مساحت قاعده × ارتفاع','vsmall')),'ارتفاع هرم، فاصله عمودی رأس تا صفحه قاعده است.');
+   return base(svg('<ellipse cx="210" cy="45" rx="75" ry="22" fill="'+palettes.blue+'" stroke="#3157c8" stroke-width="2"/><path d="M135 45V140M285 45V140M135 140A75 22 0 0 0 285 140" stroke="#3157c8" stroke-width="3" fill="none"/><path d="M210 45V140" class="vgreen"/>'+t(230,100,'h')+t(210,178,'استوانه: V = πr²h','vsmall')),'در حجم استوانه، مساحت دایره قاعده در ارتفاع ضرب می‌شود.');
+  }
+  return base(svg(t(210,95,'شکل را رسم و اجزای آن را نام‌گذاری کن')),'شکل کمکی برای این بخش.');
+ }
+ function decorate(){
+  const cards=root.querySelectorAll('.lesson-card:not([data-visual-done])');
+  cards.forEach((card,i)=>{
+   let prev=card.previousElementSibling,chapter='';
+   while(prev&&!chapter){if(prev.tagName==='H2')chapter=prev.textContent.trim();prev=prev.previousElementSibling}
+   const heading=card.querySelector('h3')?.textContent||'';
+   card.insertAdjacentHTML('beforeend',svgFor(chapter,i,heading));
+   card.dataset.visualDone='1';
+  });
+ }
+ new MutationObserver(decorate).observe(root,{childList:true,subtree:true});
+ decorate();
+})();
+</script>
+
+
+<style>
+/* Expanded visual teaching: worked visual steps and concept diagrams */
+
+.extra-examples{margin:22px 0;padding:16px;border:2px solid #c7d2fe;border-radius:16px;background:#f8faff}
+.extra-examples>h3{margin:0 0 6px;color:#1e3a8a;font-size:18px}
+.examples-intro{margin:0 0 14px;color:#475569;font-size:13px}
+.example-card{background:#fff;border:1px solid #dbeafe;border-radius:13px;padding:14px;margin:12px 0}
+.example-card h4{margin:0 0 8px;color:#1d4ed8;font-size:15px}
+.example-question{margin:6px 0 10px}
+.example-card ol{padding-right:23px;margin:8px 0}
+.example-card li{padding:3px 0}
+.example-answer{background:#ecfdf5;border-right:4px solid #16a34a;padding:9px 11px;border-radius:8px;margin:10px 0 0}
+.visual-workshop{margin:16px 0;padding:15px;border:1px solid #bfdbfe;border-radius:16px;background:#fff}
+.visual-workshop h4{margin:0 0 10px;color:#1e3a8a;font-size:14px}
+.visual-workshop svg{display:block;width:100%;height:auto;max-height:270px;background:#f8fbff;border-radius:12px}
+.visual-workshop .vw-caption{font-size:13px;color:#334155;line-height:2;margin:9px 2px 0}
+.visual-workshop .vw-key{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+.visual-workshop .vw-key span{font-size:11px;background:#eff6ff;border-radius:8px;padding:4px 8px;color:#1e40af}
+.visual-check{margin:12px 0;padding:12px;border-radius:12px;background:#fffbeb;border:1px solid #fde68a;font-size:13px;line-height:2}
+</style>
+<script>
+(function(){
+ const root=document.getElementById('lessonContent'); if(!root)return;
+ const NS='http://www.w3.org/2000/svg';
+ const text=(x,y,s,size=14,color='#172554',weight='normal')=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-family="Tahoma,Arial" font-size="'+size+'" font-weight="'+weight+'" fill="'+color+'">'+s+'</text>';
+ const line=(x1,y1,x2,y2,color='#3157c8',w=3,dash='')=>'<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" stroke="'+color+'" stroke-width="'+w+'" '+(dash?'stroke-dasharray="'+dash+'"':'')+' fill="none" stroke-linecap="round"/>';
+ const box=(x,y,w,h,fill='#dbeafe',stroke='#3157c8')=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="10" fill="'+fill+'" stroke="'+stroke+'" stroke-width="2"/>';
+ function graphic(ch,idx){
+  const n=idx%3;
+  if(ch.includes('مجموعه‌ها')) return n===0?
+   '<circle cx="150" cy="90" r="57" fill="#bfdbfe" fill-opacity=".85" stroke="#2563eb" stroke-width="3"/><circle cx="230" cy="90" r="57" fill="#bbf7d0" fill-opacity=".8" stroke="#16a34a" stroke-width="3"/>'+text(120,42,'A')+text(260,42,'B')+text(150,94,'۱،۲')+text(190,94,'۳')+text(240,94,'۴،۵')+text(190,175,'اشتراک = فقط بخش مشترک',13,'#166534','bold'):
+   n===1?box(55,40,310,110,'#eff6ff')+box(125,65,170,60,'#bbf7d0','#16a34a')+text(210,30,'B')+text(210,102,'A ⊆ B',17,'#166534','bold')+text(210,177,'هر عضو A داخل B است',13):
+   box(35,50,105,75)+box(158,50,105,75,'#dcfce7','#16a34a')+box(281,50,105,75,'#fef3c7','#b45309')+text(87,92,'A ∪ B',16,'#1d4ed8','bold')+text(210,92,'A ∩ B',16,'#166534','bold')+text(333,92,'A − B',16,'#92400e','bold')+text(210,170,'اجتماع / اشتراک / تفاضل',13);
+  if(ch.includes('عددهای حقیقی')) return n===0?line(35,95,385,95)+[55,125,195,265,335].map((x,i)=>line(x,84,x,106,'#3157c8',2)+text(x,130,['−۲','−۱','۰','۱','۲'][i])).join('')+text(210,35,'مقایسه روی محور اعداد',14,'#1e40af','bold'):
+   n===1?box(40,42,150,95,'#dbeafe')+box(230,42,150,95,'#dcfce7','#16a34a')+text(115,72,'گویا',17,'#1d4ed8','bold')+text(115,105,'۱/۲ ، ۰٫۷۵',14)+text(305,72,'گنگ',17,'#166534','bold')+text(305,105,'√۲ ، π',15)+text(210,175,'هر دو روی محور حقیقی‌اند',13):
+   line(55,105,365,105)+line(95,95,95,115,'#3157c8',2)+line(325,95,325,115,'#3157c8',2)+text(95,140,'۱',14)+text(325,140,'۲',14)+text(210,65,'√۲ ≈ ۱٫۴۱',17,'#166534','bold')+text(210,175,'بین ۱ و ۲ قرار می‌گیرد',13);
+  if(ch.includes('هندسه')) return n===0?'<path d="M210 25L75 155H345Z" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>'+text(210,18,'A')+text(60,175,'B')+text(360,175,'C')+text(210,95,'A+B+C=۱۸۰°',16,'#1e40af','bold'):
+   n===1?'<path d="M210 25L85 155H335Z" fill="#dcfce7" stroke="#16a34a" stroke-width="3"/>'+line(140,90,150,98,'#16a34a',3)+line(270,98,280,90,'#16a34a',3)+text(210,18,'A')+text(70,175,'B')+text(350,175,'C')+text(210,112,'AB = AC',15,'#166534','bold')+text(210,190,'پس ∠B = ∠C',13):
+   box(35,45,150,105)+box(235,45,150,105,'#dcfce7','#16a34a')+text(110,75,'مثلث ABC')+text(310,75,'مثلث DEF')+text(110,110,'AB = DE')+text(310,110,'AC = DF')+text(210,178,'زاویه بین دو ضلع هم برابر باشد: ض‌ز‌ض',13);
+  if(ch.includes('توان و ریشه')) return n===0?[0,1,2].map(i=>box(55+i*105,45,75,75,'#dbeafe')).join('')+[0,1,2].map(i=>text(92+i*105,90,'۲',20,'#1d4ed8','bold')).join('')+text(210,160,'۲ × ۲ × ۲ = ۲³ = ۸',17,'#166534','bold'):
+   n===1?box(100,30,220,120,'#dcfce7','#16a34a')+line(210,30,210,150,'#16a34a',2)+line(100,90,320,90,'#16a34a',2)+text(155,72,'۳')+text(265,72,'۳')+text(155,125,'۳')+text(265,125,'۳')+text(210,178,'مساحت مربع ۹ است؛ ضلع = √۹ = ۳',13):
+   text(210,50,'aᵐ × aⁿ',23,'#1d4ed8','bold')+line(210,65,210,100)+text(210,135,'aᵐ⁺ⁿ',24,'#166534','bold')+text(210,175,'پایه یکسان است؛ توان‌ها جمع می‌شوند',13);
+  if(ch.includes('عبارت‌های جبری')) return n===0?box(65,35,290,120)+line(210,35,210,155)+line(65,95,355,95)+text(135,75,'x²')+text(280,75,'۲x')+text(135,135,'۳x')+text(280,135,'۶')+text(210,180,'مدل مساحتی: (x+۲)(x+۳)',13):
+   n===1?[['۳x',55],['۲x',165],['۵x',275]].map(a=>box(a[1],55,90,65,a[0]==='۵x'?'#dcfce7':'#dbeafe',a[0]==='۵x'?'#16a34a':'#2563eb')+text(a[1]+45,95,a[0],18,'#1d4ed8','bold')).join('')+text(210,170,'۳x + ۲x = ۵x',16,'#166534','bold'):
+   box(60,45,300,95,'#fef3c7','#b45309')+text(210,82,'۶x + ۹',20,'#92400e','bold')+text(210,120,'= ۳(۲x + ۳)',19,'#166534','bold');
+  if(ch.includes('خط و معادله')) return n===0?line(45,150,380,150)+line(65,170,65,20)+line(80,135,340,40,'#16a34a',4)+text(330,25,'y = ۲x + ۱',15,'#166534','bold')+text(210,180,'هر نقطه روی خط، معادله را برقرار می‌کند',12):
+   n===1?line(50,150,380,150)+line(65,170,65,20)+line(100,130,300,60,'#2563eb',4)+ '<circle cx="100" cy="130" r="5" fill="#16a34a"/><circle cx="300" cy="60" r="5" fill="#16a34a"/>'+text(100,112,'(۱،۱)')+text(300,42,'(۳،۳)')+text(210,180,'شیب = تغییر عمودی ÷ تغییر افقی',12):
+   line(45,150,380,150)+line(65,170,65,20)+line(90,130,320,35,'#2563eb',3)+line(90,40,320,140,'#16a34a',3)+ '<circle cx="205" cy="82" r="7" fill="#b45309"/>'+text(210,22,'نقطه برخورد = جواب دستگاه',13,'#92400e','bold');
+  if(ch.includes('عبارت‌های گویا')) return n===0?text(210,50,'x² − ۹',22,'#1d4ed8','bold')+line(120,62,300,62)+text(210,100,'(x−۳)(x+۳)',18)+line(120,112,300,112)+text(210,155,'عامل مشترک حذف می‌شود؛ x ≠ ۳',13,'#166534','bold'):
+   n===1?box(45,40,145,95)+box(230,40,145,95,'#dcfce7','#16a34a')+text(117,78,'صورت × صورت')+text(302,78,'مخرج × مخرج')+text(210,175,'در ضرب کسرها',13):
+   text(210,50,'۱/۲ + ۱/۳',22,'#1d4ed8','bold')+line(110,65,310,65)+text(210,115,'۳/۶ + ۲/۶',20)+text(210,160,'= ۵/۶',21,'#166534','bold');
+  if(ch.includes('حجم و مساحت')) return n===0?'<ellipse cx="210" cy="50" rx="90" ry="25" fill="#bfdbfe" stroke="#2563eb" stroke-width="3"/><path d="M120 50V140M300 50V140M120 140Q210 190 300 140" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>'+line(210,50,210,140,'#16a34a',3,'5 4')+text(230,100,'h')+text(210,185,'استوانه: V = πr²h',14,'#166534','bold'):
+   n===1?'<path d="M210 25L75 150H345Z" fill="#dcfce7" stroke="#16a34a" stroke-width="3"/>'+line(210,25,210,150,'#2563eb',2,'5 4')+text(230,90,'ارتفاع')+text(210,180,'هرم: حجم = (مساحت قاعده × ارتفاع) ÷ ۳',12):
+   '<circle cx="210" cy="95" r="65" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>'+line(210,95,275,95,'#16a34a',3)+text(242,82,'r')+text(210,180,'کره: V = ۴/۳ πr³',15,'#166534','bold');
+  return text(210,95,'شکل را مرحله‌به‌مرحله تحلیل کن');
+ }
+ function enrich(){
+  root.querySelectorAll('.lesson-card:not([data-workshop])').forEach((card,i)=>{
+   let p=card.previousElementSibling,ch='';
+   while(p&&!ch){if(p.tagName==='H2')ch=p.textContent.trim();p=p.previousElementSibling}
+   const title=card.querySelector('h3')?.textContent||'';
+   const cap=ch.includes('هندسه')?'اجزای شکل را نام‌گذاری کن و رابطه‌ها را از روی فرض‌ها بخوان.':ch.includes('مجموعه‌ها')?'ناحیه رنگی را با عمل مجموعه‌ای خواسته‌شده تطبیق بده.':ch.includes('عددهای حقیقی')?'جایگاه عدد را روی محور مشخص کن و سپس آن را مقایسه کن.':ch.includes('توان و ریشه')?'به ارتباط بین ضرب تکراری، توان و ریشه توجه کن.':ch.includes('عبارت‌های جبری')?'هر قسمت شکل نماینده یک جمله از عبارت جبری است.':ch.includes('خط و معادله')?'نقطه‌ها و محل برخورد را روی محور مختصات بررسی کن.':ch.includes('عبارت‌های گویا')?'قبل از ساده‌سازی، عامل‌ها و محدودیت مخرج را مشخص کن.':'ابعاد شکل را پیدا کن و فرمول مناسب را انتخاب کن.';
+   const html='<section class="visual-workshop"><h4>نمای تصویری تکمیلی: '+title+'</h4><svg viewBox="0 0 420 205" role="img" aria-label="تصویر مرحله‌ای '+title.replace(/"/g,'')+'">'+graphic(ch,i)+'</svg><p class="vw-caption">'+cap+'</p><div class="vw-key"><span>۱. مشاهده شکل</span><span>۲. شناسایی داده‌ها</span><span>۳. ارتباط با مفهوم</span><span>۴. نتیجه‌گیری</span></div></section><div class="visual-check"><b>مکث و فکر کن:</b> بدون نگاه کردن به متن بالا، شکل را در دفترت رسم کن و با دو جمله توضیح بده هر بخش آن چه چیزی را نشان می‌دهد.</div>';
+   card.insertAdjacentHTML('beforeend',html);card.dataset.workshop='1';
+  });
+ }
+ new MutationObserver(enrich).observe(root,{childList:true,subtree:true});enrich();
+})();
+</script>
+
+</body>
+</html>
