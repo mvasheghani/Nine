@@ -304,11 +304,118 @@ footer{text-align:center;color:#94a3b8;font-size:11px;margin-top:16px}
   return '<section class="extra-examples"><h3>🧠 مثال‌های مفهومی و چالشی</h3><p class="examples-intro">این سؤال‌ها فقط جای‌گذاری در فرمول نیستند؛ قبل از دیدن هر مرحله، راه‌حل را خودت پیش‌بینی کن.</p>'+items.map(ex=>'<article class="example-card"><h4>'+ex[0]+'</h4><p class="example-question"><b>صورت مسئله:</b> '+ex[1]+'</p><ol>'+ex[2].map(step=>'<li>'+step+'</li>').join('')+'</ol><p class="example-answer"><b>نتیجه و نکته:</b> '+ex[3]+'</p></article>').join('')+'</section>';
  }
 
+ function chapterOneDeepDive(){
+  return \`
+  <section class="extra-examples" style="border:2px solid #93c5fd">
+   <h3>کارگاه پیشرفته فصل اول: از فهم مفهوم تا حل مسئله</h3>
+   <p class="examples-intro">در این کارگاه فقط فرمول به‌کار نمی‌بریم؛ یاد می‌گیریم از تعریف‌ها نتیجه بگیریم، پاسخ را کنترل کنیم و خطای استدلال را پیدا کنیم.</p>
+
+   <article class="example-card">
+    <h4>۱) تحلیل دقیق نمودار ون و تفاوت چهار ناحیه</h4>
+    <p>فرض کن مجموعه مرجع دانش‌آموزان یک کلاس است. A دانش‌آموزانی هستند که فوتبال دوست دارند و B دانش‌آموزانی که والیبال دوست دارند. نمودار ون را به چهار ناحیه مستقل تقسیم می‌کنیم:</p>
+    <figure class="lesson-visual">
+     <svg viewBox="0 0 520 260" role="img" aria-label="چهار ناحیه نمودار ون برای دو مجموعه">
+      <rect x="15" y="15" width="490" height="225" rx="14" fill="#fff" stroke="#64748b" stroke-width="2"/>
+      <text x="35" y="40" font-size="15" fill="#334155">مجموعه مرجع U</text>
+      <circle cx="210" cy="128" r="82" fill="#bfdbfe" fill-opacity=".85" stroke="#2563eb" stroke-width="3"/>
+      <circle cx="310" cy="128" r="82" fill="#bbf7d0" fill-opacity=".8" stroke="#15966a" stroke-width="3"/>
+      <text x="170" y="57" font-size="18" font-weight="bold" fill="#1d4ed8">A</text>
+      <text x="350" y="57" font-size="18" font-weight="bold" fill="#047857">B</text>
+      <text x="165" y="132" font-size="15" text-anchor="middle" fill="#172554">فقط A</text>
+      <text x="260" y="132" font-size="15" text-anchor="middle" fill="#172554">A∩B</text>
+      <text x="355" y="132" font-size="15" text-anchor="middle" fill="#172554">فقط B</text>
+      <text x="425" y="210" font-size="14" text-anchor="middle" fill="#334155">خارج هر دو</text>
+      <path d="M385 190 L410 200" stroke="#64748b" stroke-width="1.5"/>
+     </svg>
+     <figcaption>هر عضو U دقیقاً در یکی از چهار ناحیه قرار می‌گیرد؛ هیچ عضوی نباید دوبار شمرده شود.</figcaption>
+    </figure>
+    <ol>
+     <li>«فقط A» یعنی عضو A باشد، اما عضو B نباشد؛ پس این ناحیه با A−B نمایش داده می‌شود.</li>
+     <li>«هر دو» یعنی عضو هم‌زمان A و B باشد؛ پس ناحیه اشتراک A∩B است.</li>
+     <li>«فقط B» با B−A نمایش داده می‌شود.</li>
+     <li>«هیچ‌کدام» یعنی عضو نه در A باشد و نه در B؛ این ناحیه مکمل اجتماع، یعنی (A∪B)′ است.</li>
+    </ol>
+    <p class="example-answer"><b>نکته استدلالی:</b> این چهار ناحیه جدا از هم‌اند و اجتماعشان کل U را می‌سازد. بنابراین برای شمارش کل افراد می‌توان تعداد چهار ناحیه را با هم جمع کرد.</p>
+   </article>
+
+   <article class="example-card">
+    <h4>۲) مسئله چندمرحله‌ای شمارش با دو مجموعه</h4>
+    <p><b>صورت مسئله:</b> در یک گروه ۴۸ نفره، ۲۹ نفر زبان انگلیسی و ۲۴ نفر زبان فرانسه می‌خوانند. ۱۱ نفر هر دو زبان را می‌خوانند. تعداد افرادِ فقط انگلیسی، فقط فرانسه، دست‌کم یکی از دو زبان و هیچ‌کدام را بیاب.</p>
+    <ol>
+     <li>ابتدا اشتراک را مشخص می‌کنیم: n(A∩B)=۱۱. این ۱۱ نفر در هر دو عدد ۲۹ و ۲۴ حضور دارند.</li>
+     <li>فقط انگلیسی: n(A−B)=۲۹−۱۱=۱۸.</li>
+     <li>فقط فرانسه: n(B−A)=۲۴−۱۱=۱۳.</li>
+     <li>برای «دست‌کم یکی»، اجتماع را حساب می‌کنیم: n(A∪B)=۲۹+۲۴−۱۱=۴۲.</li>
+     <li>هیچ‌کدام: ۴۸−۴۲=۶.</li>
+    </ol>
+    <p class="example-answer"><b>پاسخ:</b> فقط انگلیسی ۱۸ نفر، فقط فرانسه ۱۳ نفر، هر دو ۱۱ نفر، دست‌کم یکی ۴۲ نفر و هیچ‌کدام ۶ نفر. کنترل: ۱۸+۱۱+۱۳+۶=۴۸؛ پس همه افراد دقیقاً یک‌بار شمرده شده‌اند.</p>
+   </article>
+
+   <article class="example-card">
+    <h4>۳) مسئله چالشی سه مجموعه و اصل جلوگیری از شمارش تکراری</h4>
+    <p><b>صورت مسئله:</b> در یک کلاس ۴۰ نفره، ۲۲ نفر عضو مجموعه A، تعداد ۱۸ نفر عضو B و ۱۵ نفر عضو C هستند. همچنین n(A∩B)=۸، n(A∩C)=۶، n(B∩C)=۵ و n(A∩B∩C)=۳ است. چند نفر دست‌کم عضو یکی از سه مجموعه‌اند؟ چند نفر عضو هیچ‌کدام نیستند؟</p>
+    <ol>
+     <li>اگر ۲۲+۱۸+۱۵ را جمع کنیم، اعضای اشتراک‌های دوتایی بیش از یک بار شمرده می‌شوند.</li>
+     <li>پس اشتراک‌های دوتایی را کم می‌کنیم: ۲۲+۱۸+۱۵−۸−۶−۵.</li>
+     <li>اما سه عضوِ مشترک در هر سه مجموعه، در مرحله قبل بیش از حد کم شده‌اند؛ بنابراین یک بار آن‌ها را اضافه می‌کنیم.</li>
+     <li>در نتیجه n(A∪B∪C)=۲۲+۱۸+۱۵−۸−۶−۵+۳=۳۹.</li>
+     <li>تعداد اعضای هیچ‌کدام برابر ۴۰−۳۹=۱ است.</li>
+    </ol>
+    <p class="example-answer"><b>پاسخ:</b> ۳۹ نفر دست‌کم عضو یکی از مجموعه‌ها و یک نفر عضو هیچ‌کدام نیست. این مثال نشان می‌دهد در شمارش چند مجموعه، باید دقیقاً بررسی کنیم هر عضو چند بار شمرده شده است.</p>
+   </article>
+
+   <article class="example-card">
+    <h4>۴) اثبات یک قانون مجموعه‌ها با بررسی عضویت</h4>
+    <p><b>حکم:</b> ثابت کنید A∩(B∪C)=(A∩B)∪(A∩C).</p>
+    <ol>
+     <li>یک عضو دلخواه مانند x در نظر بگیر؛ می‌خواهیم نشان دهیم دو طرف دقیقاً اعضای یکسان دارند.</li>
+     <li>x∈A∩(B∪C) یعنی x∈A و هم‌زمان x∈B∪C.</li>
+     <li>عضویت در B∪C یعنی x∈B یا x∈C؛ پس x∈A و (x∈B یا x∈C).</li>
+     <li>این عبارت معادل است با (x∈A و x∈B) یا (x∈A و x∈C).</li>
+     <li>پس x∈(A∩B)∪(A∩C). همین استدلال را از راست به چپ نیز می‌توان خواند؛ بنابراین دو مجموعه برابرند.</li>
+    </ol>
+    <p class="example-answer"><b>نتیجه:</b> اشتراک نسبت به اجتماع توزیع‌پذیر است. روش اثبات با عضو دلخواه، راهی عمومی برای اثبات برابری دو مجموعه است.</p>
+   </article>
+
+   <article class="example-card">
+    <h4>۵) تشخیص دام مفهومی: اجتماع با «یا» و اشتراک با «و»</h4>
+    <p>فرض کن A={۱،۲،۳،۶} و B={۲،۴،۶،۸} باشد.</p>
+    <ol>
+     <li>عضویت در A∪B یعنی عدد در A یا B یا هر دو باشد؛ بنابراین A∪B={۱،۲،۳،۴،۶،۸}.</li>
+     <li>عضویت در A∩B یعنی عدد باید هم‌زمان در هر دو مجموعه باشد؛ بنابراین A∩B={۲،۶}.</li>
+     <li>تفاضل A−B فقط اعضای A را نگه می‌دارد که در B نیستند؛ پس A−B={۱،۳}.</li>
+     <li>اما B−A={۴،۸}؛ بنابراین تفاضل جابه‌جایی‌پذیر نیست و معمولاً A−B با B−A برابر نیست.</li>
+    </ol>
+    <p class="example-answer"><b>کنترل:</b> عدد ۶ در هر دو مجموعه است؛ در اجتماع یک بار نوشته می‌شود و در اشتراک هم قرار می‌گیرد، اما در هیچ‌یک از دو تفاضل نیست.</p>
+   </article>
+
+   <article class="example-card">
+    <h4>۶) تمرین‌های سطح‌بندی‌شده برای تسلط</h4>
+    <details style="padding:10px;border:1px solid #cbd5e1;border-radius:10px;margin:10px 0">
+     <summary style="cursor:pointer;font-weight:bold">سطح متوسط: پاسخ را پس از حل باز کن</summary>
+     <p>اگر U={۱،۲،۳،۴،۵،۶،۷،۸}، A={۱،۲،۴،۶} و B={۲،۳،۶،۸} باشد، A∪B، A∩B، A−B و A′ را بیاب.</p>
+     <p><b>پاسخ تشریحی:</b> A∪B={۱،۲،۳،۴،۶،۸}؛ A∩B={۲،۶}؛ A−B={۱،۴}؛ A′={۳،۵،۷،۸}. برای متمم، اعضای U را که در A نیستند انتخاب می‌کنیم.</p>
+    </details>
+    <details style="padding:10px;border:1px solid #cbd5e1;border-radius:10px;margin:10px 0">
+     <summary style="cursor:pointer;font-weight:bold">سطح دشوار: پاسخ را پس از حل باز کن</summary>
+     <p>در یک گروه ۵۰ نفره، ۳۰ نفر A و ۲۷ نفر B هستند. اگر ۹ نفر در هیچ‌کدام نباشند، چند نفر عضو هر دو مجموعه‌اند؟</p>
+     <p><b>پاسخ تشریحی:</b> n(A∪B)=۵۰−۹=۴۱. از رابطه n(A∪B)=n(A)+n(B)−n(A∩B)، داریم ۴۱=۳۰+۲۷−x؛ پس x=۱۶.</p>
+    </details>
+    <details style="padding:10px;border:1px solid #cbd5e1;border-radius:10px;margin:10px 0">
+     <summary style="cursor:pointer;font-weight:bold">سطح چالشی: یک استدلال را ارزیابی کن</summary>
+     <p>آیا همیشه A−B=B−A؟ اگر نه، با یک مثال نقض پاسخ بده.</p>
+     <p><b>پاسخ تشریحی:</b> خیر. اگر A={۱،۲} و B={۲،۳} باشد، A−B={۱} ولی B−A={۳}. چون دو نتیجه متفاوت‌اند، حکم همیشگی نادرست است.</p>
+    </details>
+   </article>
+   <p class="lesson-end"><b>معیار تسلط:</b> بتوانی بدون حفظ‌کردن صرفِ فرمول، هر عمل را با تعریف عضویت توضیح بدهی، نمودار ون آن را رسم کنی و در مسئله‌های شمارشی، اعضای مشترک را دوبار نشماری.</p>
+  </section>\`;
+ }
+
  function showLesson(chapter){
   levelStep.classList.add('hidden');lessonStep.classList.remove('hidden');
   const selected=chapter==='همه فصل‌ها'?Object.entries(lessonData):[[chapter,lessonData[chapter]||[]]];
   lessonHeading.textContent=chapter==='همه فصل‌ها'?'مرور جامع هر ۸ فصل ریاضی نهم':chapter;
-  lessonContent.innerHTML=selected.map(([name,blocks])=>'<h2 style="margin-top:24px">'+name+'</h2>'+diagramFor(name)+chapterAnimation(name)+chapterLab(name,Object.keys(lessonData).indexOf(name))+chapterExamples(name)+blocks.map(([title,body])=>'<article class="lesson-card"><h3>'+title+'</h3><p>'+body+'</p></article>').join('')).join('')+'<div class="lesson-end">پیشنهاد مطالعه: پس از هر بخش، شکل را در دفترت دوباره رسم کن، نکته‌های اصلی را با زبان خودت توضیح بده و یک مثال مشابه حل کن.</div>';
+  lessonContent.innerHTML=selected.map(([name,blocks])=>'<h2 style="margin-top:24px">'+name+'</h2>'+diagramFor(name)+chapterAnimation(name)+chapterLab(name,Object.keys(lessonData).indexOf(name))+chapterExamples(name)+(name==='فصل اول: مجموعه‌ها'?chapterOneDeepDive():'')+blocks.map(([title,body])=>'<article class="lesson-card"><h3>'+title+'</h3><p>'+body+'</p></article>').join('')).join('')+'<div class="lesson-end">پیشنهاد مطالعه: پس از هر بخش، شکل را در دفترت دوباره رسم کن، نکته‌های اصلی را با زبان خودت توضیح بده و یک مثال مشابه حل کن.</div>';
 
   setupLabs(); }
  document.getElementById('lessonBack').addEventListener('click',()=>{lessonStep.classList.add('hidden');timeStep.classList.remove('hidden');profile.stage='start';localStorage.setItem(key,JSON.stringify(profile));});
