@@ -688,11 +688,63 @@ function deepDiveFor(name){
  return cleaned+chapterExamFor(name)+resourceBox;
 }
 
+
+function chapterFiveWorkshop(){return `
+<section class="extra-examples" data-progress-chapter="5" style="border:2px solid #0f766e;background:#f0fdfa;padding:20px;border-radius:18px;margin:24px 0">
+<h3>کارگاه تصویری فصل پنجم: از مدل مساحت تا بسط و تجزیه</h3>
+<p>در عبارت‌های جبری، هر جمله نماینده یک مقدار است. وقتی طول و عرض یک مستطیل را به صورت عبارت می‌نویسیم، خاصیت توزیع دقیقاً از جمع مساحت قسمت‌های کوچک به دست می‌آید؛ بنابراین اتحادها فقط فرمول حفظی نیستند.</p>
+<h4>۱) چرا (x+3)(x+2) برابر x²+5x+6 است؟</h4>
+<p>مستطیلی با طول x+3 و عرض x+2 را به چهار مستطیل کوچک تقسیم می‌کنیم. مساحت کل برابر مجموع مساحت چهار قسمت است.</p>
+<figure class="lesson-visual"><svg viewBox="0 0 680 340" role="img" aria-label="مدل مساحت برای بسط ضرب دو دوجمله‌ای">
+<rect x="120" y="65" width="420" height="210" fill="#fff" stroke="#0f172a" stroke-width="3"/>
+<rect x="120" y="65" width="330" height="150" fill="#bfdbfe" stroke="#2563eb" stroke-width="2"/>
+<rect x="450" y="65" width="90" height="150" fill="#fde68a" stroke="#b45309" stroke-width="2"/>
+<rect x="120" y="215" width="330" height="60" fill="#bbf7d0" stroke="#15803d" stroke-width="2"/>
+<rect x="450" y="215" width="90" height="60" fill="#fecaca" stroke="#b91c1c" stroke-width="2"/>
+<g font-family="Tahoma" font-size="21" text-anchor="middle" fill="#172554">
+<text x="285" y="145">x × x = x²</text><text x="495" y="145">x × 3 = 3x</text>
+<text x="285" y="252">2 × x = 2x</text><text x="495" y="252">2 × 3 = 6</text>
+<text x="285" y="42">x</text><text x="495" y="42">3</text>
+<text x="92" y="150">x</text><text x="92" y="252">2</text>
+<text x="330" y="310">(x+3)(x+2)</text>
+</g>
+<path d="M120 52H540 M108 65V275" stroke="#475569" stroke-width="1.5" stroke-dasharray="4 4"/>
+</svg><figcaption>هر خانه حاصل‌ضرب اندازه افقی در اندازه عمودی همان خانه است؛ جمع چهار مساحت، مساحت کل را می‌دهد.</figcaption></figure>
+<div class="worked-steps"><p><b>گام ۱:</b> خانه بزرگ: x×x=x².</p><p><b>گام ۲:</b> دو مستطیل کناری: 3x و 2x.</p><p><b>گام ۳:</b> مربع کوچک: 3×2=6.</p><p><b>گام ۴:</b> جمع: x²+3x+2x+6=x²+5x+6.</p></div>
+<h4>مثال حل‌شده ۱: بسط با ضریب منفی</h4>
+<p>عبارت (2x−3)(x+4) را بسط بده.</p>
+<ol><li>2x را در هر دو جمله پرانتز دوم ضرب می‌کنیم: 2x²+8x.</li><li>3− را در هر دو جمله ضرب می‌کنیم: −3x−12.</li><li>جمله‌های هم‌نوع را جمع می‌کنیم: 2x²+(8x−3x)−12.</li></ol>
+<p><b>نتیجه:</b> 2x²+5x−12. کنترل برای x=1: عبارت اصلی (−1)(5)=−5 و عبارت بسط‌یافته 2+5−12=−5.</p>
+<h4>مثال حل‌شده ۲: حرکت معکوس؛ تجزیه</h4>
+<p>عبارت 6x²+9x را تجزیه کن.</p>
+<ol><li>بزرگ‌ترین عامل مشترک ضرایب 6 و 9 برابر 3 است؛ در هر دو جمله x نیز مشترک است.</li><li>عامل مشترک 3x را بیرون پرانتز می‌آوریم: 3x(2x+3).</li><li>کنترل با بسط: 3x×2x+3x×3=6x²+9x؛ پس تجزیه درست است.</li></ol>
+<h4>۲) تفاوت اتحاد و تجزیه را در یک نگاه ببین</h4>
+<figure class="lesson-visual"><svg viewBox="0 0 680 170" role="img" aria-label="رابطه بسط و تجزیه">
+<rect x="18" y="30" width="250" height="105" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<rect x="412" y="30" width="250" height="105" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<g font-family="Tahoma" font-size="20" text-anchor="middle" fill="#172554"><text x="143" y="70">ضرب پرانتزها</text><text x="143" y="105">(x+3)(x+2)</text><text x="537" y="70">عبارت گسترده</text><text x="537" y="105">x²+5x+6</text></g>
+<path d="M280 82H400 M388 70L400 82L388 94" fill="none" stroke="#334155" stroke-width="3"/>
+<path d="M400 112H280 M292 100L280 112L292 124" fill="none" stroke="#b45309" stroke-width="3"/>
+<text x="340" y="58" font-family="Tahoma" font-size="15" text-anchor="middle" fill="#334155">بسط</text><text x="340" y="145" font-family="Tahoma" font-size="15" text-anchor="middle" fill="#92400e">تجزیه</text>
+</svg><figcaption>بسط و تجزیه دو حرکت وارون یکدیگرند؛ نتیجه هر دو را می‌توان با جای‌گذاری عدد یا انجام حرکت معکوس کنترل کرد.</figcaption></figure>
+<h4>نکته‌های خطای رایج</h4>
+<ul><li>در ضرب دو پرانتز، هر جمله پرانتز اول باید در تمام جمله‌های پرانتز دوم ضرب شود.</li><li>علامت منفی جزئی از جمله است: (−3)(+4)=−12.</li><li>فقط جمله‌های هم‌نوع را جمع می‌کنیم؛ x² و x هم‌نوع نیستند.</li><li>در تجزیه، پس از بیرون کشیدن عامل مشترک، با بسط دوباره جواب را کنترل کن.</li></ul>
+<h4>تمرین تصویری</h4>
+<p>با همان روش چهارخانه‌ای، (x+5)(x−2) را بسط بده. پیش از بازکردن پاسخ، چهار حاصل‌ضرب کوچک را جداگانه بنویس.</p>
+<figure class="lesson-visual"><svg viewBox="0 0 640 230" role="img" aria-label="جدول چهارخانه برای تمرین بسط">
+<rect x="150" y="48" width="360" height="140" fill="white" stroke="#334155" stroke-width="3"/>
+<path d="M390 48V188 M150 118H510" stroke="#334155" stroke-width="2"/>
+<g font-family="Tahoma" font-size="21" text-anchor="middle" fill="#172554"><text x="270" y="35">x</text><text x="450" y="35">5</text><text x="125" y="88">x</text><text x="125" y="158">−2</text><text x="270" y="92">؟</text><text x="450" y="92">؟</text><text x="270" y="162">؟</text><text x="450" y="162">؟</text></g>
+</svg></figure>
+<details><summary>نمایش پاسخ تشریحی تمرین</summary><p>چهار حاصل‌ضرب عبارت‌اند از x²، 5x، −2x و −10. بنابراین x²+5x−2x−10=x²+3x−10. برای کنترل، اگر x=2 باشد، عبارت اصلی (7)(0)=0 و عبارت نهایی 4+6−10=0 است.</p></details>
+<p class="lesson-end"><b>معیار تسلط:</b> بتوانی هم بسط را از روی مدل مساحت توضیح بدهی، هم تجزیه را با یافتن عامل مشترک انجام دهی و در پایان پاسخ را کنترل کنی.</p>
+</section>`;}
+
 function showLesson(chapter){
   levelStep.classList.add('hidden');lessonStep.classList.remove('hidden');
   const selected=chapter==='همه فصل‌ها'?Object.entries(lessonData):[[chapter,lessonData[chapter]||[]]];
   lessonHeading.textContent=chapter==='همه فصل‌ها'?'مرور جامع هر ۸ فصل ریاضی نهم':chapter;
-  lessonContent.innerHTML=selected.map(([name,blocks])=>'<h2 style="margin-top:24px">'+name+'</h2>'+diagramFor(name)+chapterAnimation(name)+chapterLab(name,Object.keys(lessonData).indexOf(name))+chapterExamples(name)+deepDiveFor(name)+blocks.map(([title,body])=>'<article class="lesson-card"><h3>'+title+'</h3><p>'+body+'</p></article>').join('')).join('')+'<div class="lesson-end">پیشنهاد مطالعه: پس از هر بخش، شکل را در دفترت دوباره رسم کن، نکته‌های اصلی را با زبان خودت توضیح بده و یک مثال مشابه حل کن.</div>';
+  lessonContent.innerHTML=selected.map(([name,blocks])=>'<h2 style="margin-top:24px">'+name+'</h2>'+diagramFor(name)+chapterAnimation(name)+chapterLab(name,Object.keys(lessonData).indexOf(name))+chapterExamples(name)+deepDiveFor(name)+(name==='فصل پنجم: عبارت‌های جبری'?chapterFiveWorkshop():'')+blocks.map(([title,body])=>'<article class="lesson-card"><h3>'+title+'</h3><p>'+body+'</p></article>').join('')).join('')+'<div class="lesson-end">پیشنهاد مطالعه: پس از هر بخش، شکل را در دفترت دوباره رسم کن، نکته‌های اصلی را با زبان خودت توضیح بده و یک مثال مشابه حل کن.</div>';
 
   setupLabs(); }
  document.getElementById('lessonBack').addEventListener('click',()=>{lessonStep.classList.add('hidden');timeStep.classList.remove('hidden');profile.stage='start';localStorage.setItem(key,JSON.stringify(profile));});
