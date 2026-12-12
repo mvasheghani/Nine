@@ -638,6 +638,46 @@ function chapterExamFor(name){
  const writtenHtml=written.map((q,i)=>'<article class="exam-question"><p><b>'+(i+1)+'. '+q.q+'</b></p><textarea class="bank-writing" rows="3" placeholder="راه‌حل خود را اینجا بنویس..."></textarea><details><summary>نمایش پاسخ تشریحی</summary><p>'+q.a+'</p></details><small class="bank-tags">مبحث: '+q.topic+' · سطح: '+q.level+'</small></article>').join('');
  return '<section class="chapter-exam integrated-bank"><h3>بانک سؤال کامل فصل · '+name+'</h3><p class="exam-intro">۱۵ تستی و ۱۵ تشریحی. در بخش تستی گزینه را انتخاب و پاسخ را بررسی کن؛ در بخش تشریحی ابتدا راه‌حل خودت را بنویس و سپس پاسخ‌نامه را باز کن.</p><div class="exam-part test-part"><h4>بخش اول: ۱۵ سؤال تستی</h4>'+testHtml+'</div><div class="exam-part written-part"><h4>بخش دوم: ۱۵ سؤال تشریحی</h4>'+writtenHtml+'</div></section>';
 }
+function chapterSixWorkshop(){return `
+<section class="extra-examples" data-progress-chapter="6" style="border:2px solid #0369a1;background:#f0f9ff;padding:20px;border-radius:18px;margin:24px 0">
+<h3>کارگاه تصویری فصل ششم: از شیب تا نقطهٔ اشتراک دو خط</h3>
+<p>معادلهٔ خط فقط یک دستور محاسباتی نیست؛ مجموعهٔ همهٔ نقطه‌هایی است که مختصاتشان در معادله صدق می‌کند. در این کارگاه، جدول مقدارها را به نقطه تبدیل می‌کنیم، شیب را از تغییرات می‌خوانیم و جواب دستگاه را به‌صورت نقطهٔ مشترک دو خط تفسیر می‌کنیم.</p>
+<h4>۱) خواندن شیب از روی مثلث قائم‌الزاویه</h4>
+<p>برای خطی که از دو نقطهٔ A(0,1) و B(2,5) می‌گذرد، حرکت افقی از A تا B برابر ۲ واحد و حرکت عمودی برابر ۴ واحد است؛ پس شیب ۴÷۲=۲ است. چون خط از نقطهٔ (۰،۱) می‌گذرد، عرض از مبدأ ۱ و معادلهٔ آن y=2x+1 خواهد بود.</p>
+<figure class="lesson-visual"><svg viewBox="0 0 720 390" role="img" aria-label="نمودار خط y برابر دو x به علاوه یک و مثلث تغییرات">
+<defs><pattern id="grid6a" width="48" height="42" patternUnits="userSpaceOnUse"><path d="M48 0H0V42" fill="none" stroke="#dbeafe" stroke-width="1.5"/></pattern></defs>
+<rect x="70" y="35" width="576" height="294" fill="url(#grid6a)" stroke="#94a3b8"/>
+<path d="M118 329V35 M70 287H646" stroke="#334155" stroke-width="3"/>
+<path d="M118 287L550 35" stroke="#2563eb" stroke-width="5"/>
+<path d="M118 287L214 287L214 203" fill="none" stroke="#059669" stroke-width="4" stroke-dasharray="8 5"/>
+<circle cx="118" cy="287" r="7" fill="#dc2626"/><circle cx="214" cy="203" r="7" fill="#dc2626"/>
+<g font-size="18" fill="#172554"><text x="92" y="312">A(۰،۱)</text><text x="220" y="194">B(۲،۵)</text><text x="154" y="310">Δx=۲</text><text x="225" y="250">Δy=۴</text><text x="460" y="75">y=2x+1</text><text x="652" y="292">x</text><text x="98" y="28">y</text></g>
+</svg><figcaption>مثلث سبز نشان می‌دهد به ازای ۲ واحد حرکت افقی، ۴ واحد حرکت عمودی داریم؛ نسبت تغییرات برابر ۲ است.</figcaption></figure>
+<h4>۲) مثال حل‌شده: ساختن معادله از دو نقطه</h4>
+<p>خط از P(−۱،۲) و Q(۳،۱۰) می‌گذرد.</p>
+<ol><li>شیب: m=(۱۰−۲)/(۳−(−۱))=۸/۴=۲.</li><li>در y=mx+b نقطهٔ P را قرار می‌دهیم: ۲=۲×(−۱)+b، پس b=۴.</li><li>معادلهٔ خط y=2x+4 است.</li><li>کنترل با Q: ۲×۳+۴=۱۰؛ پس هر دو نقطه روی خط‌اند.</li></ol>
+<h4>۳) مثال حل‌شده: دستگاه و معنای هندسی جواب</h4>
+<p>دستگاه زیر را در نظر بگیر:</p><p style="direction:ltr;text-align:center;font-size:20px;font-weight:bold">y=x+1<br>y=−x+5</p>
+<p>چون هر دو عبارت برابر y هستند، آن‌ها را مساوی می‌گیریم: x+1=−x+5. بنابراین ۲x=۴ و x=۲. با جای‌گذاری، y=۳. جواب (۲،۳) است. کنترل: ۳=۲+۱ و ۳=−۲+۵؛ هر دو درست‌اند.</p>
+<figure class="lesson-visual"><svg viewBox="0 0 720 390" role="img" aria-label="دو خط y برابر x به علاوه یک و y برابر منفی x به علاوه پنج که در نقطه دو و سه برخورد می‌کنند">
+<defs><pattern id="grid6b" width="64" height="48" patternUnits="userSpaceOnUse"><path d="M64 0H0V48" fill="none" stroke="#e2e8f0" stroke-width="1.3"/></pattern></defs>
+<rect x="70" y="35" width="576" height="288" fill="url(#grid6b)" stroke="#94a3b8"/>
+<path d="M134 35V323 M70 275H646" stroke="#334155" stroke-width="3"/>
+<path d="M134 227L518 35" stroke="#2563eb" stroke-width="5"/>
+<path d="M134 35L518 227" stroke="#ea580c" stroke-width="5"/>
+<circle cx="326" cy="131" r="8" fill="#111827" stroke="white" stroke-width="3"/>
+<path d="M326 131L365 100" stroke="#111827" stroke-width="2"/>
+<g font-size="18" fill="#172554"><text x="420" y="55" fill="#2563eb">y=x+1</text><text x="405" y="220" fill="#ea580c">y=−x+5</text><text x="370" y="95">(۲،۳)</text><text x="650" y="280">x</text><text x="112" y="27">y</text><text x="118" y="300">۰</text></g>
+</svg><figcaption>نقطهٔ برخورد، تنها زوج مرتب مشترک دو خط و در نتیجه جواب دستگاه است.</figcaption></figure>
+<div class="note"><b>نکته‌های خطای رایج:</b> در فرمول شیب، ترتیب تفریق صورت و مخرج باید هماهنگ باشد؛ مثلاً (y₂−y₁)/(x₂−x₁). در دستگاه، جواب را فقط در یکی از معادله‌ها بررسی نکن. دو خط با شیب برابر و عرض از مبدأ متفاوت موازی‌اند؛ اما شیب‌های متفاوت، دو خط غیرعمودی را در یک نقطه قطع می‌کنند.</div>
+<h4>۴) تمرین تصویری</h4>
+<p>خطی از A(۰،−۲) و B(۲،۲) می‌گذرد. شیب و معادلهٔ آن را پیدا کن. سپس محل برخوردش با خط y=−x+4 را بیاب.</p>
+<figure class="lesson-visual"><svg viewBox="0 0 640 220" role="img" aria-label="دو نقطه داده شده برای یافتن معادله خط"><path d="M70 180H590 M150 25V200" stroke="#334155" stroke-width="2"/><path d="M150 150L390 50" stroke="#2563eb" stroke-width="4"/><circle cx="150" cy="150" r="6" fill="#dc2626"/><circle cx="390" cy="50" r="6" fill="#dc2626"/><g fill="#172554" font-size="17"><text x="160" y="170">A(۰،−۲)</text><text x="400" y="48">B(۲،۲)</text></g></svg><figcaption>از دو نقطه، ابتدا تغییر عمودی و افقی را حساب کن؛ سپس عرض از مبدأ را بیاب.</figcaption></figure>
+<details><summary>پاسخ تشریحی تمرین</summary><p>شیب m=(۲−(−۲))/(۲−۰)=۴/۲=۲ است. چون نقطهٔ A با x=۰ روی خط است، عرض از مبدأ −۲ خواهد بود؛ پس خط اول y=2x−2 است. برای برخورد با y=−x+4 می‌نویسیم ۲x−۲=−x+۴، پس ۳x=۶ و x=۲. در نتیجه y=۲؛ نقطهٔ اشتراک (۲،۲) است. کنترل: ۲×۲−۲=۲ و −۲+۴=۲.</p></details>
+<p><b>معیار تسلط:</b> بتوانی از دو نقطه معادله بسازی، شیب را روی شکل توضیح بدهی و جواب دستگاه را هم جبری و هم هندسی تفسیر و کنترل کنی.</p>
+</section>`;}
+
+function cleanedWorkshop(html,name,examFn,resource){const cleaned=html.replace(/<section class="question-bank">[\\s\\S]*?<\\/section>/g,'');return cleaned+examFn(name)+resource;}
 function deepDiveFor(name){
  const bank={
  'فصل اول: مجموعه‌ها':chapterOneDeepDive,
@@ -684,6 +724,7 @@ function deepDiveFor(name){
  const links=sources[name]||[];
  const resourceBox=links.length?'<section class="question-bank" style="margin-top:18px"><h4>منابع منتخب سؤال برای تمرین بیشتر</h4><p>برای هر فصل، منابع تستی و تشریحیِ در دسترس جدا شده‌اند. با انتخاب هر پیوند، مجموعه سؤال‌ها در صفحه منبع باز می‌شود.</p><ul>'+links.map(item=>'<li><a href="'+item[1]+'" target="_blank" rel="noopener noreferrer">'+item[0]+'</a> <small>('+item[2]+')</small></li>').join('')+'</ul><p class="note"><b>یادآوری:</b> تست‌های 1xAI طبق توضیح همان وب‌سایت با هوش مصنوعی تولید شده‌اند؛ برای آمادگی بهتر، آن‌ها را در کنار تمرین‌های تشریحی و سؤال‌های کتاب حل کن.</p></section>':'';
  const base=bank[name]?bank[name]():'';
+ if(name==='فصل ششم: خط و معادله‌های خطی'){return cleanedWorkshop(base+chapterSixWorkshop(),name,chapterExamFor,resourceBox);}
  const cleaned=base.replace(/<section class="question-bank">[\s\S]*?<\/section>/g,'');
  return cleaned+chapterExamFor(name)+resourceBox;
 }
