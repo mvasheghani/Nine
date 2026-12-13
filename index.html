@@ -677,7 +677,62 @@ function chapterSixWorkshop(){return `
 <p><b>معیار تسلط:</b> بتوانی از دو نقطه معادله بسازی، شیب را روی شکل توضیح بدهی و جواب دستگاه را هم جبری و هم هندسی تفسیر و کنترل کنی.</p>
 </section>`;}
 
+
+function chapterSevenWorkshop(){return `
+<section class="extra-examples" data-progress-chapter="7" style="border:2px solid #b45309;background:#fffbeb;padding:22px;border-radius:18px;margin:24px 0">
+<h3>کارگاه تصویری فصل هفتم: دامنه، عامل مشترک و تقسیم چندجمله‌ای</h3>
+<p>در عبارت گویا، دو موضوع را هم‌زمان نگه می‌داریم: مقدارهای مجاز متغیر و ساختار ضربی صورت و مخرج. ساده‌سازی فقط عامل‌های مشترک را حذف می‌کند؛ شرط‌های دامنه از عبارت اولیه به دست می‌آیند و پس از ساده‌سازی هم باقی می‌مانند.</p>
+<h4>گام اول: دامنه را پیش از هر ساده‌سازی تعیین کن</h4>
+<p>برای هر مخرج، معادلهٔ «مخرج = صفر» را حل کن. جواب‌های این معادله از دامنه حذف می‌شوند. اگر چند کسر در یک مسئله داریم، اجتماع همهٔ مقدارهای ممنوع را کنار هم ثبت می‌کنیم.</p>
+<figure class="lesson-visual"><svg viewBox="0 0 760 300" role="img" aria-label="نمودار مراحل تعیین دامنه و ساده سازی عبارت گویا">
+<rect x="22" y="35" width="205" height="205" rx="16" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+<rect x="278" y="35" width="205" height="205" rx="16" fill="#fef3c7" stroke="#d97706" stroke-width="3"/>
+<rect x="534" y="35" width="205" height="205" rx="16" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+<g font-family="Tahoma" text-anchor="middle" fill="#172554">
+<text x="124" y="72" font-size="21" font-weight="bold">۱. مخرج</text><text x="124" y="116" font-size="22">x²−۹</text><text x="124" y="157" font-size="18">=۰</text><text x="124" y="200" font-size="18">x=±۳</text>
+<text x="380" y="72" font-size="21" font-weight="bold">۲. تجزیه</text><text x="380" y="120" font-size="20">x²−۹</text><text x="380" y="155" font-size="18">=(x−۳)(x+۳)</text><text x="380" y="200" font-size="17">عامل‌ها را ببین</text>
+<text x="636" y="72" font-size="21" font-weight="bold">۳. ساده‌سازی</text><text x="636" y="120" font-size="20">(x−۳)(x+۳)</text><text x="636" y="151" font-size="18">────────</text><text x="636" y="180" font-size="20">x−۳</text><text x="636" y="215" font-size="17">x+۳ ، با x≠±۳</text>
+</g>
+<path d="M230 135H270 M260 126L270 135L260 144 M486 135H526 M516 126L526 135L516 144" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+</svg><figcaption>ترتیب درست: ابتدا محدودیت‌ها، سپس تجزیه، در پایان حذف عامل مشترک؛ شرط‌های اولیه فراموش نمی‌شوند.</figcaption></figure>
+<h4>مثال حل‌شدهٔ اول: ساده‌سازی با دو مقدار ممنوع</h4>
+<p>عبارت (x²−۹)/(x²−۶x+۹) را ساده کن. مخرج را صفر قرار می‌دهیم: x²−۶x+۹=(x−۳)²؛ بنابراین x≠۳. صورت تفاضل دو مربع است: x²−۹=(x−۳)(x+۳). پس کسر برابر (x−۳)(x+۳)/(x−۳)² است. یک عامل (x−۳) حذف می‌شود و جواب (x+۳)/(x−۳) با شرط x≠۳ به دست می‌آید. توجه کن که حذف عامل به معنی مجاز شدن x=۳ نیست.</p>
+<figure class="lesson-visual"><svg viewBox="0 0 700 190" role="img" aria-label="تجزیه صورت و مخرج و حذف یک عامل مشترک">
+<g font-family="Tahoma" text-anchor="middle" fill="#172554"><text x="160" y="42" font-size="20">صورت</text><text x="160" y="83" font-size="24">(x−۳)(x+۳)</text><path d="M55 100H265" stroke="#334155" stroke-width="2"/><text x="160" y="137" font-size="24">(x−۳)(x−۳)</text>
+<text x="350" y="100" font-size="27">←</text><text x="535" y="42" font-size="20">پس از حذف یک عامل</text><text x="535" y="93" font-size="25">(x+۳)</text><path d="M430 108H640" stroke="#334155" stroke-width="2"/><text x="535" y="145" font-size="25">(x−۳)</text></g>
+<path d="M70 121L250 70 M70 70L250 121" stroke="#dc2626" stroke-width="3" opacity=".8"/>
+</svg><figcaption>فقط یک عامل ضربی مشترک حذف می‌شود؛ دو جملهٔ یک جمع را نمی‌توان جداگانه خط زد.</figcaption></figure>
+<h4>مثال حل‌شدهٔ دوم: تقسیم چندجمله‌ای با باقی‌ماندهٔ صفر</h4>
+<p>(۲x²+۷x+۳) را بر (۲x+۱) تقسیم کن. ابتدا جمله‌های برحسب توان نزولی مرتب‌اند. جملهٔ اول خارج‌قسمت از ۲x²÷۲x=x به دست می‌آید. ضرب می‌کنیم: x(۲x+۱)=۲x²+x. تفریق از چندجمله‌ای اولیه، ۶x+۳ می‌دهد. اکنون ۶x÷۲x=۳؛ ضرب ۳(۲x+۱)=۶x+۳ است و تفریق، باقی‌ماندهٔ صفر می‌دهد. پس خارج‌قسمت x+۳ است.</p>
+<figure class="lesson-visual"><svg viewBox="0 0 760 280" role="img" aria-label="تقسیم طولانی چندجمله‌ای دو ایکس مربع به علاوه هفت ایکس به علاوه سه بر دو ایکس به علاوه یک">
+<rect x="25" y="25" width="710" height="225" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<g font-family="Tahoma" fill="#172554" font-size="22">
+<text x="75" y="70">۲x+۱</text><path d="M155 45V205 M155 45H700" stroke="#334155" stroke-width="2"/>
+<text x="190" y="70">x+۳</text>
+<text x="190" y="115">۲x²+۷x+۳</text>
+<text x="190" y="155">−(۲x²+x)</text><path d="M185 165H430" stroke="#334155" stroke-width="2"/>
+<text x="190" y="200">۶x+۳</text><text x="480" y="200" fill="#15803d">−(۶x+۳)</text>
+<text x="190" y="235" fill="#15803d">باقی‌مانده = ۰</text>
+</g></svg><figcaption>هر مرحله: تقسیم جمله‌های پیشرو، ضرب خارج‌قسمت در مقسوم‌علیه، تفریق و تکرار.</figcaption></figure>
+<div class="note"><b>نکته‌های خطای رایج:</b> ۱) مقدار ممنوع را بعد از ساده‌سازی حذف نکن. ۲) در جمع کسرها، مخرج‌ها را مستقیم با هم جمع نکن؛ مخرج مشترک لازم است. ۳) در تقسیم، کسر دوم را معکوس کن، نه کسر اول را. ۴) در تقسیم چندجمله‌ای، جمله‌های هم‌درجه را زیر هم قرار بده و علامت تفریق را برای همهٔ جمله‌های سطر رعایت کن.</div>
+<h4>تمرین تصویری</h4>
+<p>الف) عبارت (x²−۴x)/(x²−۵x+۴) را ساده کن و دامنه را بنویس. ب) چندجمله‌ای x²+۴x+۳ را بر x+۱ تقسیم کن. شکل زیر مسیر تجزیهٔ قسمت «الف» را نشان می‌دهد.</p>
+<figure class="lesson-visual"><svg viewBox="0 0 700 180" role="img" aria-label="تمرین تجزیه عبارت گویا">
+<rect x="30" y="25" width="285" height="125" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><rect x="385" y="25" width="285" height="125" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<g font-family="Tahoma" text-anchor="middle" fill="#172554"><text x="172" y="63" font-size="20">صورت</text><text x="172" y="105" font-size="22">x(x−۴)</text><text x="527" y="63" font-size="20">مخرج</text><text x="527" y="105" font-size="22">(x−۱)(x−۴)</text></g>
+<path d="M320 88H375 M365 78L375 88L365 98" fill="none" stroke="#334155" stroke-width="3"/>
+</svg><figcaption>عامل مشترک را پیدا کن؛ اما ابتدا صفرهای مخرج را ثبت کن.</figcaption></figure>
+<details><summary>پاسخ تشریحی تمرین را باز کن</summary>
+<p>الف) مخرج x²−۵x+۴=(x−۱)(x−۴) است؛ پس x≠۱ و x≠۴. صورت x²−۴x=x(x−۴) است. عامل (x−۴) حذف می‌شود و عبارت ساده‌شده x/(x−۱) است، با حفظ هر دو شرط x≠۱ و x≠۴.</p>
+<p>ب) x²+۴x+۳=(x+۱)(x+۳)، بنابراین تقسیم بر x+۱ خارج‌قسمت x+۳ و باقی‌مانده صفر دارد. در تقسیم عددی یا چندجمله‌ای، مقسوم‌علیه صفر نیست؛ پس x+۱ نباید چندجمله‌ای صفر باشد.</p>
+</details>
+<p><b>معیار تسلط:</b> بتوانی قبل از ساده‌سازی دامنه را تعیین کنی، عامل‌های چندجمله‌ای را درست تجزیه کنی، عبارت را بدون حذف جمله‌های جمعی ساده کنی و تقسیم چندجمله‌ای را با بررسی باقی‌مانده کنترل کنی.</p>
+</section>`;}
+
 function cleanedWorkshop(html,name,examFn,resource){const cleaned=html.replace(/<section class="question-bank">[\\s\\S]*?<\\/section>/g,'');return cleaned+examFn(name)+resource;}
+// وضعیت آموزشی ثبت‌شده: فصل‌های ۱ تا ۶ دارای بخش‌های تکمیلی قبلی‌اند؛ فصل ۷ در این نوبت با کارگاه دامنه و تقسیم تکمیل شد؛ فصل ۸ در انتظار بازبینی تصویری عمیق‌تر است.
+const NINE_CONTENT_PROGRESS={1:"دارای آموزش تکمیلی",2:"دارای آموزش تکمیلی",3:"دارای آموزش تکمیلی",4:"دارای آموزش تکمیلی",5:"دارای آموزش تکمیلی",6:"دارای آموزش تکمیلی",7:"کارگاه تصویری تکمیل شد",8:"نیازمند بازبینی تکمیلی"};
+window.NINE_CONTENT_PROGRESS=NINE_CONTENT_PROGRESS;
 function deepDiveFor(name){
  const bank={
  'فصل اول: مجموعه‌ها':chapterOneDeepDive,
@@ -686,7 +741,7 @@ function deepDiveFor(name){
  'فصل چهارم: توان و ریشه':chapterFourDeepDive,
  'فصل پنجم: عبارت‌های جبری':chapterFiveDeepDive,
  'فصل ششم: خط و معادله‌های خطی':chapterSixDeepDive,
- 'فصل هفتم: عبارت‌های گویا':chapterSevenDeepDive,
+ 'فصل هفتم: عبارت‌های گویا':()=>chapterSevenDeepDive()+chapterSevenWorkshop(),
  'فصل هشتم: حجم و مساحت':chapterEightDeepDive
  };
  const sources={
