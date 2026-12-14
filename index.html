@@ -625,6 +625,35 @@ function chapterEightDeepDive(){return `
 <h4>تمرین‌های تشریحی فصل هشتم</h4><p>۱) حجم کره‌ای با شعاع ۶ را بر حسب π به دست آور.</p><p>۲) مساحت سطح کره‌ای با قطر ۸ را محاسبه کن.</p><p>۳) حجم هرمی با مساحت قاعده ۴۸ و ارتفاع ۱۰ را پیدا کن.</p><p>۴) استوانه‌ای با شعاع ۳ و ارتفاع ۵ داریم؛ حجم و مساحت کل آن را حساب کن.</p>
 <details><summary>پاسخ‌نامه مستقل فصل هشتم</summary><p><b>تستی:</b> ۱) ب، ۲) ب، ۳) د.</p><p><b>تشریحی:</b> ۱) (۴/۳)π×۲۱۶=۲۸۸π. ۲) شعاع ۴، پس S=۴π×۱۶=۶۴π. ۳) V=(۱/۳)×۴۸×۱۰=۱۶۰. ۴) V=π×۹×۵=۴۵π؛ S=۲π×۹+۲π×۳×۵=۱۸π+۳۰π=۴۸π.</p></details></section></section>`;}
 
+
+function chapterEightWorkshop(){return `
+<section class="extra-examples" data-progress-chapter="8" style="border:2px solid #7c3aed;background:#faf5ff;padding:22px;border-radius:18px;margin:24px 0">
+<h3>کارگاه تصویری فصل هشتم: مقطع هندسی، حجم و تغییر مقیاس</h3>
+<p>در مسئله فضایی، شکل سه‌بعدی را به یک مقطع مناسب تبدیل کن. شعاع r، ارتفاع عمودی h و ارتفاع مایل l را جداگانه نام‌گذاری کن؛ سپس از رابطه هندسی درست و فرمول حجم استفاده کن.</p>
+<h4>۱) مخروط و مثلث قائم‌الزاویه در مقطع محوری</h4>
+<p>در مقطع محوری مخروط، شعاع قاعده و ارتفاع عمودی بر هم عمودند و ارتفاع مایل وتر مثلث قائم‌الزاویه است؛ بنابراین l²=r²+h².</p>
+<figure class="lesson-visual"><svg viewBox="0 0 760 320" role="img" aria-label="مقطع مخروط با شعاع سه، ارتفاع چهار و ارتفاع مایل پنج">
+<path d="M170 235L380 30L590 235" fill="#ddd6fe" fill-opacity=".4" stroke="#6d28d9" stroke-width="3"/><ellipse cx="380" cy="235" rx="210" ry="52" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+<path d="M380 30V235H590 M380 30L590 235" fill="none" stroke="#2563eb" stroke-width="3"/><path d="M380 215H400V235" fill="none" stroke="#dc2626" stroke-width="2"/><circle cx="380" cy="235" r="4" fill="#172554"/>
+<g font-family="Tahoma" font-size="21" fill="#172554"><text x="390" y="130">h=۴</text><text x="475" y="265">r=۳</text><text x="500" y="115">l=۵</text><text x="390" y="22">رأس</text></g></svg><figcaption>ارتفاع عمودی با خط عمود مشخص شده؛ خط مایل روی سطح جانبی قرار دارد و جای ارتفاع را نمی‌گیرد.</figcaption></figure>
+<div class="worked-steps"><p><b>گام ۱:</b> r=۳ و l=۵ است.</p><p><b>گام ۲:</b> h²=۵²−۳²=۲۵−۹=۱۶، پس h=۴.</p><p><b>گام ۳:</b> V=(۱/۳)πr²h=(۱/۳)×π×۹×۴=۱۲π واحد مکعب.</p><p><b>کنترل:</b> ارتفاع عمودی ۴ از ارتفاع مایل ۵ کوتاه‌تر است و سه‌تایی ۳،۴،۵ فیثاغورسی است.</p></div>
+<h4>مثال حل‌شده ۱: ارتفاع از روی حجم</h4><p>حجم مخروطی با شعاع ۳ برابر ۲۴π است. ارتفاع را بیاب.</p>
+<ol><li>۲۴π=(۱/۳)π×۹×h</li><li>پس ۲۴π=۳πh.</li><li>با تقسیم بر ۳π، h=۸.</li></ol><p>کنترل: (۱/۳)×۹π×۸=۲۴π؛ پس جواب در فرمول صدق می‌کند.</p>
+<h4>۲) کره و اثر تغییر شعاع</h4>
+<figure class="lesson-visual"><svg viewBox="0 0 760 270" role="img" aria-label="مقایسه کره با شعاع r و کره با شعاع دو r">
+<circle cx="165" cy="120" r="45" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="3"/><ellipse cx="165" cy="120" rx="45" ry="15" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="5 4"/><path d="M165 120L204 96" stroke="#dc2626" stroke-width="3"/>
+<circle cx="505" cy="120" r="90" fill="#bbf7d0" fill-opacity=".7" stroke="#15803d" stroke-width="3"/><ellipse cx="505" cy="120" rx="90" ry="30" fill="none" stroke="#15803d" stroke-width="2" stroke-dasharray="5 4"/><path d="M505 120L583 72" stroke="#dc2626" stroke-width="3"/>
+<g font-family="Tahoma" font-size="20" text-anchor="middle" fill="#172554"><text x="165" y="190">شعاع r</text><text x="505" y="230">شعاع ۲r</text><text x="340" y="40">ضریب طول ۲</text><text x="340" y="75">ضریب مساحت ۴</text><text x="340" y="110">ضریب حجم ۸</text></g></svg><figcaption>مساحت با مربع و حجم با مکعب ضریب تغییر طول تغییر می‌کند.</figcaption></figure>
+<h4>مثال حل‌شده ۲: مقایسه دو کره</h4><p>شعاع کره‌ای از ۲ به ۶ سانتی‌متر می‌رسد. مساحت سطح و حجم چند برابر می‌شود؟</p>
+<ol><li>ضریب طول ۶÷۲=۳ است.</li><li>نسبت مساحت‌ها ۳²=۹ است.</li><li>نسبت حجم‌ها ۳³=۲۷ است.</li></ol><p>کنترل با فرمول: نسبت مساحت‌ها ۶²÷۲²=۹ و نسبت حجم‌ها ۶³÷۲³=۲۷ است.</p>
+<h4>نکته‌های خطای رایج</h4><ul><li>ارتفاع مخروط و هرم عمود بر صفحه قاعده است؛ ارتفاع مایل نیست.</li><li>اگر قطر داده شده، برای استفاده از فرمول ابتدا آن را نصف کن.</li><li>مساحت واحد مربع و حجم واحد مکعب دارد.</li><li>در فرمول حجم مخروط، عامل یک‌سوم را فراموش نکن.</li></ul>
+<h4>تمرین تصویری: مخروط با ارتفاع مایل ۱۳ و شعاع ۵</h4><p>ارتفاع عمودی و حجم را پیدا کن.</p>
+<figure class="lesson-visual"><svg viewBox="0 0 680 245" role="img" aria-label="مقطع مخروط برای تمرین با وتر سیزده و شعاع پنج">
+<path d="M150 185L340 25L530 185" fill="#e9d5ff" fill-opacity=".5" stroke="#7e22ce" stroke-width="3"/><ellipse cx="340" cy="185" rx="190" ry="40" fill="#f3e8ff" stroke="#7e22ce" stroke-width="3"/><path d="M340 25V185H530 M340 25L530 185" fill="none" stroke="#2563eb" stroke-width="3"/><path d="M340 165H360V185" fill="none" stroke="#dc2626" stroke-width="2"/><g font-family="Tahoma" font-size="20" fill="#172554"><text x="430" y="210">۵</text><text x="355" y="110">h؟</text><text x="440" y="90">۱۳</text></g></svg></figure>
+<details><summary>پاسخ تشریحی تمرین</summary><p>h²=۱۳²−۵²=۱۶۹−۲۵=۱۴۴، پس h=۱۲. حجم=(۱/۳)π×۲۵×۱۲=۱۰۰π واحد مکعب. کنترل: ۵،۱۲،۱۳ یک سه‌تایی فیثاغورسی است.</p></details>
+<p class="lesson-end"><b>معیار تسلط:</b> بتوانی مقطع مناسب رسم کنی، طول‌ها را درست تشخیص بدهی، فرمول را انتخاب کنی و پاسخ را از نظر واحد و اندازه کنترل کنی.</p>
+</section>`;}
+
 function chapterExamFor(name){
  const names=['فصل اول: مجموعه‌ها','فصل دوم: عددهای حقیقی','فصل سوم: استدلال و اثبات در هندسه','فصل چهارم: توان و ریشه','فصل پنجم: عبارت‌های جبری','فصل ششم: خط و معادله‌های خطی','فصل هفتم: عبارت‌های گویا','فصل هشتم: حجم و مساحت'];
  const index=names.indexOf(name);
@@ -730,8 +759,8 @@ function chapterSevenWorkshop(){return `
 </section>`;}
 
 function cleanedWorkshop(html,name,examFn,resource){const cleaned=html.replace(/<section class="question-bank">[\\s\\S]*?<\\/section>/g,'');return cleaned+examFn(name)+resource;}
-// وضعیت آموزشی ثبت‌شده: فصل‌های ۱ تا ۶ دارای بخش‌های تکمیلی قبلی‌اند؛ فصل ۷ در این نوبت با کارگاه دامنه و تقسیم تکمیل شد؛ فصل ۸ در انتظار بازبینی تصویری عمیق‌تر است.
-const NINE_CONTENT_PROGRESS={1:"دارای آموزش تکمیلی",2:"دارای آموزش تکمیلی",3:"دارای آموزش تکمیلی",4:"دارای آموزش تکمیلی",5:"دارای آموزش تکمیلی",6:"دارای آموزش تکمیلی",7:"کارگاه تصویری تکمیل شد",8:"نیازمند بازبینی تکمیلی"};
+// وضعیت آموزشی ثبت‌شده: فصل‌های ۱ تا ۷ دارای آموزش تکمیلی‌اند؛ فصل ۸ با کارگاه مقطع مخروط، حجم و تغییر مقیاس کره تکمیل شد.
+const NINE_CONTENT_PROGRESS={1:"دارای آموزش تکمیلی",2:"دارای آموزش تکمیلی",3:"دارای آموزش تکمیلی",4:"دارای آموزش تکمیلی",5:"دارای آموزش تکمیلی",6:"دارای آموزش تکمیلی",7:"کارگاه تصویری تکمیل شد",8:"کارگاه تصویری تکمیل شد"};
 window.NINE_CONTENT_PROGRESS=NINE_CONTENT_PROGRESS;
 function deepDiveFor(name){
  const bank={
@@ -742,7 +771,7 @@ function deepDiveFor(name){
  'فصل پنجم: عبارت‌های جبری':chapterFiveDeepDive,
  'فصل ششم: خط و معادله‌های خطی':chapterSixDeepDive,
  'فصل هفتم: عبارت‌های گویا':()=>chapterSevenDeepDive()+chapterSevenWorkshop(),
- 'فصل هشتم: حجم و مساحت':chapterEightDeepDive
+ 'فصل هشتم: حجم و مساحت':()=>chapterEightDeepDive()+chapterEightWorkshop()
  };
  const sources={
  'فصل اول: مجموعه‌ها':[
