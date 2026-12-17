@@ -495,6 +495,63 @@ function chapterThreeDeepDive(){return `
 <p>۱) توضیح بده چرا اندازه‌گیری شکل به‌تنهایی اثبات هندسی نیست.</p><p>۲) در مثلث متساوی‌الساقین ABC با AB=AC، نیمساز زاویه A را رسم کن و با ذکر دلیل ثابت کن BD=DC.</p><p>۳) دو مثلث متشابه‌اند و ضلع‌های متناظرشان ۵ و ۱۵ هستند. اگر محیط مثلث کوچک ۱۸ باشد، محیط مثلث بزرگ را بیاب.</p><p>۴) دو مثلث متشابه‌اند و نسبت ضلع‌های متناظر مثلث بزرگ به کوچک ۳/۲ است. اگر مساحت مثلث کوچک ۲۰ باشد، مساحت مثلث بزرگ را محاسبه کن.</p>
 <details><summary>پاسخ‌نامه مستقل فصل سوم</summary><p><b>تستی:</b> ۱) الف، ۲) ب، ۳) د.</p><p><b>تشریحی:</b> ۱) اندازه‌گیری تقریبی است و خطای رسم دارد؛ اثبات باید بر فرض‌ها و قضیه‌ها تکیه کند. ۲) AB=AC، AD مشترک و زاویه‌های BAD و DAC برابرند؛ پس دو مثلث به ض‌ز‌ض هم‌نهشت‌اند و BD=DC. ۳) ضریب ۳ است، پس محیط بزرگ ۵۴. ۴) ضریب طول از کوچک به بزرگ ۳/۲ است؛ نسبت مساحت ۹/۴ می‌شود، پس مساحت بزرگ ۲۰×۹/۴=۴۵ واحد مربع.</p></details>
 </section></section>`;}
+
+function chapterThreeWorkshop(){return `
+<section class="extra-examples" data-progress-chapter="3" style="border:2px solid #1d4ed8;background:#eff6ff;padding:22px;border-radius:18px;margin:24px 0">
+<h3>کارگاه تصویری فصل سوم: اثبات هم‌نهشتی و نتیجه‌گیری درست</h3>
+<p>در این کارگاه، یک شکل را فقط برای دیدن رابطه‌ها به کار نمی‌بریم؛ هر برابری را به یک دلیل مشخص وصل می‌کنیم. مسیر اثبات چنین است: داده‌ها را روی شکل ثبت کن، دو مثلث مناسب را جدا کن، سه شرط هم‌نهشتی را پیدا کن و در پایان فقط درباره ضلع‌ها و زاویه‌های متناظر نتیجه بگیر.</p>
+<h4>۱) شکل اصلی: نیمساز در مثلث متساوی‌الساقین</h4>
+<figure class="lesson-visual"><svg viewBox="0 0 760 390" role="img" aria-label="مثلث متساوی الساقین ABC با AB برابر AC و نیمساز AD">
+<path d="M380 48 L145 320 L615 320 Z" fill="#dbeafe" stroke="#1d4ed8" stroke-width="4"/>
+<path d="M380 48 L380 320" stroke="#dc2626" stroke-width="4"/>
+<path d="M368 305 L380 305 L380 317" fill="none" stroke="#0f766e" stroke-width="3"/>
+<path d="M255 184 L269 195 M491 184 L505 195" stroke="#b45309" stroke-width="5" stroke-linecap="round"/>
+<path d="M354 78 L366 89 M394 89 L406 78" stroke="#7c3aed" stroke-width="3"/>
+<g font-size="24" fill="#172554" font-family="Tahoma"><text x="365" y="32">A</text><text x="112" y="350">B</text><text x="625" y="350">C</text><text x="394" y="345">D</text><text x="215" y="170">AB = AC</text><text x="397" y="190" fill="#b91c1c">AD</text><text x="275" y="100" font-size="19">زاویه‌های برابر</text><text x="390" y="285" font-size="18" fill="#0f766e">۹۰°</text></g>
+<path d="M360 83 Q380 105 400 83" fill="none" stroke="#7c3aed" stroke-width="3"/>
+<path d="M360 83 Q340 105 330 124" fill="none" stroke="#7c3aed" stroke-width="3"/>
+</svg><figcaption>فرض‌ها: AB=AC و AD نیمساز زاویه A است. نتیجه‌های مورد انتظار: BD=DC و AD بر BC عمود است. علامت زاویه قائمه در شکل، نتیجه اثبات است و نباید از ابتدا فرض شود.</figcaption></figure>
+<h4>۲) اثبات مرحله‌به‌مرحله</h4>
+<ol>
+<li><b>انتخاب مثلث‌ها:</b> مثلث‌های ABD و ACD را مقایسه می‌کنیم؛ چون ضلع AD در هر دو حضور دارد.</li>
+<li><b>شرط اول:</b> AB=AC طبق فرض مسئله.</li>
+<li><b>شرط دوم:</b> AD=AD چون ضلع مشترک است.</li>
+<li><b>شرط سوم:</b> زاویه BAD با زاویه DAC برابر است؛ زیرا AD نیمساز زاویه A است.</li>
+<li><b>نتیجه هم‌نهشتی:</b> دو مثلث به حالت ضلع ـ زاویه ـ ضلع هم‌نهشت‌اند.</li>
+<li><b>نتیجه‌های متناظر:</b> BD=DC و زاویه ADB با زاویه ADC برابرند. این دو زاویه مجاور روی خط BC مکمل‌اند؛ پس هر کدام ۹۰ درجه است و AD عمود بر BC می‌شود.</li>
+</ol>
+<figure class="lesson-visual"><svg viewBox="0 0 760 205" role="img" aria-label="زنجیره منطقی اثبات هم نهشتی">
+<g font-family="Tahoma" text-anchor="middle" fill="#172554" font-size="19">
+<rect x="12" y="28" width="170" height="112" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="97" y="63">سه برابری</text><text x="97" y="95">دو ضلع و</text><text x="97" y="121">زاویه بین آن‌ها</text>
+<rect x="210" y="28" width="150" height="112" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2"/><text x="285" y="78">هم‌نهشتی</text><text x="285" y="108">ض‌ز‌ض</text>
+<rect x="390" y="28" width="160" height="112" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="470" y="78">اجزای متناظر</text><text x="470" y="108">برابرند</text>
+<rect x="580" y="28" width="168" height="112" rx="12" fill="#fce7f3" stroke="#be185d" stroke-width="2"/><text x="664" y="78">BD=DC</text><text x="664" y="108">و AD⊥BC</text>
+</g>
+<g stroke="#334155" stroke-width="3" fill="none"><path d="M184 84H205 M198 77L205 84L198 91 M362 84H385 M378 77L385 84L378 91 M552 84H575 M568 77L575 84L568 91"/></g>
+</svg><figcaption>هر پیکان یک استنتاج است؛ هیچ نتیجه‌ای صرفاً از ظاهر شکل گرفته نشده است.</figcaption></figure>
+<h4>۳) مثال حل‌شده دوم: زاویه‌های متقابل به رأس</h4>
+<p>دو خط در نقطه O همدیگر را قطع می‌کنند. اگر یکی از زاویه‌ها ۶۸ درجه باشد، زاویه مجاور آن برابر ۱۸۰−۶۸=۱۱۲ درجه است؛ زیرا دو زاویه روی یک خط راست مکمل‌اند. زاویه متقابل به رأسِ زاویه ۶۸ درجه نیز ۶۸ درجه است، چون با زاویه ۱۱۲ درجه مجاور و مکمل است: ۱۸۰−۱۱۲=۶۸. بنابراین برابری زاویه‌های متقابل به رأس از مکمل بودن زاویه‌های مجاور نتیجه می‌شود.</p>
+<figure class="lesson-visual"><svg viewBox="0 0 700 250" role="img" aria-label="دو خط متقاطع و زاویه های ۶۸ و ۱۱۲ درجه">
+<path d="M100 210L600 40 M110 35L590 215" stroke="#334155" stroke-width="4"/>
+<circle cx="350" cy="125" r="5" fill="#172554"/>
+<path d="M350 125L420 101" stroke="#dc2626" stroke-width="3"/>
+<g font-size="24" fill="#172554" font-family="Tahoma"><text x="415" y="88">۶۸°</text><text x="260" y="90">۱۱۲°</text><text x="245" y="183">۶۸°</text><text x="425" y="180">۱۱۲°</text><text x="360" y="150">O</text></g>
+</svg><figcaption>زاویه‌های روبه‌رو برابرند و هر دو زاویه مجاور مجموعاً ۱۸۰ درجه دارند.</figcaption></figure>
+<h4>۴) مثال حل‌شده سوم: تشابه، نه هم‌نهشتی</h4>
+<p>دو مثلث متشابه‌اند و ضلع‌های متناظر مثلث کوچک ۴، ۶ و ۸ سانتی‌متر است. اگر ضریب تشابه از کوچک به بزرگ ۱٫۵ باشد، ضلع‌های مثلث بزرگ به‌ترتیب ۶، ۹ و ۱۲ سانتی‌مترند. محیط کوچک ۱۸ و محیط بزرگ ۲۷ سانتی‌متر است. چون ضریب طول ۱٫۵ است، نسبت محیط‌ها نیز ۱٫۵ می‌شود؛ اما نسبت مساحت‌ها برابر ۱٫۵²=۲٫۲۵ است. پس تشابه الزاماً به معنی هم‌نهشتی نیست.</p>
+<h4>۵) تمرین تصویری</h4>
+<p>در مثلث متساوی‌الساقین PQR، داریم PQ=PR و PS نیمساز زاویه P است. اگر PQ=۱۳ و QR=۱۰ سانتی‌متر باشد، طول QS، SR و PS را بیاب. شکل زیر را با فرض‌های مسئله کامل کن.</p>
+<figure class="lesson-visual"><svg viewBox="0 0 700 300" role="img" aria-label="تمرین مثلث متساوی الساقین با نیمساز و طول های داده شده">
+<path d="M350 35L130 245L570 245Z" fill="#e0f2fe" stroke="#0369a1" stroke-width="4"/>
+<path d="M350 35L350 245" stroke="#dc2626" stroke-width="4"/>
+<path d="M350 229H366V245" fill="none" stroke="#0f766e" stroke-width="3"/>
+<g font-size="22" fill="#172554" font-family="Tahoma"><text x="335" y="24">P</text><text x="95" y="272">Q</text><text x="578" y="272">R</text><text x="365" y="272">S</text><text x="185" y="135">۱۳</text><text x="430" y="135">۱۳</text><text x="310" y="275">QS + SR = ۱۰</text><text x="375" y="185" fill="#b91c1c">PS</text></g>
+</svg><figcaption>ابتدا از هم‌نهشتی برای نصف شدن قاعده استفاده کن؛ سپس در مثلث قائم‌الزاویه PQS از فیثاغورس کمک بگیر.</figcaption></figure>
+<details><summary>پاسخ تشریحی تمرین</summary><p>چون PQ=PR، PS مشترک و زاویه QPS=SPR است، دو مثلث PQS و PRS به حالت ض‌ز‌ض هم‌نهشت‌اند. بنابراین QS=SR و چون QR=۱۰، هر کدام ۵ سانتی‌مترند. همچنین PS بر QR عمود است؛ پس در مثلث قائم‌الزاویه PQS، داریم PS²=PQ²−QS²=۱۳²−۵²=۱۶۹−۲۵=۱۴۴، بنابراین PS=۱۲ سانتی‌متر.</p></details>
+<div class="note"><b>خطاهای رایج:</b> ۱) سه زاویه برابر را برای هم‌نهشتی کافی ندان. ۲) ترتیب رأس‌ها را در نماد هم‌نهشتی حفظ کن. ۳) زاویه قائمه را از شکل حدس نزن؛ آن را با استدلال ثابت کن. ۴) در تشابه، ضریب مساحت برابر مربع ضریب طول است.</div>
+<p class="lesson-end"><b>معیار تسلط:</b> بتوانی فرض و حکم را جدا بنویسی، حالت هم‌نهشتی مناسب را با سه دلیل اثبات کنی و از برابری اجزای متناظر نتیجه‌ای دقیق بگیری.</p>
+</section>`;}
+
 function chapterFourDeepDive(){return `
 <section class="extra-examples" style="border:2px solid #7c3aed;background:#faf5ff;padding:18px;border-radius:18px;margin-top:24px">
 <h3>آموزش تکمیلی فصل چهارم ــ توان و ریشه</h3>
@@ -829,13 +886,13 @@ function chapterSevenWorkshop(){return `
 
 function cleanedWorkshop(html,name,examFn,resource){const cleaned=html.replace(/<section class="question-bank">[\\s\\S]*?<\\/section>/g,'');return cleaned+examFn(name)+resource;}
 // وضعیت آموزشی ثبت‌شده: فصل‌های ۱ تا ۷ دارای آموزش تکمیلی‌اند؛ فصل ۸ با کارگاه مقطع مخروط، حجم و تغییر مقیاس کره تکمیل شد.
-const NINE_CONTENT_PROGRESS={1:"دارای آموزش تکمیلی",2:"دارای آموزش تکمیلی",3:"دارای آموزش تکمیلی",4:"دارای آموزش تکمیلی",5:"دارای آموزش تکمیلی",6:"دارای آموزش تکمیلی",7:"کارگاه تصویری تکمیل شد",8:"کارگاه تصویری تکمیل شد"};
+const NINE_CONTENT_PROGRESS={1:"دارای آموزش تکمیلی",2:"دارای آموزش تکمیلی",3:"کارگاه تصویری اثبات هم‌نهشتی تکمیل شد",4:"دارای آموزش تکمیلی",5:"دارای آموزش تکمیلی",6:"دارای آموزش تکمیلی",7:"کارگاه تصویری تکمیل شد",8:"کارگاه تصویری تکمیل شد"};
 window.NINE_CONTENT_PROGRESS=NINE_CONTENT_PROGRESS;
 function deepDiveFor(name){
  const bank={
  'فصل اول: مجموعه‌ها':chapterOneDeepDive,
  'فصل دوم: عددهای حقیقی':chapterTwoDeepDive,
- 'فصل سوم: استدلال و اثبات در هندسه':chapterThreeDeepDive,
+ 'فصل سوم: استدلال و اثبات در هندسه':()=>chapterThreeDeepDive()+chapterThreeWorkshop(),
  'فصل چهارم: توان و ریشه':chapterFourDeepDive,
  'فصل پنجم: عبارت‌های جبری':chapterFiveDeepDive,
  'فصل ششم: خط و معادله‌های خطی':chapterSixDeepDive,
