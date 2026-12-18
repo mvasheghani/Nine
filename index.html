@@ -339,6 +339,42 @@ footer{text-align:center;color:#94a3b8;font-size:11px;margin-top:16px}
 <details><summary>نمایش پاسخ تشریحی</summary><ol><li>n(A)=۶+۴=۱۰.</li><li>n(B)=۴+۵=۹.</li><li>n(A∪B)=۶+۴+۵=۱۵.</li><li>P(A∩B)=۴/۲۰=۱/۵.</li></ol><p>کنترل: ۶+۴+۵+۵=۲۰.</p></details>
 </article>
 "; }
+
+  function chapterOneProbabilityWorkshop(){return `
+<section class="extra-examples" data-progress-chapter="1" style="border:2px solid #7c3aed;background:#faf5ff;padding:22px;border-radius:18px;margin:24px 0">
+<h3>کارگاه تصویری فصل اول: فضای نمونه با نمودار درختی</h3>
+<p>در احتمال، پیش از شمردن حالت‌های مطلوب باید همه حالت‌های ممکن را منظم و بدون تکرار بنویسیم. نمودار درختی برای آزمایش‌های چندمرحله‌ای مناسب است: هر شاخه یک نتیجه در یک مرحله و هر مسیر کامل، یک عضو فضای نمونه را نشان می‌دهد.</p>
+<h4>۱) دو بار پرتاب سکه</h4>
+<p>در هر پرتاب دو نتیجه ممکن داریم: شیر (ش) یا خط (خ). چون پرتاب دوم مستقل از اول است، از هر شاخه مرحله اول دو شاخه تازه بیرون می‌آید.</p>
+<figure class="lesson-visual"><svg viewBox="0 0 760 330" role="img" aria-label="نمودار درختی دو بار پرتاب سکه با چهار مسیر شیر شیر، شیر خط، خط شیر و خط خط">
+<rect x="12" y="12" width="736" height="306" rx="16" fill="#fff" stroke="#c4b5fd" stroke-width="2"/>
+<g stroke="#64748b" stroke-width="3" fill="none"><path d="M105 165 L300 85 M105 165 L300 245 M300 85 L535 45 M300 85 L535 125 M300 245 L535 205 M300 245 L535 285"/></g>
+<g fill="#ede9fe" stroke="#7c3aed" stroke-width="2"><circle cx="105" cy="165" r="31"/><circle cx="300" cy="85" r="28"/><circle cx="300" cy="245" r="28"/></g>
+<g fill="#fff" stroke="#0f766e" stroke-width="2"><rect x="525" y="27" width="150" height="36" rx="10"/><rect x="525" y="107" width="150" height="36" rx="10"/><rect x="525" y="187" width="150" height="36" rx="10"/><rect x="525" y="267" width="150" height="36" rx="10"/></g>
+<g font-family="Tahoma" font-size="20" text-anchor="middle" fill="#172554"><text x="105" y="172">شروع</text><text x="300" y="92">ش</text><text x="300" y="252">خ</text><text x="600" y="52">ش، ش</text><text x="600" y="132">ش، خ</text><text x="600" y="212">خ، ش</text><text x="600" y="292">خ، خ</text></g>
+<g font-family="Tahoma" font-size="15" fill="#475569"><text x="205" y="95">پرتاب اول: ش</text><text x="205" y="265">پرتاب اول: خ</text><text x="420" y="34">پرتاب دوم</text><text x="420" y="314">پرتاب دوم</text></g>
+</svg><figcaption>چهار مسیر کامل داریم؛ پس فضای نمونه S={ (ش،ش)، (ش،خ)، (خ،ش)، (خ،خ) } و n(S)=۴ است.</figcaption></figure>
+<h5>مثال حل‌شده ۱: احتمال دقیقاً یک بار شیر</h5>
+<ol><li>حالت‌های مطلوب را از مسیرهای نمودار جدا می‌کنیم: (ش،خ) و (خ،ش).</li><li>پس تعداد حالت‌های مطلوب ۲ و تعداد کل حالت‌ها ۴ است.</li><li>P(دقیقاً یک شیر)=۲/۴=۱/۲.</li></ol>
+<p><b>استدلال:</b> ترتیب مهم است؛ «شیر سپس خط» و «خط سپس شیر» دو نتیجه متفاوت آزمایش‌اند.</p>
+<h4>۲) پرتاب سکه و سپس انتخاب یکی از سه کارت هم‌شانس</h4>
+<p>کارت‌ها شماره‌های ۱، ۲ و ۳ دارند. فضای نمونه را به‌صورت زوج مرتب (نتیجه سکه، شماره کارت) می‌نویسیم؛ بنابراین ۲×۳=۶ حالت هم‌شانس داریم.</p>
+<figure class="lesson-visual"><svg viewBox="0 0 720 230" role="img" aria-label="درخت آزمایش پرتاب سکه و انتخاب کارت یک تا سه">
+<rect x="10" y="10" width="700" height="210" rx="14" fill="#fff" stroke="#c4b5fd" stroke-width="2"/>
+<g stroke="#64748b" stroke-width="2.5" fill="none"><path d="M80 115 L250 60 M80 115 L250 170 M250 60 L430 30 M250 60 L430 60 M250 60 L430 90 M250 170 L430 140 M250 170 L430 170 M250 170 L430 200"/></g>
+<g fill="#ede9fe" stroke="#7c3aed" stroke-width="2"><circle cx="80" cy="115" r="25"/><circle cx="250" cy="60" r="22"/><circle cx="250" cy="170" r="22"/></g>
+<g fill="#dcfce7" stroke="#15803d" stroke-width="2"><rect x="420" y="17" width="190" height="26" rx="8"/><rect x="420" y="47" width="190" height="26" rx="8"/><rect x="420" y="77" width="190" height="26" rx="8"/><rect x="420" y="127" width="190" height="26" rx="8"/><rect x="420" y="157" width="190" height="26" rx="8"/><rect x="420" y="187" width="190" height="26" rx="8"/></g>
+<g font-family="Tahoma" text-anchor="middle" fill="#172554" font-size="16"><text x="80" y="121">شروع</text><text x="250" y="66">شیر</text><text x="250" y="176">خط</text><text x="515" y="36">شیر، کارت ۱</text><text x="515" y="66">شیر، کارت ۲</text><text x="515" y="96">شیر، کارت ۳</text><text x="515" y="146">خط، کارت ۱</text><text x="515" y="176">خط، کارت ۲</text><text x="515" y="206">خط، کارت ۳</text></g>
+</svg><figcaption>هر مسیر یک زوج مرتب است؛ در نتیجه ۶ حالت هم‌شانس داریم.</figcaption></figure>
+<h5>مثال حل‌شده ۲: شیر و شماره زوج</h5>
+<p>تنها کارت زوج، کارت ۲ است. حالت مطلوب فقط (شیر،۲) است؛ پس P(شیر و کارت زوج)=۱/۶.</p>
+<h5>نکته‌های رایج</h5>
+<ul><li>در آزمایش چندمرحله‌ای، ترتیب نتیجه‌ها را حذف نکن؛ (ش،خ) با (خ،ش) متفاوت است.</li><li>هر مسیر کامل را فقط یک بار بشمار.</li><li>فرمول تعداد کل حالت‌ها به‌صورت حاصل‌ضرب فقط وقتی مستقیم به کار می‌رود که تعداد انتخاب‌های هر مرحله مشخص باشد؛ هم‌شانس بودن حالت‌های نهایی را نیز باید بررسی کرد.</li></ul>
+<h4>تمرین تصویری با پاسخ تشریحی</h4>
+<p>دو بار سکه می‌اندازیم. احتمال «حداقل یک بار خط» و احتمال «دو نتیجه یکسان» را پیدا کن.</p>
+<details><summary>نمایش پاسخ مرحله‌به‌مرحله</summary><ol><li>فضای نمونه چهار حالت ش‌ش، ش‌خ، خ‌ش و خ‌خ دارد.</li><li>حداقل یک خط: ش‌خ، خ‌ش، خ‌خ؛ بنابراین احتمال ۳/۴ است.</li><li>دو نتیجه یکسان: ش‌ش و خ‌خ؛ بنابراین احتمال ۲/۴=۱/۲ است.</li></ol><p>کنترل: تعداد حالت‌های مطلوب در هر رویداد از ۴ بیشتر نیست و احتمال‌ها بین صفر و یک‌اند.</p></details>
+<p class="lesson-end"><b>ثبت پیشرفت:</b> این کارگاه، مدل‌سازی فضای نمونه و شمارش حالت‌های هم‌شانس را به آموزش فصل اول اضافه می‌کند؛ جایگزین بازبینی نهایی کل فصل نیست.</p>
+</section>`; }
   function chapterTwoDeepDive(){ return `
 <section class="extra-examples" style="border:2px solid #0f766e;background:#f0fdfa;padding:18px;border-radius:18px;margin-top:24px">
 <h3>آموزش تکمیلی فصل دوم ــ عددهای حقیقی</h3>
@@ -886,11 +922,11 @@ function chapterSevenWorkshop(){return `
 
 function cleanedWorkshop(html,name,examFn,resource){const cleaned=html.replace(/<section class="question-bank">[\\s\\S]*?<\\/section>/g,'');return cleaned+examFn(name)+resource;}
 // وضعیت آموزشی ثبت‌شده: فصل‌های ۱ تا ۷ دارای آموزش تکمیلی‌اند؛ فصل ۸ با کارگاه مقطع مخروط، حجم و تغییر مقیاس کره تکمیل شد.
-const NINE_CONTENT_PROGRESS={1:"دارای آموزش تکمیلی",2:"دارای آموزش تکمیلی",3:"کارگاه تصویری اثبات هم‌نهشتی تکمیل شد",4:"دارای آموزش تکمیلی",5:"دارای آموزش تکمیلی",6:"دارای آموزش تکمیلی",7:"کارگاه تصویری تکمیل شد",8:"کارگاه تصویری تکمیل شد"};
+const NINE_CONTENT_PROGRESS={1:"کارگاه تصویری فضای نمونه و نمودار درختی افزوده شد؛ بازبینی نهایی باقی است",2:"دارای آموزش تکمیلی",3:"کارگاه تصویری اثبات هم‌نهشتی تکمیل شد",4:"دارای آموزش تکمیلی",5:"دارای آموزش تکمیلی",6:"دارای آموزش تکمیلی",7:"کارگاه تصویری تکمیل شد",8:"کارگاه تصویری تکمیل شد"};
 window.NINE_CONTENT_PROGRESS=NINE_CONTENT_PROGRESS;
 function deepDiveFor(name){
  const bank={
- 'فصل اول: مجموعه‌ها':chapterOneDeepDive,
+ 'فصل اول: مجموعه‌ها':()=>chapterOneDeepDive()+chapterOneProbabilityWorkshop(),
  'فصل دوم: عددهای حقیقی':chapterTwoDeepDive,
  'فصل سوم: استدلال و اثبات در هندسه':()=>chapterThreeDeepDive()+chapterThreeWorkshop(),
  'فصل چهارم: توان و ریشه':chapterFourDeepDive,
