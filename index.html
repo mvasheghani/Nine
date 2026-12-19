@@ -378,6 +378,22 @@ footer{text-align:center;color:#94a3b8;font-size:11px;margin-top:16px}
   function chapterTwoDeepDive(){ return `
 <section class="extra-examples" style="border:2px solid #0f766e;background:#f0fdfa;padding:18px;border-radius:18px;margin-top:24px">
 <h3>آموزش تکمیلی فصل دوم ــ عددهای حقیقی</h3>
+<div data-progress-chapter="2" style="border-right:5px solid #0f766e;padding:12px 16px;margin:14px 0;background:#ecfdf5;border-radius:10px">
+<h4>بازبینی دقت شکل: جایگاه درست √۲ روی محور</h4>
+<p>در محور زیر هر فاصلهٔ یک‌واحدی ۱۰۰ پیکسل است؛ بنابراین √۲≈۱٫۴۱۴ باید بین ۱ و ۲ و در فاصلهٔ حدود ۴۱ پیکسل پس از عدد ۱ قرار بگیرد. جای نقطه با تقریب تعیین می‌شود، اما مقدار دقیق همان √۲ است.</p>
+<figure class="lesson-visual"><svg viewBox="0 0 640 190" role="img" aria-label="محور با فاصله‌های مساوی و جایگاه تقریبی ریشه دو">
+<path d="M80 100H580" stroke="#334155" stroke-width="3"/><g stroke="#334155" stroke-width="2"><path d="M80 90V110M180 90V110M280 90V110M380 90V110M480 90V110M580 90V110"/></g>
+<g fill="#172554" font-size="15" text-anchor="middle"><text x="80" y="135">۰</text><text x="180" y="135">۱</text><text x="280" y="135">۲</text><text x="380" y="135">۳</text><text x="480" y="135">۴</text><text x="580" y="135">۵</text></g>
+<circle cx="221.4" cy="100" r="7" fill="#dc2626"/><path d="M221.4 93V55" stroke="#dc2626" stroke-width="2"/><text x="221.4" y="42" text-anchor="middle" fill="#b91c1c" font-size="17">√۲≈۱٫۴۱۴</text>
+<text x="320" y="166" text-anchor="middle" fill="#0f766e" font-size="14">هر فاصلهٔ بین دو عدد صحیح متوالی = ۱ واحد</text>
+<text x="320" y="185" text-anchor="middle" fill="#475569" font-size="13">نقطهٔ قرمز بین ۱ و ۲ است.</text>
+</svg><figcaption>مقیاس یکنواخت محور، جایگاه عدد را با تقریب ۱٫۴۱۴ نشان می‌دهد.</figcaption></figure>
+<h4>مثال تکمیلی: تعیین بازهٔ ریشه با مربع‌کردن</h4>
+<p>برای تعیین جای √۷، مربع دو عدد نزدیک را مقایسه می‌کنیم: ۲٫۶²=۶٫۷۶ و ۲٫۷²=۷٫۲۹. چون ۶٫۷۶&lt;۷&lt;۷٫۲۹ و هر سه عدد نامنفی‌اند، نتیجه می‌گیریم ۲٫۶&lt;√۷&lt;۲٫۷. این روش بازه را ثابت می‌کند، نه فقط حدس می‌زند.</p>
+<h4>تمرین تصویری و پاسخ تشریحی</h4>
+<p>عدد √۵ بین کدام دو عدد صحیح قرار دارد؟ جای تقریبی آن را روی همین محور مشخص کن.</p>
+<details><summary>نمایش پاسخ تشریحی</summary><p>چون ۲²=۴&lt;۵&lt;۹=۳²، پس ۲&lt;√۵&lt;۳. همچنین ۲٫۲²=۴٫۸۴ و ۲٫۳²=۵٫۲۹؛ بنابراین ۲٫۲&lt;√۵&lt;۲٫۳ و نقطهٔ تقریبی نزدیک ۲٫۲۴ است.</p></details>
+<p><b>نکتهٔ خطایابی:</b> فاصلهٔ واحدهای محور باید برابر باشد؛ در غیر این صورت محل تقریبی ریشه قابل اعتماد نیست.</p></div>
 <p>در این فصل باید بتوانی عددهای گویا و گنگ را از هم تشخیص بدهی، جایگاهشان را روی محور توضیح بدهی، فاصله را با قدر مطلق محاسبه کنی و مقدار تقریبی ریشه‌ها را با استدلال به دست بیاوری. نکته اصلی این است که «تقریب» را با «مقدار دقیق» اشتباه نگیری.</p>
 
 <article class="example-card">
@@ -403,11 +419,11 @@ footer{text-align:center;color:#94a3b8;font-size:11px;margin-top:16px}
 <path d="M35 105 H585 M575 96 L585 105 L575 114" stroke="#334155" stroke-width="3" fill="none"/>
 <g stroke="#334155" stroke-width="2"><path d="M70 95 V115 M170 95 V115 M270 95 V115 M370 95 V115 M470 95 V115 M570 95 V115"/></g>
 <g fill="#172554" font-size="16" text-anchor="middle"><text x="70" y="139">۰</text><text x="170" y="139">۱</text><text x="270" y="139">۲</text><text x="370" y="139">۳</text><text x="470" y="139">۴</text><text x="570" y="139">۵</text></g>
-<circle cx="311" cy="105" r="7" fill="#dc2626"/><path d="M311 97 L311 48" stroke="#dc2626" stroke-width="2"/><text x="311" y="35" fill="#b91c1c" font-size="17" text-anchor="middle">√۲≈۱٫۴۱۴</text>
+<circle cx="211.4" cy="105" r="7" fill="#dc2626"/><path d="M211.4 97 L211.4 48" stroke="#dc2626" stroke-width="2"/><text x="211.4" y="35" fill="#b91c1c" font-size="17" text-anchor="middle">√۲≈۱٫۴۱۴</text>
 <circle cx="270" cy="105" r="6" fill="#2563eb"/><path d="M270 112 L270 165" stroke="#2563eb" stroke-width="2"/><text x="270" y="186" fill="#1d4ed8" font-size="15" text-anchor="middle">۲</text>
 <text x="500" y="30" fill="#475569" font-size="14" text-anchor="middle">حرکت به راست: عدد بزرگ‌تر</text></svg><figcaption>√۲ بین ۱ و ۲ قرار دارد؛ جای دقیق آن با تقریب مشخص می‌شود.</figcaption></figure>
 <h5>مثال پیشرفته ۳: چرا √۲ گنگ است؟</h5>
-<p>اگر √۲ گویا بود، می‌شد آن را به صورت کسر ساده‌شده a/b نوشت. از a²=۲b² نتیجه می‌شد a² زوج و بنابراین a زوج است؛ پس a=۲k. با جای‌گذاری، ۴k²=۲b² و در نتیجه b²=۲k²، پس b نیز زوج می‌شد. اما این با ساده‌شده بودن کسر a/b تناقض دارد؛ بنابراین √۲ گویاست؟ خیر، این تناقض نشان می‌دهد √۲ گنگ است.</p>
+<p>اگر √۲ گویا بود، می‌شد آن را به صورت کسر ساده‌شده a/b نوشت. از a²=۲b² نتیجه می‌شد a² زوج و بنابراین a زوج است؛ پس a=۲k. با جای‌گذاری، ۴k²=۲b² و در نتیجه b²=۲k²، پس b نیز زوج می‌شد. اما این با ساده‌شده بودن کسر a/b تناقض دارد؛ پس فرضِ گویا بودن به تناقض رسید: صورت و مخرج هر دو زوج شدند، در حالی که کسر را در ساده‌ترین شکل فرض کرده بودیم. بنابراین √۲ عددی گنگ است.</p>
 <h5>مثال پیشرفته ۴: قرار دادن عدد گنگ بین دو کسر</h5>
 <p>چون ۱٫۴²=۱٫۹۶ و ۱٫۵²=۲٫۲۵ و ۱٫۹۶&lt;۲&lt;۲٫۲۵، داریم ۱٫۴&lt;√۲&lt;۱٫۵. پس √۲ نه برابر ۱٫۴ است و نه ۱٫۵؛ فقط بین آن‌ها قرار دارد.</p>
 </article>
