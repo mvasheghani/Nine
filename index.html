@@ -966,7 +966,7 @@ function chapterSevenWorkshop(){return `
 
 function cleanedWorkshop(html,name,examFn,resource){const cleaned=html.replace(/<section class="question-bank">[\\s\\S]*?<\\/section>/g,'');return cleaned+examFn(name)+resource;}
 // وضعیت آموزشی ثبت‌شده: فصل‌های ۱ تا ۷ دارای آموزش تکمیلی‌اند؛ فصل ۸ با کارگاه مقطع مخروط، حجم و تغییر مقیاس کره تکمیل شد.
-const NINE_CONTENT_PROGRESS={1:"کارگاه تصویری فضای نمونه و نمودار درختی افزوده شد؛ بازبینی نهایی باقی است",2:"دارای آموزش تکمیلی",3:"کارگاه تصویری اثبات هم‌نهشتی تکمیل شد",4:"دارای آموزش تکمیلی",5:"دارای آموزش تکمیلی",6:"دارای آموزش تکمیلی",7:"کارگاه تصویری تکمیل شد",8:"کارگاه تصویری تکمیل شد"};
+const NINE_CONTENT_PROGRESS={1:"کارگاه تصویری فضای نمونه و نمودار درختی افزوده شد؛ بازبینی نهایی باقی است",2:"دارای آموزش تکمیلی",3:"کارگاه تصویری اثبات هم‌نهشتی تکمیل شد",4:"دارای آموزش تکمیلی",5:"مدل مساحت بسط و کارگاه سه اتحاد مربع مجموع، مربع تفاضل و مزدوج افزوده شد؛ بازبینی کل فصل باقی است",6:"دارای آموزش تکمیلی",7:"کارگاه تصویری تکمیل شد",8:"کارگاه تصویری تکمیل شد"};
 window.NINE_CONTENT_PROGRESS=NINE_CONTENT_PROGRESS;
 function deepDiveFor(name){
  const bank={
@@ -1071,11 +1071,52 @@ function chapterFiveWorkshop(){return `
 <p class="lesson-end"><b>معیار تسلط:</b> بتوانی هم بسط را از روی مدل مساحت توضیح بدهی، هم تجزیه را با یافتن عامل مشترک انجام دهی و در پایان پاسخ را کنترل کنی.</p>
 </section>`;}
 
+
+function chapterFiveIdentityWorkshop(){return `
+<section class="extra-examples" data-progress-chapter="5" style="border:2px solid #7c3aed;background:#faf5ff;padding:22px;border-radius:18px;margin:24px 0">
+<h3>کارگاه تصویری تکمیلی فصل پنجم: سه اتحاد مهم و دلیل هندسی آن‌ها</h3>
+<p>اتحاد، برابری‌ای است که برای همه مقدارهای مجاز متغیرها درست می‌ماند. به‌جای حفظ بی‌دلیل فرمول، هر اتحاد را با مساحت شکل و سپس با محاسبه کنترل می‌کنیم.</p>
+<h4>۱) مربع مجموع: (a+b)²=a²+2ab+b²</h4>
+<p>مربع بزرگی با ضلع a+b را به یک مربع a×a، یک مربع b×b و دو مستطیل a×b تقسیم کن. مجموع مساحت چهار قسمت، مساحت کل است.</p>
+<figure class="lesson-visual"><svg viewBox="0 0 720 390" role="img" aria-label="مدل مساحت اتحاد مربع مجموع">
+<rect x="150" y="55" width="360" height="270" fill="#fff" stroke="#172554" stroke-width="4"/>
+<rect x="150" y="55" width="240" height="180" fill="#bfdbfe" stroke="#2563eb" stroke-width="2"/>
+<rect x="390" y="55" width="120" height="180" fill="#fde68a" stroke="#b45309" stroke-width="2"/>
+<rect x="150" y="235" width="240" height="90" fill="#bbf7d0" stroke="#15803d" stroke-width="2"/>
+<rect x="390" y="235" width="120" height="90" fill="#fecaca" stroke="#b91c1c" stroke-width="2"/>
+<g font-family="Tahoma" font-size="21" text-anchor="middle" fill="#172554"><text x="270" y="145">a²</text><text x="450" y="145">ab</text><text x="270" y="285">ab</text><text x="450" y="285">b²</text><text x="270" y="42">a</text><text x="450" y="42">b</text><text x="130" y="150">a</text><text x="130" y="285">b</text><text x="330" y="360">ضلع کل: a+b</text></g>
+</svg><figcaption>دو مستطیل میانی هرکدام مساحت ab دارند؛ پس مجموع مساحت‌ها a²+ab+ab+b² است.</figcaption></figure>
+<div class="worked-steps"><p><b>گام ۱:</b> مساحت کل مربع: (a+b)(a+b).</p><p><b>گام ۲:</b> مساحت چهار قسمت: a²، ab، ab و b².</p><p><b>گام ۳:</b> جمع: a²+2ab+b².</p></div>
+<h4>۲) مربع تفاضل: (a−b)²=a²−2ab+b²</h4>
+<p>برای a≥b، از مربع ضلع a، دو نوار با مساحت ab کم می‌کنیم. مربع کوچک b×b در محل اشتراک دو نوار دوبار کم شده است؛ بنابراین یک بار آن را برمی‌گردانیم. حاصل a²−ab−ab+b² است.</p>
+<figure class="lesson-visual"><svg viewBox="0 0 700 330" role="img" aria-label="مدل مساحت مربع تفاضل با بازگرداندن مربع کوچک">
+<rect x="150" y="35" width="250" height="250" fill="#bfdbfe" stroke="#172554" stroke-width="3"/>
+<rect x="300" y="35" width="100" height="150" fill="#fecaca" stroke="#b91c1c" stroke-width="2"/>
+<rect x="150" y="185" width="250" height="100" fill="#fecaca" stroke="#b91c1c" stroke-width="2"/>
+<rect x="300" y="185" width="100" height="100" fill="#bbf7d0" stroke="#15803d" stroke-width="2"/>
+<g font-family="Tahoma" font-size="19" text-anchor="middle" fill="#172554"><text x="225" y="145">a² − 2ab</text><text x="350" y="120">نوار b</text><text x="260" y="245">نوار b</text><text x="350" y="242">+b²</text><text x="275" y="22">a</text><text x="420" y="165">a</text><text x="350" y="310">مربع سبز: b²</text></g>
+</svg><figcaption>دو نوار قرمز هرکدام ab هستند؛ مربع سبز b² به دلیل هم‌پوشانی، یک بار به عبارت برگردانده می‌شود.</figcaption></figure>
+<h4>مثال حل‌شده ۱: محاسبه سریع</h4>
+<p>عبارت ۱۰۲² را بدون ضرب طولانی محاسبه کن.</p>
+<ol><li>۱۰۲=۱۰۰+۲؛ پس از مربع مجموع استفاده می‌کنیم.</li><li>۱۰۰²+۲×۱۰۰×۲+۲²=۱۰۰۰۰+۴۰۰+۴.</li><li>نتیجه ۱۰۴۰۴ است.</li></ol>
+<h4>مثال حل‌شده ۲: تشخیص اتحاد و تجزیه</h4>
+<p>عبارت x²−۱۴x+۴۹ را به صورت مربع یک دوجمله‌ای بنویس.</p>
+<ol><li>x² مربع x و ۴۹ مربع ۷ است.</li><li>جمله میانی برابر −۲×x×۷ است.</li><li>پس x²−۱۴x+۴۹=(x−۷)². با بسط سمت راست، عبارت اولیه به دست می‌آید.</li></ol>
+<h4>۳) اتحاد مزدوج: (a+b)(a−b)=a²−b²</h4>
+<p>در ضرب مزدوج‌ها، جمله‌های میانی +ab و −ab همدیگر را خنثی می‌کنند.</p>
+<figure class="lesson-visual"><svg viewBox="0 0 680 150" role="img" aria-label="نمایش حذف جمله‌های میانی در اتحاد مزدوج"><rect x="20" y="25" width="640" height="100" rx="14" fill="#fff" stroke="#64748b" stroke-width="2"/><g font-family="Tahoma" font-size="24" text-anchor="middle" fill="#172554"><text x="340" y="65">(a+b)(a−b)</text><text x="340" y="105">= a² − ab + ab − b² = a² − b²</text></g></svg><figcaption>دو جمله میانی برابر و با علامت مخالف‌اند؛ جمع آن‌ها صفر می‌شود.</figcaption></figure>
+<h4>تمرین تصویری و پاسخ تشریحی</h4>
+<p>با اتحاد مناسب، ۹۸×۱۰۲ را حساب کن. دو عدد را به صورت (۱۰۰−۲) و (۱۰۰+۲) بنویس.</p>
+<details><summary>نمایش پاسخ مرحله‌به‌مرحله</summary><p>این دو عدد مزدوج‌اند: (۱۰۰−۲)(۱۰۰+۲)=۱۰۰²−۲²=۱۰۰۰۰−۴=۹۹۹۶.</p></details>
+<h4>خطاهای رایج</h4><ul><li>(a+b)² برابر a²+b² نیست؛ جمله ۲ab را فراموش نکن.</li><li>در مربع تفاضل، علامت جمله میانی منفی است اما جمله آخر b² مثبت می‌ماند.</li><li>اتحاد مزدوج فقط وقتی درست به کار می‌رود که دو پرانتز جمله‌های یکسان و علامت میانی مخالف داشته باشند.</li></ul>
+<p class="lesson-end"><b>معیار تسلط:</b> بتوانی هر اتحاد را تشخیص دهی، دلیل مساحتی آن را توضیح دهی و با بسط یا جای‌گذاری عددی پاسخ را کنترل کنی.</p>
+</section>`;}
+
 function showLesson(chapter){
   levelStep.classList.add('hidden');lessonStep.classList.remove('hidden');
   const selected=chapter==='همه فصل‌ها'?Object.entries(lessonData):[[chapter,lessonData[chapter]||[]]];
   lessonHeading.textContent=chapter==='همه فصل‌ها'?'مرور جامع هر ۸ فصل ریاضی نهم':chapter;
-  lessonContent.innerHTML=selected.map(([name,blocks])=>'<h2 style="margin-top:24px">'+name+'</h2>'+diagramFor(name)+chapterAnimation(name)+chapterLab(name,Object.keys(lessonData).indexOf(name))+chapterExamples(name)+deepDiveFor(name)+(name==='فصل پنجم: عبارت‌های جبری'?chapterFiveWorkshop():'')+blocks.map(([title,body])=>'<article class="lesson-card"><h3>'+title+'</h3><p>'+body+'</p></article>').join('')).join('')+'<div class="lesson-end">پیشنهاد مطالعه: پس از هر بخش، شکل را در دفترت دوباره رسم کن، نکته‌های اصلی را با زبان خودت توضیح بده و یک مثال مشابه حل کن.</div>';
+  lessonContent.innerHTML=selected.map(([name,blocks])=>'<h2 style="margin-top:24px">'+name+'</h2>'+diagramFor(name)+chapterAnimation(name)+chapterLab(name,Object.keys(lessonData).indexOf(name))+chapterExamples(name)+deepDiveFor(name)+(name==='فصل پنجم: عبارت‌های جبری'?chapterFiveWorkshop()+chapterFiveIdentityWorkshop():'')+blocks.map(([title,body])=>'<article class="lesson-card"><h3>'+title+'</h3><p>'+body+'</p></article>').join('')).join('')+'<div class="lesson-end">پیشنهاد مطالعه: پس از هر بخش، شکل را در دفترت دوباره رسم کن، نکته‌های اصلی را با زبان خودت توضیح بده و یک مثال مشابه حل کن.</div>';
 
   setupLabs(); }
  document.getElementById('lessonBack').addEventListener('click',()=>{lessonStep.classList.add('hidden');timeStep.classList.remove('hidden');profile.stage='start';localStorage.setItem(key,JSON.stringify(profile));});
