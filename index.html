@@ -375,6 +375,48 @@ footer{text-align:center;color:#94a3b8;font-size:11px;margin-top:16px}
 <details><summary>نمایش پاسخ مرحله‌به‌مرحله</summary><ol><li>فضای نمونه چهار حالت ش‌ش، ش‌خ، خ‌ش و خ‌خ دارد.</li><li>حداقل یک خط: ش‌خ، خ‌ش، خ‌خ؛ بنابراین احتمال ۳/۴ است.</li><li>دو نتیجه یکسان: ش‌ش و خ‌خ؛ بنابراین احتمال ۲/۴=۱/۲ است.</li></ol><p>کنترل: تعداد حالت‌های مطلوب در هر رویداد از ۴ بیشتر نیست و احتمال‌ها بین صفر و یک‌اند.</p></details>
 <p class="lesson-end"><b>ثبت پیشرفت:</b> این کارگاه، مدل‌سازی فضای نمونه و شمارش حالت‌های هم‌شانس را به آموزش فصل اول اضافه می‌کند؛ جایگزین بازبینی نهایی کل فصل نیست.</p>
 </section>`; }
+
+function chapterOneSubsetWorkshop(){return \`
+<section class="extra-examples" data-progress-chapter="1" style="border:2px solid #0f766e;background:#f0fdfa;padding:22px;border-radius:18px;margin:24px 0">
+<h3>کارگاه تصویری تکمیلی فصل اول: چرا یک مجموعهٔ n عضوی، ۲ به توان n زیرمجموعه دارد؟</h3>
+<p>برای ساختن هر زیرمجموعه از A={a,b,c}، دربارهٔ هر عضو فقط دو انتخاب داریم: آن را وارد زیرمجموعه کنیم یا نکنیم. این تصمیم را برای a، سپس b و در پایان c می‌گیریم. هر مسیر کامل در درخت، دقیقاً یک زیرمجموعه می‌سازد.</p>
+<figure class="lesson-visual"><svg viewBox="0 0 820 430" role="img" aria-label="درخت تصمیم ساخت هشت زیرمجموعه مجموعه سه عضوی">
+<rect x="8" y="8" width="804" height="414" rx="16" fill="#fff" stroke="#99f6e4" stroke-width="2"/>
+<g stroke="#64748b" stroke-width="2.2" fill="none">
+<path d="M410 48L210 125 M410 48L610 125 M210 125L105 218 M210 125L315 218 M610 125L505 218 M610 125L715 218"/>
+<path d="M105 218L52 315 M105 218L158 315 M315 218L262 315 M315 218L368 315 M505 218L462 315 M505 218L568 315 M715 218L672 315 M715 218L778 315"/>
+</g>
+<g fill="#dbeafe" stroke="#2563eb" stroke-width="2"><circle cx="410" cy="48" r="20"/><circle cx="210" cy="125" r="18"/><circle cx="610" cy="125" r="18"/><circle cx="105" cy="218" r="15"/><circle cx="315" cy="218" r="15"/><circle cx="505" cy="218" r="15"/><circle cx="715" cy="218" r="15"/></g>
+<g fill="#dcfce7" stroke="#15803d" stroke-width="2">
+<rect x="17" y="315" width="70" height="43" rx="8"/><rect x="123" y="315" width="70" height="43" rx="8"/><rect x="227" y="315" width="70" height="43" rx="8"/><rect x="333" y="315" width="70" height="43" rx="8"/>
+<rect x="427" y="315" width="70" height="43" rx="8"/><rect x="533" y="315" width="70" height="43" rx="8"/><rect x="637" y="315" width="70" height="43" rx="8"/><rect x="743" y="315" width="70" height="43" rx="8"/>
+</g>
+<g font-family="Tahoma" fill="#172554" text-anchor="middle">
+<text x="410" y="54" font-size="16">شروع</text><text x="210" y="131" font-size="15">a</text><text x="610" y="131" font-size="15">a</text>
+<text x="105" y="224" font-size="13">b</text><text x="315" y="224" font-size="13">b</text><text x="505" y="224" font-size="13">b</text><text x="715" y="224" font-size="13">b</text>
+<text x="52" y="342" font-size="12">∅</text><text x="158" y="342" font-size="12">{c}</text><text x="262" y="342" font-size="12">{b}</text><text x="368" y="342" font-size="12">{b,c}</text>
+<text x="462" y="342" font-size="12">{a}</text><text x="568" y="342" font-size="12">{a,c}</text><text x="672" y="342" font-size="12">{a,b}</text><text x="778" y="342" font-size="11">{a,b,c}</text>
+<text x="410" y="390" font-size="15" fill="#0f766e">هر برگ = یک زیرمجموعه؛ ۲ × ۲ × ۲ = ۸ برگ</text>
+</g>
+<g font-family="Tahoma" font-size="12" fill="#475569"><text x="290" y="78">a انتخاب می‌شود</text><text x="505" y="78">a انتخاب نمی‌شود</text><text x="125" y="169">b انتخاب نمی‌شود</text><text x="235" y="169">b انتخاب می‌شود</text><text x="525" y="169">b انتخاب نمی‌شود</text><text x="635" y="169">b انتخاب می‌شود</text><text x="30" y="292">c: نه / بله</text><text x="220" y="292">c: نه / بله</text><text x="430" y="292">c: نه / بله</text><text x="640" y="292">c: نه / بله</text></g>
+</svg><figcaption>در هر سطح یک عضو بررسی می‌شود. در پایان، هشت برگ متفاوت داریم و هیچ زیرمجموعه‌ای جا نمی‌ماند.</figcaption></figure>
+<h4>مثال حل‌شدهٔ ۱: زیرمجموعه‌های دقیقاً دو عضوی</h4>
+<p>اگر A={۱،۲،۳،۴} باشد، جفت‌ها را بدون دوباره‌شماری می‌سازیم: با ۱ سه جفت {۱،۲}، {۱،۳} و {۱،۴}؛ با ۲ دو جفت تازه {۲،۳} و {۲،۴}؛ و در پایان {۳،۴}. پس دقیقاً شش زیرمجموعهٔ دو عضوی داریم. {۱،۲} و {۲،۱} یکی هستند، چون ترتیب اعضا در مجموعه مهم نیست.</p>
+<h4>مثال حل‌شدهٔ ۲: زیرمجموعه‌هایی که عضو مشخصی دارند</h4>
+<p>اگر A={a,b,c,d,e} باشد و a حتماً در زیرمجموعه حضور داشته باشد، انتخاب a از قبل قطعی است. برای هر یک از چهار عضو دیگر دو انتخاب داریم؛ بنابراین تعداد زیرمجموعه‌های مطلوب ۲×۲×۲×۲=۱۶ است. افزودن a به هر زیرمجموعهٔ {b,c,d,e} یک‌به‌یک با زیرمجموعه‌های مطلوب متناظر است.</p>
+<h4>تمرین تصویری</h4>
+<p>B={۲،۴،۶،۸}. الف) تعداد کل زیرمجموعه‌ها؟ ب) چند زیرمجموعه شامل ۲ هستند؟ پ) همه زیرمجموعه‌های دو عضوی را بنویس.</p>
+<figure class="lesson-visual"><svg viewBox="0 0 680 150" role="img" aria-label="چهار عضو مجموعه دو چهار شش هشت">
+<rect x="12" y="12" width="656" height="126" rx="14" fill="#fff" stroke="#99f6e4" stroke-width="2"/>
+<g fill="#dbeafe" stroke="#2563eb" stroke-width="2"><rect x="55" y="42" width="110" height="62" rx="12"/><rect x="205" y="42" width="110" height="62" rx="12"/><rect x="355" y="42" width="110" height="62" rx="12"/><rect x="505" y="42" width="110" height="62" rx="12"/></g>
+<g font-family="Tahoma" font-size="25" fill="#172554" text-anchor="middle"><text x="110" y="82">۲</text><text x="260" y="82">۴</text><text x="410" y="82">۶</text><text x="560" y="82">۸</text></g>
+<text x="340" y="128" font-size="13" fill="#0f766e" text-anchor="middle">برای هر عضو: انتخاب شود یا نشود؟</text></svg><figcaption>چهار عضو، چهار تصمیم دودویی و در نتیجه ۲⁴ حالت زیرمجموعه.</figcaption></figure>
+<details><summary>نمایش پاسخ تشریحی تمرین</summary><ol><li>۲⁴=۱۶ زیرمجموعه.</li><li>عدد ۲ ثابت است و سه عضو دیگر دو انتخاب دارند؛ پس ۲³=۸.</li><li>{۲،۴}، {۲،۶}، {۲،۸}، {۴،۶}، {۴،۸} و {۶،۸}؛ در مجموع ۶ مورد.</li></ol></details>
+<h4>خطاهای رایج</h4>
+<ul><li>خود مجموعه و مجموعهٔ تهی را فراموش نکن؛ هر دو زیرمجموعه‌اند.</li><li>ترتیب اعضا را متفاوت حساب نکن.</li><li>اگر یک عضو باید حتماً حضور داشته باشد، برای آن عضو دو انتخاب نداریم.</li><li>۲ⁿ تعداد همه زیرمجموعه‌هاست، نه تعداد زیرمجموعه‌های دقیقاً دو عضوی.</li></ul>
+<p class="lesson-end"><b>ثبت پیشرفت:</b> درخت تصمیم، دو مثال استدلالی و تمرین تصویری برای مفهوم زیرمجموعه افزوده شد؛ بازبینی نهایی کل فصل همچنان لازم است.</p>
+</section>\`;}
+
   function chapterTwoDeepDive(){ return `
 <section class="extra-examples" style="border:2px solid #0f766e;background:#f0fdfa;padding:18px;border-radius:18px;margin-top:24px">
 <h3>آموزش تکمیلی فصل دوم ــ عددهای حقیقی</h3>
@@ -1027,11 +1069,11 @@ function chapterSevenWorkshop(){return `
 
 function cleanedWorkshop(html,name,examFn,resource){const cleaned=html.replace(/<section class="question-bank">[\\s\\S]*?<\\/section>/g,'');return cleaned+examFn(name)+resource;}
 // وضعیت آموزشی ثبت‌شده: فصل ۸ علاوه بر کارگاه حجم و تغییر مقیاس، آموزش مساحت جانبی و کل مخروط را نیز دارد؛ بازبینی جامع همه فصل‌ها باقی است.
-const NINE_CONTENT_PROGRESS={1:"کارگاه تصویری فضای نمونه و نمودار درختی افزوده شد؛ بازبینی نهایی باقی است",2:"دارای آموزش تکمیلی",3:"کارگاه تصویری اثبات هم‌نهشتی تکمیل شد",4:"کارگاه قوانین ضرب و تقسیم رادیکال‌ها با شرط دامنه و تمرین تصویری افزوده شد؛ بازبینی نهایی باقی است",5:"مدل مساحت بسط و کارگاه سه اتحاد مربع مجموع، مربع تفاضل و مزدوج افزوده شد؛ بازبینی کل فصل باقی است",6:"کارگاه شیب و نقطهٔ اشتراک به‌علاوهٔ آموزش تصویری روش‌های حذفی و جای‌گذاری؛ بازبینی نهایی باقی است",7:"کارگاه تصویری تکمیل شد",8:"کارگاه مقطع مخروط، تغییر مقیاس کره و مساحت جانبی و کل مخروط؛ بازبینی نهایی باقی است"};
+const NINE_CONTENT_PROGRESS={1:"کارگاه فضای نمونه و نمودار درختی؛ کارگاه شمارش زیرمجموعه‌ها با درخت تصمیم، دو مثال و تمرین تصویری افزوده شد؛ بازبینی نهایی باقی است",2:"دارای آموزش تکمیلی",3:"کارگاه تصویری اثبات هم‌نهشتی تکمیل شد",4:"کارگاه قوانین ضرب و تقسیم رادیکال‌ها با شرط دامنه و تمرین تصویری افزوده شد؛ بازبینی نهایی باقی است",5:"مدل مساحت بسط و کارگاه سه اتحاد مربع مجموع، مربع تفاضل و مزدوج افزوده شد؛ بازبینی کل فصل باقی است",6:"کارگاه شیب و نقطهٔ اشتراک به‌علاوهٔ آموزش تصویری روش‌های حذفی و جای‌گذاری؛ بازبینی نهایی باقی است",7:"کارگاه تصویری تکمیل شد",8:"کارگاه مقطع مخروط، تغییر مقیاس کره و مساحت جانبی و کل مخروط؛ بازبینی نهایی باقی است"};
 window.NINE_CONTENT_PROGRESS=NINE_CONTENT_PROGRESS;
 function deepDiveFor(name){
  const bank={
- 'فصل اول: مجموعه‌ها':()=>chapterOneDeepDive()+chapterOneProbabilityWorkshop(),
+ 'فصل اول: مجموعه‌ها':()=>chapterOneDeepDive()+chapterOneProbabilityWorkshop()+chapterOneSubsetWorkshop(),
  'فصل دوم: عددهای حقیقی':chapterTwoDeepDive,
  'فصل سوم: استدلال و اثبات در هندسه':()=>chapterThreeDeepDive()+chapterThreeWorkshop(),
  'فصل چهارم: توان و ریشه':chapterFourDeepDive,
