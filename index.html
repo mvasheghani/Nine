@@ -598,13 +598,13 @@ function chapterThreeWorkshop(){return `
 <figure class="lesson-visual"><svg viewBox="0 0 760 390" role="img" aria-label="مثلث متساوی الساقین ABC با AB برابر AC و نیمساز AD">
 <path d="M380 48 L145 320 L615 320 Z" fill="#dbeafe" stroke="#1d4ed8" stroke-width="4"/>
 <path d="M380 48 L380 320" stroke="#dc2626" stroke-width="4"/>
-<path d="M368 305 L380 305 L380 317" fill="none" stroke="#0f766e" stroke-width="3"/>
+
 <path d="M255 184 L269 195 M491 184 L505 195" stroke="#b45309" stroke-width="5" stroke-linecap="round"/>
 <path d="M354 78 L366 89 M394 89 L406 78" stroke="#7c3aed" stroke-width="3"/>
-<g font-size="24" fill="#172554" font-family="Tahoma"><text x="365" y="32">A</text><text x="112" y="350">B</text><text x="625" y="350">C</text><text x="394" y="345">D</text><text x="215" y="170">AB = AC</text><text x="397" y="190" fill="#b91c1c">AD</text><text x="275" y="100" font-size="19">زاویه‌های برابر</text><text x="390" y="285" font-size="18" fill="#0f766e">۹۰°</text></g>
+<g font-size="24" fill="#172554" font-family="Tahoma"><text x="365" y="32">A</text><text x="112" y="350">B</text><text x="625" y="350">C</text><text x="394" y="345">D</text><text x="215" y="170">AB = AC</text><text x="397" y="190" fill="#b91c1c">AD</text><text x="275" y="100" font-size="19">زاویه‌های برابر</text></g>
 <path d="M360 83 Q380 105 400 83" fill="none" stroke="#7c3aed" stroke-width="3"/>
 <path d="M360 83 Q340 105 330 124" fill="none" stroke="#7c3aed" stroke-width="3"/>
-</svg><figcaption>فرض‌ها: AB=AC و AD نیمساز زاویه A است. نتیجه‌های مورد انتظار: BD=DC و AD بر BC عمود است. علامت زاویه قائمه در شکل، نتیجه اثبات است و نباید از ابتدا فرض شود.</figcaption></figure>
+</svg><figcaption>در شکل آغاز اثبات فقط فرض‌ها (AB=AC و نیمساز بودن AD) مشخص شده‌اند؛ عمود بودن AD بر BC هنوز نتیجه‌ای است که باید ثابت شود، نه دادهٔ مسئله.</figcaption></figure>
 <h4>۲) اثبات مرحله‌به‌مرحله</h4>
 <ol>
 <li><b>انتخاب مثلث‌ها:</b> مثلث‌های ABD و ACD را مقایسه می‌کنیم؛ چون ضلع AD در هر دو حضور دارد.</li>
@@ -614,6 +614,20 @@ function chapterThreeWorkshop(){return `
 <li><b>نتیجه هم‌نهشتی:</b> دو مثلث به حالت ضلع ـ زاویه ـ ضلع هم‌نهشت‌اند.</li>
 <li><b>نتیجه‌های متناظر:</b> BD=DC و زاویه ADB با زاویه ADC برابرند. این دو زاویه مجاور روی خط BC مکمل‌اند؛ پس هر کدام ۹۰ درجه است و AD عمود بر BC می‌شود.</li>
 </ol>
+<h4>نمایش شکل پس از پایان اثبات</h4>
+<p>اکنون که هم‌نهشتی دو مثلث ثابت شد، می‌توانیم نتیجه‌ها را روی شکل علامت بزنیم: دو نیمهٔ قاعده برابرند و زاویهٔ بین AD و BC قائمه است. این علامت‌ها در شکل زیر «نتیجه» هستند، نه فرض اولیه.</p>
+<figure class="lesson-visual"><svg viewBox="0 0 760 340" role="img" aria-label="نتیجه اثبات: نیمساز در مثلث متساوی الساقین، قاعده را نصف و بر آن عمود می‌کند">
+<path d="M380 45 L145 300 L615 300 Z" fill="#eff6ff" stroke="#1d4ed8" stroke-width="4"/>
+<path d="M380 45 L380 300" stroke="#dc2626" stroke-width="4"/>
+<path d="M365 300 L365 285 L380 285" fill="none" stroke="#0f766e" stroke-width="4"/>
+<path d="M250 175 L265 185 M495 175 L510 185" stroke="#b45309" stroke-width="5" stroke-linecap="round"/>
+<path d="M370 173 L385 173 M370 190 L385 190" stroke="#7c3aed" stroke-width="4" stroke-linecap="round"/>
+<path d="M250 310 L265 310 M495 310 L510 310" stroke="#0f766e" stroke-width="4" stroke-linecap="round"/>
+<g font-family="Tahoma" font-size="22" fill="#172554">
+<text x="365" y="30">A</text><text x="112" y="328">B</text><text x="625" y="328">C</text><text x="394" y="328">D</text>
+<text x="405" y="165" fill="#b91c1c">AD</text><text x="395" y="278" fill="#0f766e" font-size="17">۹۰°</text>
+<text x="245" y="145" fill="#7c2d12" font-size="17">AB=AC</text><text x="270" y="325" fill="#0f766e" font-size="17">BD=DC</text>
+</g></svg><figcaption>پس از اثبات: علامت زاویهٔ قائمه و برابری BD و DC به شکل افزوده شده‌اند؛ خط AD هم‌زمان نیمساز، میانه و ارتفاع است.</figcaption></figure>
 <figure class="lesson-visual"><svg viewBox="0 0 760 205" role="img" aria-label="زنجیره منطقی اثبات هم نهشتی">
 <g font-family="Tahoma" text-anchor="middle" fill="#172554" font-size="19">
 <rect x="12" y="28" width="170" height="112" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="97" y="63">سه برابری</text><text x="97" y="95">دو ضلع و</text><text x="97" y="121">زاویه بین آن‌ها</text>
@@ -1069,7 +1083,7 @@ function chapterSevenWorkshop(){return `
 
 function cleanedWorkshop(html,name,examFn,resource){const cleaned=html.replace(/<section class="question-bank">[\\s\\S]*?<\\/section>/g,'');return cleaned+examFn(name)+resource;}
 // وضعیت آموزشی ثبت‌شده: فصل ۸ علاوه بر کارگاه حجم و تغییر مقیاس، آموزش مساحت جانبی و کل مخروط را نیز دارد؛ بازبینی جامع همه فصل‌ها باقی است.
-const NINE_CONTENT_PROGRESS={1:"کارگاه فضای نمونه و نمودار درختی؛ کارگاه شمارش زیرمجموعه‌ها با درخت تصمیم، دو مثال و تمرین تصویری افزوده شد؛ بازبینی نهایی باقی است",2:"دارای آموزش تکمیلی",3:"کارگاه تصویری اثبات هم‌نهشتی تکمیل شد",4:"کارگاه قوانین ضرب و تقسیم رادیکال‌ها با شرط دامنه و تمرین تصویری افزوده شد؛ بازبینی نهایی باقی است",5:"مدل مساحت بسط و کارگاه سه اتحاد مربع مجموع، مربع تفاضل و مزدوج افزوده شد؛ بازبینی کل فصل باقی است",6:"کارگاه شیب و نقطهٔ اشتراک به‌علاوهٔ آموزش تصویری روش‌های حذفی و جای‌گذاری؛ بازبینی نهایی باقی است",7:"کارگاه تصویری تکمیل شد",8:"کارگاه مقطع مخروط، تغییر مقیاس کره و مساحت جانبی و کل مخروط؛ بازبینی نهایی باقی است"};
+const NINE_CONTENT_PROGRESS={1:"کارگاه فضای نمونه و نمودار درختی؛ کارگاه شمارش زیرمجموعه‌ها با درخت تصمیم، دو مثال و تمرین تصویری افزوده شد؛ بازبینی نهایی باقی است",2:"دارای آموزش تکمیلی",3:"کارگاه اثبات هم‌نهشتی بازبینی شد: علامت قائمه فقط پس از اثبات نمایش داده می‌شود؛ شکل نتیجه، زنجیره استدلال و تمرین حفظ شدند؛ بازبینی نهایی فصل باقی است",4:"کارگاه قوانین ضرب و تقسیم رادیکال‌ها با شرط دامنه و تمرین تصویری افزوده شد؛ بازبینی نهایی باقی است",5:"مدل مساحت بسط و کارگاه سه اتحاد مربع مجموع، مربع تفاضل و مزدوج افزوده شد؛ بازبینی کل فصل باقی است",6:"کارگاه شیب و نقطهٔ اشتراک به‌علاوهٔ آموزش تصویری روش‌های حذفی و جای‌گذاری؛ بازبینی نهایی باقی است",7:"کارگاه تصویری تکمیل شد",8:"کارگاه مقطع مخروط، تغییر مقیاس کره و مساحت جانبی و کل مخروط؛ بازبینی نهایی باقی است"};
 window.NINE_CONTENT_PROGRESS=NINE_CONTENT_PROGRESS;
 function deepDiveFor(name){
  const bank={
