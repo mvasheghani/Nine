@@ -1083,12 +1083,59 @@ function chapterSevenWorkshop(){return `
 
 function cleanedWorkshop(html,name,examFn,resource){const cleaned=html.replace(/<section class="question-bank">[\\s\\S]*?<\\/section>/g,'');return cleaned+examFn(name)+resource;}
 // وضعیت آموزشی ثبت‌شده: فصل ۸ علاوه بر کارگاه حجم و تغییر مقیاس، آموزش مساحت جانبی و کل مخروط را نیز دارد؛ بازبینی جامع همه فصل‌ها باقی است.
+
+function chapterTwoDistanceWorkshop(){return `
+<section class="extra-examples" data-progress-chapter="2" style="border:2px solid #0f766e;background:#f0fdfa;padding:20px;border-radius:18px;margin:24px 0">
+<h3>کارگاه تصویری فصل دوم: قدر مطلق به‌عنوان فاصله روی محور</h3>
+<p>قدر مطلقِ تفاضل دو عدد، فاصلهٔ آن‌ها روی محور است. بنابراین |a−b| همیشه نامنفی است و با جابه‌جایی دو عدد تغییر نمی‌کند: |a−b|=|b−a|. در معادله‌هایی مانند |x−a|=d، دنبال نقطه‌هایی هستیم که فاصله‌شان از a دقیقاً d واحد باشد.</p>
+<h4>۱) نمایش هندسی مفهوم فاصله</h4>
+<figure class="lesson-visual"><svg viewBox="0 0 760 230" role="img" aria-label="محور اعداد از منفی سه تا شش، نمایش فاصله هفت واحدی بین منفی دو و پنج">
+<rect x="18" y="15" width="724" height="198" rx="14" fill="#fff" stroke="#99f6e4" stroke-width="2"/>
+<path d="M75 112H690 M680 103L690 112L680 121" stroke="#334155" stroke-width="3" fill="none"/>
+<g stroke="#334155" stroke-width="2"><path d="M105 102V122M170 102V122M235 102V122M300 102V122M365 102V122M430 102V122M495 102V122M560 102V122M625 102V122"/></g>
+<g fill="#334155" font-size="16" text-anchor="middle"><text x="105" y="145">−۳</text><text x="170" y="145">−۲</text><text x="235" y="145">−۱</text><text x="300" y="145">۰</text><text x="365" y="145">۱</text><text x="430" y="145">۲</text><text x="495" y="145">۳</text><text x="560" y="145">۴</text><text x="625" y="145">۵</text></g>
+<path d="M170 82V65H625V82" stroke="#0f766e" stroke-width="4" fill="none"/>
+<circle cx="170" cy="112" r="8" fill="#2563eb"/><circle cx="625" cy="112" r="8" fill="#dc2626"/>
+<g font-size="17" font-weight="bold" text-anchor="middle"><text x="170" y="177" fill="#1d4ed8">−۲</text><text x="625" y="177" fill="#b91c1c">۵</text><text x="398" y="48" fill="#0f766e">فاصله = ۵ − (−۲) = ۷ واحد</text></g>
+<text x="380" y="199" text-anchor="middle" font-size="14" fill="#475569">فاصله، طول پاره‌خط بین دو نقطه است و منفی نمی‌شود.</text>
+</svg><figcaption>از −۲ تا ۵، هفت فاصلهٔ یک‌واحدی داریم؛ پس |−۲−۵|=۷.</figcaption></figure>
+<h4>۲) مثال حل‌شدهٔ اول: معادلهٔ قدر مطلق با دو جواب</h4>
+<p>معادلهٔ |x−۲|=۳ را حل کن. عبارت یعنی فاصلهٔ x از عدد ۲ برابر ۳ باشد؛ پس x می‌تواند سه واحد سمت چپ یا سه واحد سمت راست ۲ قرار بگیرد.</p>
+<figure class="lesson-visual"><svg viewBox="0 0 700 190" role="img" aria-label="دو جواب معادله قدر مطلق x منهای دو برابر سه روی محور">
+<path d="M55 92H645 M635 83L645 92L635 101" stroke="#334155" stroke-width="3" fill="none"/>
+<g stroke="#64748b" stroke-width="2"><path d="M100 83V101M190 83V101M280 83V101M370 83V101M460 83V101M550 83V101M640 83V101"/></g>
+<g font-size="15" fill="#334155" text-anchor="middle"><text x="100" y="123">−۱</text><text x="190" y="123">۰</text><text x="280" y="123">۱</text><text x="370" y="123">۲</text><text x="460" y="123">۳</text><text x="550" y="123">۴</text><text x="640" y="123">۵</text></g>
+<path d="M100 63H370 M370 63H640" stroke="#0f766e" stroke-width="3" fill="none"/>
+<circle cx="100" cy="92" r="7" fill="#2563eb"/><circle cx="370" cy="92" r="7" fill="#0f766e"/><circle cx="640" cy="92" r="7" fill="#dc2626"/>
+<g font-size="16" font-weight="bold" text-anchor="middle"><text x="100" y="151" fill="#1d4ed8">x=−۱</text><text x="370" y="151" fill="#0f766e">مرکز: ۲</text><text x="640" y="151" fill="#b91c1c">x=۵</text></g>
+<text x="350" y="178" text-anchor="middle" font-size="14" fill="#475569">هر دو نقطه دقیقاً ۳ واحد از مرکز فاصله دارند.</text>
+</svg><figcaption>دو نقطهٔ قرینه نسبت به مرکز ۲، جواب‌های معادله‌اند.</figcaption></figure>
+<ol><li>تعریف قدر مطلق می‌گوید x−۲=۳ یا x−۲=−۳.</li><li>از حالت اول x=۵ و از حالت دوم x=−۱ به دست می‌آید.</li><li>کنترل: |۵−۲|=۳ و |−۱−۲|=۳؛ هر دو درست‌اند.</li></ol>
+<h4>۳) مثال حل‌شدهٔ دوم: ضریب داخل قدر مطلق</h4>
+<p>معادلهٔ |۲x−۱|=۵ را حل کن. دو حالت می‌سازیم: ۲x−۱=۵ یا ۲x−۱=−۵. در حالت اول ۲x=۶ و x=۳؛ در حالت دوم ۲x=−۴ و x=−۲. کنترل: |۲×۳−۱|=۵ و |۲×(−۲)−۱|=۵.</p>
+<h4>۴) تمرین تصویری</h4>
+<p>روی محور، دو نقطه‌ای را پیدا کن که فاصله‌شان از −۱ برابر ۲ واحد باشد. سپس معادلهٔ |x+۱|=۲ را حل کن.</p>
+<figure class="lesson-visual"><svg viewBox="0 0 700 165" role="img" aria-label="محور تمرین برای یافتن نقاط با فاصله دو از منفی یک">
+<path d="M55 75H645 M635 66L645 75L635 84" stroke="#334155" stroke-width="3" fill="none"/>
+<g stroke="#64748b" stroke-width="2"><path d="M100 66V84M190 66V84M280 66V84M370 66V84M460 66V84M550 66V84M640 66V84"/></g>
+<g fill="#334155" font-size="15" text-anchor="middle"><text x="100" y="105">−۴</text><text x="190" y="105">−۳</text><text x="280" y="105">−۲</text><text x="370" y="105">−۱</text><text x="460" y="105">۰</text><text x="550" y="105">۱</text><text x="640" y="105">۲</text></g>
+<path d="M190 48H370 M370 48H550" stroke="#0f766e" stroke-width="3" fill="none"/>
+<circle cx="370" cy="75" r="7" fill="#0f766e"/>
+<text x="370" y="28" font-size="15" text-anchor="middle" fill="#0f766e">مرکز: −۱</text>
+<text x="370" y="145" font-size="13" text-anchor="middle" fill="#475569">دو نقطهٔ جواب باید دو واحد در دو سوی مرکز باشند.</text>
+</svg><figcaption>ابتدا مرکز را پیدا کن، سپس به اندازهٔ ۲ واحد به چپ و راست برو.</figcaption></figure>
+<details><summary>نمایش پاسخ تشریحی تمرین</summary><p>|x+۱|=۲ یعنی x+۱=۲ یا x+۱=−۲؛ بنابراین x=۱ یا x=−۳. کنترل: |۱+۱|=۲ و |−۳+۱|=۲.</p></details>
+<div class="note"><b>خطاهای رایج:</b> قدر مطلق را با علامت منفی پاسخ نده؛ معادلهٔ |A|=d برای d مثبت معمولاً دو حالت A=d و A=−d دارد؛ پس از حل هر دو حالت، جواب‌ها را در معادلهٔ اصلی بررسی کن؛ و فاصلهٔ دو عدد را با تفاضلِ بدون قدر مطلق اشتباه نگیر.</div>
+<p class="lesson-end"><b>ثبت پیشرفت:</b> این کارگاه، تفسیر فاصله‌ای قدر مطلق، حل تصویری معادله‌های قدر مطلق و کنترل جواب‌ها را به فصل دوم می‌افزاید. بازبینی جامع فصل و اجرای کل صفحه همچنان لازم است.</p>
+</section>`;
+}
+
 const NINE_CONTENT_PROGRESS={1:"کارگاه فضای نمونه و نمودار درختی؛ کارگاه شمارش زیرمجموعه‌ها با درخت تصمیم، دو مثال و تمرین تصویری افزوده شد؛ بازبینی نهایی باقی است",2:"دارای آموزش تکمیلی",3:"کارگاه اثبات هم‌نهشتی بازبینی شد: علامت قائمه فقط پس از اثبات نمایش داده می‌شود؛ شکل نتیجه، زنجیره استدلال و تمرین حفظ شدند؛ بازبینی نهایی فصل باقی است",4:"کارگاه قوانین ضرب و تقسیم رادیکال‌ها با شرط دامنه و تمرین تصویری افزوده شد؛ بازبینی نهایی باقی است",5:"مدل مساحت بسط و کارگاه سه اتحاد مربع مجموع، مربع تفاضل و مزدوج افزوده شد؛ بازبینی کل فصل باقی است",6:"کارگاه شیب و نقطهٔ اشتراک به‌علاوهٔ آموزش تصویری روش‌های حذفی و جای‌گذاری؛ بازبینی نهایی باقی است",7:"کارگاه تصویری تکمیل شد",8:"کارگاه مقطع مخروط، تغییر مقیاس کره و مساحت جانبی و کل مخروط؛ بازبینی نهایی باقی است"};
 window.NINE_CONTENT_PROGRESS=NINE_CONTENT_PROGRESS;
 function deepDiveFor(name){
  const bank={
  'فصل اول: مجموعه‌ها':()=>chapterOneDeepDive()+chapterOneProbabilityWorkshop()+chapterOneSubsetWorkshop(),
- 'فصل دوم: عددهای حقیقی':chapterTwoDeepDive,
+ 'فصل دوم: عددهای حقیقی':()=>chapterTwoDeepDive()+chapterTwoDistanceWorkshop(),
  'فصل سوم: استدلال و اثبات در هندسه':()=>chapterThreeDeepDive()+chapterThreeWorkshop(),
  'فصل چهارم: توان و ریشه':chapterFourDeepDive,
  'فصل پنجم: عبارت‌های جبری':chapterFiveDeepDive,
