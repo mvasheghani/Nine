@@ -1130,13 +1130,52 @@ function chapterTwoDistanceWorkshop(){return `
 </section>`;
 }
 
-const NINE_CONTENT_PROGRESS={1:"کارگاه فضای نمونه و نمودار درختی؛ کارگاه شمارش زیرمجموعه‌ها با درخت تصمیم، دو مثال و تمرین تصویری افزوده شد؛ بازبینی نهایی باقی است",2:"کارگاه جایگاه √۲ و بازه‌بندی ریشه‌ها؛ کارگاه فاصله و قدر مطلق روی محور با دو مثال، تمرین و کنترل پاسخ افزوده شد؛ بازبینی نهایی باقی است",3:"کارگاه اثبات هم‌نهشتی بازبینی شد: علامت قائمه فقط پس از اثبات نمایش داده می‌شود؛ شکل نتیجه، زنجیره استدلال و تمرین حفظ شدند؛ بازبینی نهایی فصل باقی است",4:"کارگاه قوانین ضرب و تقسیم رادیکال‌ها با شرط دامنه و تمرین تصویری افزوده شد؛ بازبینی نهایی باقی است",5:"مدل مساحت بسط و کارگاه سه اتحاد مربع مجموع، مربع تفاضل و مزدوج افزوده شد؛ بازبینی کل فصل باقی است",6:"کارگاه شیب و نقطهٔ اشتراک به‌علاوهٔ آموزش تصویری روش‌های حذفی و جای‌گذاری؛ بازبینی نهایی باقی است",7:"کارگاه تصویری تکمیل شد",8:"کارگاه مقطع مخروط، تغییر مقیاس کره و مساحت جانبی و کل مخروط؛ بازبینی نهایی باقی است"};
+const NINE_CONTENT_PROGRESS={1:"کارگاه فضای نمونه و نمودار درختی؛ کارگاه شمارش زیرمجموعه‌ها با درخت تصمیم، دو مثال و تمرین تصویری افزوده شد؛ بازبینی نهایی باقی است",2:"کارگاه جایگاه √۲ و بازه‌بندی ریشه‌ها؛ کارگاه فاصله و قدر مطلق روی محور با دو مثال، تمرین و کنترل پاسخ افزوده شد؛ بازبینی نهایی باقی است",3:"کارگاه اثبات هم‌نهشتی بازبینی شد؛ کارگاه تشابه با اثبات زاویه-زاویه، شکل موازی، دو مثال و تمرین پاسخ‌دار افزوده شد؛ بازبینی نهایی فصل باقی است",4:"کارگاه قوانین ضرب و تقسیم رادیکال‌ها با شرط دامنه و تمرین تصویری افزوده شد؛ بازبینی نهایی باقی است",5:"مدل مساحت بسط و کارگاه سه اتحاد مربع مجموع، مربع تفاضل و مزدوج افزوده شد؛ بازبینی کل فصل باقی است",6:"کارگاه شیب و نقطهٔ اشتراک به‌علاوهٔ آموزش تصویری روش‌های حذفی و جای‌گذاری؛ بازبینی نهایی باقی است",7:"کارگاه تصویری تکمیل شد",8:"کارگاه مقطع مخروط، تغییر مقیاس کره و مساحت جانبی و کل مخروط؛ بازبینی نهایی باقی است"};
 window.NINE_CONTENT_PROGRESS=NINE_CONTENT_PROGRESS;
+function chapterThreeSimilarityWorkshop(){return \`
+<section class="extra-examples" data-progress-chapter="3" style="border:2px solid #0f766e;background:#f0fdfa;padding:22px;border-radius:18px;margin:24px 0">
+<h3>کارگاه تصویری فصل سوم: تشابه مثلث‌ها و نسبت ضلع‌های متناظر</h3>
+<p>در تشابه، زاویه‌های متناظر برابر و نسبت ضلع‌های متناظر ثابت است. ابتدا رأس‌های متناظر را با ترتیب یکسان بنویس؛ سپس نسبت‌ها را در همان ترتیب تشکیل بده.</p>
+<h4>۱) چرا خط موازی، مثلث کوچک و بزرگ را متشابه می‌کند؟</h4>
+<p>در مثلث ABC، نقطه D روی AB و نقطه E روی AC قرار دارد و DE با BC موازی است. زاویه A مشترک است. به دلیل موازی بودن DE و BC، زاویه ADE با زاویه ABC و زاویه AED با زاویه ACB برابر است. پس دو مثلث به حالت دو زاویه متشابه‌اند.</p>
+<figure class="lesson-visual"><svg viewBox="0 0 760 440" role="img" aria-label="مثلث ABC با پاره خط DE موازی BC و مثلث کوچک ADE داخل آن">
+<rect x="12" y="12" width="736" height="416" rx="16" fill="#fff" stroke="#99f6e4" stroke-width="2"/>
+<path d="M380 48L130 370L630 370Z" fill="#dbeafe" fill-opacity=".45" stroke="#1d4ed8" stroke-width="4"/>
+<path d="M263 199L497 199" stroke="#dc2626" stroke-width="4"/>
+<path d="M263 199L380 48L497 199" fill="#bbf7d0" fill-opacity=".45" stroke="#0f766e" stroke-width="2"/>
+<g fill="#172554" font-size="24" font-family="Tahoma"><text x="370" y="34">A</text><text x="98" y="394">B</text><text x="638" y="394">C</text><text x="242" y="193">D</text><text x="500" y="193">E</text></g>
+<g fill="#7c3aed" font-size="17"><text x="390" y="145">مثلث کوچک ADE</text><text x="390" y="300">مثلث بزرگ ABC</text><text x="520" y="185" fill="#b91c1c">DE ∥ BC</text></g>
+<g stroke="#0f766e" stroke-width="3"><path d="M190 292l12 9m-6-17l12 9M550 292l12 9m-6-17l12 9"/></g>
+<g fill="#475569" font-size="15"><text x="390" y="218">زاویه‌های متناظر برابرند</text><text x="380" y="414" text-anchor="middle">تناظر: A↔A ، D↔B ، E↔C</text></g>
+</svg><figcaption>پاره‌خط DE موازی قاعده است؛ مثلث ADE با ABC متشابه است، نه لزوماً هم‌نهشت.</figcaption></figure>
+<h4>۲) مسیر حل نسبت‌ها</h4>
+<figure class="lesson-visual"><svg viewBox="0 0 760 190" role="img" aria-label="چهار مرحله حل مسئله تشابه">
+<g font-family="Tahoma" text-anchor="middle" fill="#172554" font-size="18">
+<rect x="18" y="35" width="165" height="110" rx="13" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><rect x="207" y="35" width="165" height="110" rx="13" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><rect x="396" y="35" width="165" height="110" rx="13" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><rect x="585" y="35" width="157" height="110" rx="13" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="100" y="72">۱. زاویه‌ها</text><text x="100" y="105" font-size="15">تشابه را ثابت کن</text><text x="289" y="72">۲. تناظر</text><text x="289" y="105" font-size="15">A↔A، D↔B</text><text x="478" y="72">۳. نسبت</text><text x="478" y="105" font-size="17">AD/AB=AE/AC</text><text x="663" y="72">۴. حل</text><text x="663" y="105" font-size="17">ضرب طرفین</text></g>
+<g stroke="#64748b" stroke-width="3"><path d="M185 90h18m-7-7l7 7-7 7M374 90h18m-7-7l7 7-7 7M563 90h18m-7-7l7 7-7 7"/></g>
+</svg><figcaption>نسبت‌ها را فقط پس از تعیین ضلع‌های متناظر بنویس.</figcaption></figure>
+<h4>۳) مثال حل‌شدهٔ اول: یافتن دو ضلع متناظر</h4>
+<p>فرض کن AB=۱۰، AD=۶ و AC=۱۵ سانتی‌متر و DE∥BC باشد.</p>
+<div class="worked-steps"><p><b>گام ۱:</b> نسبت مثلث کوچک به بزرگ AD/AB=۶/۱۰=۳/۵ است.</p><p><b>گام ۲:</b> AE/۱۵=۳/۵، پس AE=۹ سانتی‌متر.</p><p><b>گام ۳:</b> اگر BC=۱۲ باشد، DE/۱۲=۳/۵ و DE=۷٫۲ سانتی‌متر.</p></div>
+<p><b>کنترل:</b> هر دو ضلع کوچک به ضلع بزرگ متناظر نسبت ۰٫۶ دارند.</p>
+<h4>۴) مثال حل‌شدهٔ دوم: محیط و مساحت</h4>
+<p>ضریب تشابه دو مثلث از کوچک به بزرگ ۲ است؛ محیط کوچک ۱۸ سانتی‌متر و مساحت آن ۷ سانتی‌متر مربع است.</p>
+<div class="worked-steps"><p><b>گام ۱:</b> نسبت محیط‌ها ۲ است؛ محیط بزرگ=۱۸×۲=۳۶ سانتی‌متر.</p><p><b>گام ۲:</b> نسبت مساحت‌ها برابر مربع ضریب یعنی ۲²=۴ است.</p><p><b>گام ۳:</b> مساحت بزرگ=۷×۴=۲۸ سانتی‌متر مربع.</p></div>
+<h4>۵) تمرین تصویری</h4>
+<figure class="lesson-visual"><svg viewBox="0 0 700 240" role="img" aria-label="دو مثلث مشابه با ضلع کوچک ۴ و ضلع متناظر بزرگ ۱۰ و ضلع دیگر کوچک ۶ و مجهول بزرگ x">
+<path d="M95 190L150 55L220 190Z" fill="#bfdbfe" stroke="#2563eb" stroke-width="3"/><path d="M370 190L480 25L620 190Z" fill="#bbf7d0" stroke="#15803d" stroke-width="3"/>
+<g font-size="19" fill="#172554" text-anchor="middle"><text x="150" y="43">مثلث کوچک</text><text x="480" y="18">مثلث بزرگ</text><text x="150" y="218">قاعده ۴</text><text x="480" y="218">قاعده ۱۰</text><text x="92" y="115">۶</text><text x="620" y="112">x</text></g></svg><figcaption>ضلع ۶ با ضلع x متناظر است؛ قاعده‌های متناظر ۴ و ۱۰ هستند.</figcaption></figure>
+<p>مقدار x را بیاب.</p>
+<details><summary>پاسخ تشریحی تمرین</summary><p>ضریب تشابه از کوچک به بزرگ ۱۰÷۴=۲٫۵ است. پس x=۶×۲٫۵=۱۵ واحد طول.</p></details>
+<div class="note"><b>نکته‌های رایج:</b> ضلع‌های نامتناظر را در یک نسبت قرار نده. نسبت محیط‌ها با ضریب طول برابر است، اما نسبت مساحت‌ها مربع ضریب است. تشابه به معنی هم‌نهشتی نیست.</div>
+</section>\`;}
+
 function deepDiveFor(name){
  const bank={
  'فصل اول: مجموعه‌ها':()=>chapterOneDeepDive()+chapterOneProbabilityWorkshop()+chapterOneSubsetWorkshop(),
  'فصل دوم: عددهای حقیقی':()=>chapterTwoDeepDive()+chapterTwoDistanceWorkshop(),
- 'فصل سوم: استدلال و اثبات در هندسه':()=>chapterThreeDeepDive()+chapterThreeWorkshop(),
+ 'فصل سوم: استدلال و اثبات در هندسه':()=>chapterThreeDeepDive()+chapterThreeWorkshop()+chapterThreeSimilarityWorkshop(),
  'فصل چهارم: توان و ریشه':chapterFourDeepDive,
  'فصل پنجم: عبارت‌های جبری':chapterFiveDeepDive,
  'فصل ششم: خط و معادله‌های خطی':chapterSixDeepDive,
