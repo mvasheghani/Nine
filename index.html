@@ -1130,7 +1130,7 @@ function chapterTwoDistanceWorkshop(){return `
 </section>`;
 }
 
-const NINE_CONTENT_PROGRESS={1:"کارگاه فضای نمونه و نمودار درختی؛ کارگاه شمارش زیرمجموعه‌ها با درخت تصمیم، دو مثال و تمرین تصویری افزوده شد؛ بازبینی نهایی باقی است",2:"کارگاه جایگاه √۲ و بازه‌بندی ریشه‌ها؛ کارگاه فاصله و قدر مطلق روی محور با دو مثال، تمرین و کنترل پاسخ افزوده شد؛ بازبینی نهایی باقی است",3:"کارگاه اثبات هم‌نهشتی بازبینی شد؛ کارگاه تشابه با اثبات زاویه-زاویه، شکل موازی، دو مثال و تمرین پاسخ‌دار افزوده شد؛ بازبینی نهایی فصل باقی است",4:"کارگاه قوانین ضرب و تقسیم رادیکال‌ها و تقریب ریشه با کران‌های اعشاری، دو مثال و تمرین پاسخ‌دار افزوده شد؛ بازبینی نهایی باقی است",5:"مدل مساحت بسط و کارگاه سه اتحاد مربع مجموع، مربع تفاضل و مزدوج افزوده شد؛ بازبینی کل فصل باقی است",6:"کارگاه شیب و نقطهٔ اشتراک به‌علاوهٔ آموزش تصویری روش‌های حذفی و جای‌گذاری؛ بازبینی نهایی باقی است",7:"کارگاه تصویری تکمیل شد",8:"کارگاه مقطع مخروط، تغییر مقیاس کره و مساحت جانبی و کل مخروط؛ بازبینی نهایی باقی است"};
+const NINE_CONTENT_PROGRESS={1:"کارگاه فضای نمونه و نمودار درختی؛ کارگاه شمارش زیرمجموعه‌ها با درخت تصمیم، دو مثال و تمرین تصویری افزوده شد؛ بازبینی نهایی باقی است",2:"کارگاه جایگاه √۲ و بازه‌بندی ریشه‌ها؛ کارگاه فاصله و قدر مطلق روی محور با دو مثال، تمرین و کنترل پاسخ افزوده شد؛ بازبینی نهایی باقی است",3:"کارگاه اثبات هم‌نهشتی بازبینی شد؛ کارگاه تشابه با اثبات زاویه-زاویه، شکل موازی، دو مثال و تمرین پاسخ‌دار افزوده شد؛ بازبینی نهایی فصل باقی است",4:"کارگاه قوانین ضرب و تقسیم رادیکال‌ها و تقریب ریشه با کران‌های اعشاری، دو مثال و تمرین پاسخ‌دار افزوده شد؛ بازبینی نهایی باقی است",5:"مدل مساحت بسط، سه اتحاد با اثبات هندسی و کارگاه حل نامعادله با دو محور عددی، دو مثال مرحله‌ای و تمرین پاسخ‌دار افزوده شد؛ بازبینی کل فصل باقی است",6:"کارگاه شیب و نقطهٔ اشتراک به‌علاوهٔ آموزش تصویری روش‌های حذفی و جای‌گذاری؛ بازبینی نهایی باقی است",7:"کارگاه تصویری تکمیل شد",8:"کارگاه مقطع مخروط، تغییر مقیاس کره و مساحت جانبی و کل مخروط؛ بازبینی نهایی باقی است"};
 window.NINE_CONTENT_PROGRESS=NINE_CONTENT_PROGRESS;
 function chapterThreeSimilarityWorkshop(){return \`
 <section class="extra-examples" data-progress-chapter="3" style="border:2px solid #0f766e;background:#f0fdfa;padding:22px;border-radius:18px;margin:24px 0">
@@ -1368,11 +1368,42 @@ function chapterFiveIdentityWorkshop(){return `
 <p class="lesson-end"><b>معیار تسلط:</b> بتوانی هر اتحاد را تشخیص دهی، دلیل مساحتی آن را توضیح دهی و با بسط یا جای‌گذاری عددی پاسخ را کنترل کنی.</p>
 </section>`;}
 
+function chapterFiveInequalityWorkshop(){return \`
+<section class="extra-examples" data-progress-chapter="5" style="border:2px solid #0e7490;background:#ecfeff;padding:20px;border-radius:18px;margin:24px 0">
+<h3>کارگاه تصویری فصل پنجم: حل نامعادله و نمایش مجموعهٔ جواب</h3>
+<p>نامعادله برخلاف معادله معمولاً یک جواب تنها ندارد؛ جواب آن مجموعه‌ای از عددهاست. برای حل، عبارت‌ها را مانند معادله ساده می‌کنیم، اما هنگام ضرب یا تقسیم دو طرف در عدد منفی، جهت علامت نامعادله را برعکس می‌کنیم.</p>
+<h4>۱) نمایش جواب روی محور اعداد</h4>
+<p>دایرهٔ توخالی یعنی کران در جواب نیست (مثل x&lt;۳) و دایرهٔ توپر یعنی کران هم جزو جواب است (مثل x≥−۲).</p>
+<figure class="lesson-visual"><svg viewBox="0 0 720 250" role="img" aria-label="دو محور اعداد؛ جواب x کوچک‌تر از سه و جواب x بزرگ‌تر یا مساوی منفی دو">
+<defs><marker id="ineqArrow" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="none" stroke="#0f766e" stroke-width="1.5"/></marker></defs>
+<g stroke="#334155" stroke-width="2"><path d="M90 88H650 M90 198H650"/></g>
+<g stroke="#64748b" stroke-width="1.5"><path d="M160 80V96 M260 80V96 M360 80V96 M460 80V96 M560 80V96 M160 190V206 M260 190V206 M360 190V206 M460 190V206 M560 190V206"/></g>
+<g font-family="Tahoma" font-size="16" fill="#172554" text-anchor="middle"><text x="160" y="115">−۱</text><text x="260" y="115">۰</text><text x="360" y="115">۱</text><text x="460" y="115">۲</text><text x="560" y="115">۳</text><text x="160" y="225">−۳</text><text x="260" y="225">−۲</text><text x="360" y="225">−۱</text><text x="460" y="225">۰</text><text x="560" y="225">۱</text></g>
+<path d="M560 88H105" stroke="#0f766e" stroke-width="6" marker-end="url(#ineqArrow)"/><circle cx="560" cy="88" r="9" fill="#fff" stroke="#0f766e" stroke-width="4"/>
+<path d="M260 198H645" stroke="#2563eb" stroke-width="6" marker-end="url(#ineqArrow)"/><circle cx="260" cy="198" r="9" fill="#2563eb" stroke="#1e40af" stroke-width="2"/>
+<g font-family="Tahoma" font-size="18" font-weight="bold" text-anchor="middle"><text x="365" y="42" fill="#0f766e">x &lt; ۳</text><text x="455" y="160" fill="#1d4ed8">x ≥ −۲</text></g>
+</svg><figcaption>بالا: همهٔ عددهای سمت چپ ۳؛ پایین: خود −۲ و همهٔ عددهای سمت راست آن.</figcaption></figure>
+<h4>۲) مثال حل‌شدهٔ اول: ضریب مثبت</h4>
+<p>نامعادلهٔ ۲x−۵&lt;۷ را حل می‌کنیم.</p>
+<ol><li>برای تنها ماندن جملهٔ دارای x، پنج واحد به دو طرف اضافه می‌کنیم: ۲x&lt;۱۲.</li><li>دو طرف را بر ۲ تقسیم می‌کنیم. چون ۲ مثبت است، جهت نامعادله ثابت می‌ماند: x&lt;۶.</li><li>کنترل: برای نمونه x=۵، داریم ۲×۵−۵=۵ و ۵&lt;۷ درست است؛ x=۶ مرز است و در جواب قرار نمی‌گیرد.</li></ol>
+<p><b>پاسخ:</b> x&lt;۶؛ روی محور، دایرهٔ توخالی در ۶ و نیم‌خط به سمت چپ.</p>
+<h4>۳) مثال حل‌شدهٔ دوم: تقسیم بر عدد منفی</h4>
+<p>نامعادلهٔ −۳x+۲≤۱۱ را حل می‌کنیم.</p>
+<ol><li>دو واحد از هر دو طرف کم می‌کنیم: −۳x≤۹.</li><li>هر دو طرف را بر −۳ تقسیم می‌کنیم. چون مقسوم‌علیه منفی است، جهت علامت برمی‌گردد: x≥−۳.</li><li>کنترل: x=۰ جواب است، چون ۲≤۱۱؛ اما x=−۴ جواب نیست، چون ۱۴≤۱۱ نادرست است.</li></ol>
+<p><b>پاسخ:</b> x≥−۳؛ دایرهٔ توپر در −۳ و نیم‌خط به سمت راست.</p>
+<h4>۴) تمرین تصویری</h4>
+<p>نامعادلهٔ ۴−۲x&gt;۱۰ را حل کن. ابتدا ۴ را از دو طرف کم کن؛ سپس دقت کن که در تقسیم بر −۲ چه اتفاقی برای علامت می‌افتد.</p>
+<figure class="lesson-visual"><svg viewBox="0 0 660 150" role="img" aria-label="جای خالی مراحل حل نامعادله چهار منهای دو ایکس بزرگ‌تر از ده"><rect x="18" y="20" width="624" height="110" rx="14" fill="#fff" stroke="#0e7490" stroke-width="2"/><g font-family="Tahoma" font-size="22" text-anchor="middle" fill="#172554"><text x="330" y="57">۴ − ۲x &gt; ۱۰</text><text x="330" y="96">−۲x &gt; ۶  ←  ؟</text></g></svg><figcaption>پس از تقسیم بر −۲، جهت نامعادله باید برعکس شود.</figcaption></figure>
+<details><summary>نمایش پاسخ تشریحی تمرین</summary><p>۴−۲x&gt;۱۰ ⇒ −۲x&gt;۶. حالا بر −۲ تقسیم می‌کنیم و علامت برمی‌گردد: <b>x&lt;−۳</b>. کنترل با x=−۴: مقدار سمت چپ ۱۲ است و ۱۲&gt;۱۰ درست؛ پس پاسخ با مثال سازگار است. −۳ در جواب نیست، بنابراین روی محور دایرهٔ توخالی در −۳ و نیم‌خط به چپ رسم می‌شود.</p></details>
+<h4>خطاهای رایج</h4><ul><li>با جمع یا تفریق یک عدد، جهت نامعادله عوض نمی‌شود.</li><li>با ضرب یا تقسیم در عدد مثبت نیز جهت ثابت است.</li><li>فقط هنگام ضرب یا تقسیم در عدد منفی، جهت نامعادله برعکس می‌شود.</li><li>برای ≤ و ≥ از کران توپر استفاده کن؛ برای &lt; و &gt; کران توخالی است.</li></ul>
+<p class="lesson-end"><b>جمع‌بندی:</b> پس از حل جبری، جواب را روی محور نشان بده و با جای‌گذاری یک عدد داخل بازه، درستی جهت نیم‌خط را کنترل کن.</p>
+</section>\`;}
+
 function showLesson(chapter){
   levelStep.classList.add('hidden');lessonStep.classList.remove('hidden');
   const selected=chapter==='همه فصل‌ها'?Object.entries(lessonData):[[chapter,lessonData[chapter]||[]]];
   lessonHeading.textContent=chapter==='همه فصل‌ها'?'مرور جامع هر ۸ فصل ریاضی نهم':chapter;
-  lessonContent.innerHTML=selected.map(([name,blocks])=>'<h2 style="margin-top:24px">'+name+'</h2>'+diagramFor(name)+chapterAnimation(name)+chapterLab(name,Object.keys(lessonData).indexOf(name))+chapterExamples(name)+deepDiveFor(name)+(name==='فصل پنجم: عبارت‌های جبری'?chapterFiveWorkshop()+chapterFiveIdentityWorkshop():'')+blocks.map(([title,body])=>'<article class="lesson-card"><h3>'+title+'</h3><p>'+body+'</p></article>').join('')).join('')+'<div class="lesson-end">پیشنهاد مطالعه: پس از هر بخش، شکل را در دفترت دوباره رسم کن، نکته‌های اصلی را با زبان خودت توضیح بده و یک مثال مشابه حل کن.</div>';
+  lessonContent.innerHTML=selected.map(([name,blocks])=>'<h2 style="margin-top:24px">'+name+'</h2>'+diagramFor(name)+chapterAnimation(name)+chapterLab(name,Object.keys(lessonData).indexOf(name))+chapterExamples(name)+deepDiveFor(name)+(name==='فصل پنجم: عبارت‌های جبری'?chapterFiveWorkshop()+chapterFiveIdentityWorkshop()+chapterFiveInequalityWorkshop():'')+blocks.map(([title,body])=>'<article class="lesson-card"><h3>'+title+'</h3><p>'+body+'</p></article>').join('')).join('')+'<div class="lesson-end">پیشنهاد مطالعه: پس از هر بخش، شکل را در دفترت دوباره رسم کن، نکته‌های اصلی را با زبان خودت توضیح بده و یک مثال مشابه حل کن.</div>';
 
   setupLabs(); }
  document.getElementById('lessonBack').addEventListener('click',()=>{lessonStep.classList.add('hidden');timeStep.classList.remove('hidden');profile.stage='start';localStorage.setItem(key,JSON.stringify(profile));});
